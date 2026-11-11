@@ -402,6 +402,11 @@ class Rubric:
     notes: Dict[str, Any] = field(default_factory=dict)
     # Lane C and other human-owned surfaces can never be auto-actioned.
     never_auto: bool = False
+    # Opt-in (slot 231, 2026-11-10): on a score question whose confidence is under the
+    # floor, let the answer pass when its probability mass leans to the UPPER half of
+    # the ordinal scale (judge leans good, cannot split adjacent good levels). Bottom-half
+    # mass still flags. Without this field the rubric key is refused by load_rubric.
+    direction_aware_floor: bool = False
     path: Optional[str] = None
 
     @property
@@ -887,6 +892,20 @@ def _confidence_check(rubric: Rubric, answers: Dict[str, Any]) -> List[str]:
         if conf is None:
             continue
         if float(conf) < rubric.confidence_floor:
+            # A flat distribution is only worth escalating if we cannot tell GOOD from BAD.
+            # On an ordinal scale the top half vs bottom half split says exactly that, and it is
+            # already in the answer -- so use it. Mass leaning to the upper half means the judge
+            # leans toward approving and merely cannot discriminate two adjacent good levels.
+            # `direction_aware_floor` is opt-in per rubric so an engine change cannot silently
+            # re-flood a path that was tuned against the old behaviour.
+            probs = ans.get("probabilities") or {}
+            keys = sorted(probs, key=lambda k: int(k))
+            if getattr(rubric, "direction_aware_floor", False) and len(keys) >= 2:
+                half = len(keys) // 2
+                low = sum(float(probs[k]) for k in keys[: len(keys) - half])
+                high = sum(float(probs[k]) for k in keys[len(keys) - half:])
+                if high > low:
+                    continue  # ambiguous-but-probably-good: let the score rules decide
             flagged.append(
                 "low confidence on %r (%.2f < floor %.2f) -- distribution too flat to act on"
                 % (qname, float(conf), rubric.confidence_floor)
