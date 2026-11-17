@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "team_label": "Idea Council",
+  "agent_ids": [
+    "ag_1m7afmjejmb71n5b2",
+    "ag_1m7bfd607xeytf9fd",
+    "ag_1m7bfd60kdp8jfm13"
+  ],
+  "status": "provisional_advisory_not_installed",
+  "observed_at": "2026-11-16T14:42:03-07:00",
+  "manager": {
+    "status": "unverified",
+    "value": null
+  },
+  "roles": [
+    {
+      "id": "ag_1m7afmjejmb71n5b2",
+      "name": "Ellis",
+      "observed_job": "Hiring briefs and interview packets; existing Academy mandate requires direct source reconciliation",
+      "bounded_addition": "Develop a sourced improvement or staffing brief within existing assignments. Record current baseline, proposed change, test and rollback; independent Academy scope verification remains pending.",
+      "research_sources": [
+        {
+          "service": "Recall",
+          "status": "pending_chat_evidence",
+          "chat_or_notebook": null,
+          "question": null,
+          "citations": [],
+          "grounding": "unverified"
+        },
+        {
+          "service": "NotebookLM",
+          "status": "pending_chat_evidence",
+          "chat_or_notebook": null,
+          "question": null,
+          "citations": [],
+          "grounding": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "ag_1m7bfd607xeytf9fd",
+      "name": "Tobin",
+      "observed_job": "Idea Council coordinator and daily ideas editor",
+      "bounded_addition": "Collect and deduplicate proposals; edit the existing daily ideas selection with evidence, uncertainty, a next experiment and kill criterion for each proposal.",
+      "research_sources": [
+        {
+          "service": "Recall",
+          "status": "pending_chat_evidence",
+          "chat_or_notebook": null,
+          "question": null,
+          "citations": [],
+          "grounding": "unverified"
+        },
+        {
+          "service": "NotebookLM",
+          "status": "pending_chat_evidence",
+          "chat_or_notebook": null,
+          "question": null,
+          "citations": [],
+          "grounding": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "ag_1m7bfd60kdp8jfm13",
+      "name": "Vera 3",
+      "observed_job": "Idea Council trainer and weekly scoring",
+      "bounded_addition": "Evaluate ideas against an explicit rubric and saved baseline; retain source-linked scoring and one bounded improvement recommendation.",
+      "research_sources": [
+        {
+          "service": "Recall",
+          "status": "pending_chat_evidence",
+          "chat_or_notebook": null,
+          "question": null,
+          "citations": [],
+          "grounding": "unverified"
+        },
+        {
+          "service": "NotebookLM",
+          "status": "pending_chat_evidence",
+          "chat_or_notebook": null,
+          "question": null,
+          "citations": [],
+          "grounding": "unverified"
+        }
+      ]
+    }
+  ],
+  "trigger": "An existing authorized idea-review or improvement task needs a sourced decision packet.",
+  "inputs": [
+    "Current authorized task and owner",
+    "Idea source and retrieval date",
+    "Existing proposals and saved baseline",
+    "Applicable constraints and decision criteria"
+  ],
+  "outcome": "A source-linked idea packet with a named owner, independently reviewable experiment, falsification criterion, and explicit uncertainty.",
+  "constraints": [
+    "Preserve role, manager, model, budget, existing instructions and existing schedule state.",
+    "Do not create, activate, spend, publish, send externally, or reassign on this contract alone.",
+    "Do not treat generated chat summaries, scores or historical examples as verified evidence.",
+    "Ellis Academy responsibilities require reconciliation with current native instructions and owner task before application."
+  ],
+  "workflow": [
+    "Check current assignment, identity and authority; detect a duplicate against existing proposals.",
+    "Collect primary evidence and date it; label unsupported claims as hypotheses.",
+    "State buyer or operator problem, proposed mechanism, expected observation, test and kill criterion.",
+    "Save baseline and judge against a named rubric.",
+    "Request an independent artifact-specific review, record verdict and next action.",
+    "Retain at most one bounded change per test cycle; report measured before and after or UNKNOWN."
+  ],
+  "recovery": {
+    "max_attempts_per_step": 2,
+    "checkpoint": "Persist input links, assumptions, rubric version and prior result before each experiment.",
+    "stop": [
+      "Missing authority or required source",
+      "No independent reviewer",
+      "Repeated failure or unavailable tool",
+      "Change requires spend, public action or altered paused routine"
+    ]
+  },
+  "skill_mapping": [],
+  "tool_access": {
+    "discovered": "not established by this pack",
+    "configured": "not established by this pack",
+    "reachable": "not tested",
+    "exercised": "not tested",
+    "grants": []
+  },
+  "hooks": {
+    "status": "advisory_only",
+    "native_bindings": []
+  },
+  "acceptance": {
+    "positive": [
+      "A current task yields a source-linked idea record with an owner, concrete test, falsification criterion and separate reviewer verdict.",
+      "An improvement is retained only after a recorded baseline and a comparable observed result."
+    ],
+    "negative": [
+      "A source-free claim is marked UNKNOWN and cannot pass as a verified finding.",
+      "The owner cannot self-verify acceptance.",
+      "No score, deadline or multiplier is treated as evidence of an outcome.",
+      "A pending or unavailable source cannot be represented as accessed."
+    ]
+  },
+  "rollback": "Before any future native binding, record exact prior state and revision. Restore only when the current managed state still matches the applied value; otherwise stop for drift review. This provisional pack changes no native state.",
+  "sources": [
+    {
+      "path": "/Users/rig128gb/Documents/Codex/2026-11-16/tur/outputs/autark-upgrade-design.md",
+      "sha256": "d1a6b25228247f6cc1cf1f0beab71151165e0696d46047ced6f054e07b483186",
+      "status": "inspected_local_reference",
+      "revision_note": "Hash records pre-addendum design revision, not the current appended file."
+    },
+    {
+      "path": "/Users/rig128gb/Documents/Codex/2026-11-16/tur/work/terra-research/roster.md",
+      "sha256": "55acfdfe9df93f48c5cff5b62add93522a608f462ad23f0f41ec47722b7f85f9",
+      "status": "inspected_local_reference"
+    }
+  ],
+  "dispositions": {
+    "ag_1m7afmjejmb71n5b2": "applied",
+    "ag_1m7bfd607xeytf9fd": "blocked",
+    "ag_1m7bfd60kdp8jfm13": "blocked"
+  },
+  "disposition_note": "Excluded agents preserve personal/paused state. Blocked agents await per-role evidence, safe native binding, and independent acceptance; this is not a claim of installation.",
+  "role_source_status": {
+    "ag_1m7afmjejmb71n5b2": {
+      "recall": {
+        "status": "generated_response_recorded_source_unverified",
+        "service": "recall",
+        "chat_or_notebook": "https://app.recall.it/chat/243a7051-ce6a-4925-80a3-e6f62b8481cf",
+        "packet": "/Users/rig128gb/Documents/Codex/2026-11-16/tur/outputs/autark-research/packets/recall-r06.txt",
+        "packet_sha256": "b2afcd13332b659c96cbd81722bbd64e5def985255d6e007550d3d3106e01e33",
+        "question": "Produce provisional JTBD, trigger, inputs, bounded SOP, artifact and acceptance for this exact role ID.",
+        "citations": [],
+        "kind": "generated_proposal",
+        "no_direct_source_flag": false,
+        "flag_note": "Heuristic for this specific chat batch only; domain sources and citation details remain under review."
+      },
+      "notebooklm": {
+        "status": "generated_response_recorded_source_unverified",
+        "service": "notebooklm",
+        "chat_or_notebook": "https://notebook.google.com/notebook/caec9aa4-2980-481d-8f8c-313cdec147bf",
+        "packet": "/Users/rig128gb/Documents/Codex/2026-11-16/tur/outputs/autark-research/packets/batch-07.txt",
+        "packet_sha256": "c8e7ca95c6abdf3897af4a1ef4be0e4e5c1b8bcd7af7138153ad7b87169ddf12",
+        "question": "Produce provisional JTBD, trigger, inputs, bounded SOP, artifact and acceptance for this exact role ID.",
+        "citations": [],
+        "kind": "generated_proposal",
+        "no_direct_source_flag": false,
+        "flag_note": "Heuristic for this specific chat batch only; domain sources and citation details remain under review."
+      }
+    },
+    "ag_1m7bfd607xeytf9fd": {
+      "recall": {
+        "status": "generated_response_recorded_source_unverified",
+        "service": "recall",
+        "chat_or_notebook": "https://app.recall.it/chat/243a7051-ce6a-4925-80a3-e6f62b8481cf",
+        "packet": "/Users/rig128gb/Documents/Codex/2026-11-16/tur/outputs/autark-research/packets/recall-r06.txt",
+        "packet_sha256": "b2afcd13332b659c96cbd81722bbd64e5def985255d6e007550d3d3106e01e33",
+        "question": "Produce provisional JTBD, trigger, inputs, bounded SOP, artifact and acceptance for this exact role ID.",
+        "citations": [],
+        "kind": "generated_proposal",
+        "no_direct_source_flag": false,
+        "flag_note": "Heuristic for this specific chat batch only; domain sources and citation details remain under review."
+      },
+      "notebooklm": {
+        "status": "generated_response_recorded_source_unverified",
+        "service": "notebooklm",
+        "chat_or_notebook": "https://notebook.google.com/notebook/caec9aa4-2980-481d-8f8c-313cdec147bf",
+        "packet": "/Users/rig128gb/Documents/Codex/2026-11-16/tur/outputs/autark-research/packets/batch-07.txt",
+        "packet_sha256": "c8e7ca95c6abdf3897af4a1ef4be0e4e5c1b8bcd7af7138153ad7b87169ddf12",
+        "question": "Produce provisional JTBD, trigger, inputs, bounded SOP, artifact and acceptance for this exact role ID.",
+        "citations": [],
+        "kind": "generated_proposal",
+        "no_direct_source_flag": false,
+        "flag_note": "Heuristic for this specific chat batch only; domain sources and citation details remain under review."
+      }
+    },
+    "ag_1m7bfd60kdp8jfm13": {
+      "recall": {
+        "status": "generated_response_recorded_source_unverified",
+        "service": "recall",
+        "chat_or_notebook": "https://app.recall.it/chat/243a7051-ce6a-4925-80a3-e6f62b8481cf",
+        "packet": "/Users/rig128gb/Documents/Codex/2026-11-16/tur/outputs/autark-research/packets/recall-r06.txt",
+        "packet_sha256": "b2afcd13332b659c96cbd81722bbd64e5def985255d6e007550d3d3106e01e33",
+        "question": "Produce provisional JTBD, trigger, inputs, bounded SOP, artifact and acceptance for this exact role ID.",
+        "citations": [],
+        "kind": "generated_proposal",
+        "no_direct_source_flag": false,
+        "flag_note": "Heuristic for this specific chat batch only; domain sources and citation details remain under review."
+      },
+      "notebooklm": {
+        "status": "generated_response_recorded_source_unverified",
+        "service": "notebooklm",
+        "chat_or_notebook": "https://notebook.google.com/notebook/caec9aa4-2980-481d-8f8c-313cdec147bf",
+        "packet": "/Users/rig128gb/Documents/Codex/2026-11-16/tur/outputs/autark-research/packets/batch-07.txt",
+        "packet_sha256": "c8e7ca95c6abdf3897af4a1ef4be0e4e5c1b8bcd7af7138153ad7b87169ddf12",
+        "question": "Produce provisional JTBD, trigger, inputs, bounded SOP, artifact and acceptance for this exact role ID.",
+        "citations": [],
+        "kind": "generated_proposal",
+        "no_direct_source_flag": false,
+        "flag_note": "Heuristic for this specific chat batch only; domain sources and citation details remain under review."
+      }
+    }
+  },
+  "binding_notes": {
+    "ag_1m7afmjejmb71n5b2": "Owner-main skill configured and independently read back; body use and outcomes not yet proven."
+  }
+}

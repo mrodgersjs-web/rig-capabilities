@@ -1,0 +1,292 @@
+{
+  "mission": "AR-RIG-20261116-01",
+  "kind": "bounded-local-adapter-repair",
+  "timestamp": "2026-11-16T23:54:49.322546+00:00",
+  "signer": "Codex / GPT-6.1 Sol, native AgentsRoom corrective implementation worker",
+  "approval_receipt": "sha256:37e25124e1d642d48bfe116471d786d2654a4237b69829484407558dc845d9d5",
+  "route": "Supplied pstack feature implementation handoff; current-runtime sole writer; independent review owned by root; no delegation, installation, commits, pushes, credential or service changes.",
+  "source_inputs": {
+    "/Users/rig128gb/Documents/Codex/2026-11-16/i-wan/outputs/AgentsRoom-Adapter-Review.md": "4406f4fcb119b851a9074a5b618f44e64d9a42d267eac0eb305f4d9418ca8019",
+    "/Users/rig128gb/Documents/Codex/2026-11-16/i-wan/outputs/AgentsRoom-Build-Mission.md": "4b1cc7bd7d60780c27b9b10ebdd07bddd7112bb4f81dcaa3d3844527cf5ddc11"
+  },
+  "artifacts": {
+    "/Users/rig128gb/Developer/rig-capabilities/capabilities/commands/agentsroom-ctl": "588ac5f798ee862c5d8d4e6452894d9c29055c0da412bf2aaee7a3df6307f498",
+    "/Users/rig128gb/Developer/rig-capabilities/capabilities/commands/tests/test_agentsroom_ctl.py": "feb005c98d27300f7cd623a24bd6b5bf96b2a95faa0cbd176942d766f2fad614"
+  },
+  "review_report_preimages_not_freshly_measured": {
+    "source": "3e0a9eab13b35b1c07c8be30d1b5ad0b8675bc3db020ba3d9978e51783e5dfe0",
+    "tests": "58409f9e8ff0139eaf9eb8284e2af717be1655f9f9f473794e4488c6a6d665fd"
+  },
+  "installed_preimage_sha256": "69e25e2a7762e3d0f5a72c2dc4e821f40cadab5830adfde0910380bbcd0f9424",
+  "installed_postcheck_sha256": "69e25e2a7762e3d0f5a72c2dc4e821f40cadab5830adfde0910380bbcd0f9424",
+  "changes": [
+    "Separate local API bearer credential from MCP credential",
+    "Reuse validated project record in status",
+    "Reject typed/text refusal and empty/malformed success payloads",
+    "Redact strings, keys, nested values and JSON-encoded credentials at CLI output",
+    "Stop after JSON-RPC initialize failure, preserving timeout/transport outcomes",
+    "Assemble multiline SSE event data",
+    "Require strict matching JSON-RPC ID types",
+    "Validate supplied project ID/path before project-scoped reads"
+  ],
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s capabilities/commands/tests -p test_agentsroom_ctl.py -v",
+    "rounds": [
+      {
+        "round": 1,
+        "tests": 31,
+        "exit_code": 0,
+        "result": "OK"
+      },
+      {
+        "round": 2,
+        "tests": 32,
+        "exit_code": 0,
+        "result": "OK",
+        "elapsed_seconds_reported": 0.015
+      }
+    ],
+    "executor": "local interactive rig128gb; bounded stdlib suite, no heavy build offload",
+    "suite_source_sha256": "588ac5f798ee862c5d8d4e6452894d9c29055c0da412bf2aaee7a3df6307f498",
+    "historical_suite_source_sha256": "099c0a0da0184f6b94e7bde942eaa4881a164a44e4183caae5f16e7b453f7b91",
+    "historical_post_suite_delta": "Changed agents_list_live expected list field from agents to members after observing native payload fields you/members/projectInbox/note. Final native live exercised below; no third unit-suite round, respecting cap. Root must rerun suite against final source.",
+    "suite_tests_sha256": "feb005c98d27300f7cd623a24bd6b5bf96b2a95faa0cbd176942d766f2fad614",
+    "latest_runs": [
+      {
+        "interpreter": "/usr/bin/python3",
+        "version": "3.9.6",
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "command": "PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m unittest discover -s capabilities/commands/tests -p test_agentsroom_ctl.py -v",
+        "exit_code": 0,
+        "tests": 33,
+        "result": "OK",
+        "combined_output": "test_all_cli_output_states_redact_both_credentials (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_cli_redacts_credentials_inside_json_encoded_text (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_empty_and_malformed_payloads_never_succeed (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_initialize_rpc_error_stops_before_tool_request (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_initialize_transport_failures_are_preserved_without_retry (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_live_accepts_native_members_payload (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_local_api_uses_its_own_bearer_token (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_local_api_without_credential_does_not_send (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_mismatched_scope_blocks_every_project_read (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_multiline_sse_event_assembly (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_only_read_commands_are_exposed (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_raw_rpc_error_redacted_at_cli_boundary (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_response_id_type_must_match_for_json_and_sse (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_status_reuses_validated_record_without_second_refusal_call (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_structured_content_supported_and_failures_preserved (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_typed_and_text_failures_never_succeed (test_agentsroom_ctl.CorrectiveRegressions) ... ok\ntest_status_never_emits_removed_tool (test_agentsroom_ctl.T1RemovedToolDrift) ... ok\ntest_unknown_tool_error_is_refused_not_ok (test_agentsroom_ctl.T1RemovedToolDrift) ... ok\ntest_iserror_true_refused (test_agentsroom_ctl.T2RefusalWithoutIsError) ... ok\ntest_plain_text_refusal_no_iserror (test_agentsroom_ctl.T2RefusalWithoutIsError) ... ok\ntest_valid_payload_is_ok (test_agentsroom_ctl.T2RefusalWithoutIsError) ... ok\ntest_matching_id_and_path_exits_0_with_name (test_agentsroom_ctl.T3ProjectValidation) ... ok\ntest_missing_args_exit_2_no_default_fallback (test_agentsroom_ctl.T3ProjectValidation) ... ok\ntest_path_unverifiable_when_local_api_down (test_agentsroom_ctl.T3ProjectValidation) ... ok\ntest_unknown_id_is_project_invalid_exit_3 (test_agentsroom_ctl.T3ProjectValidation) ... ok\ntest_wrong_path_is_project_mismatch_exit_3 (test_agentsroom_ctl.T3ProjectValidation) ... ok\ntest_json_body_parses (test_agentsroom_ctl.T4JsonSseParity) ... ok\ntest_mismatched_id_is_never_used (test_agentsroom_ctl.T4JsonSseParity) ... ok\ntest_no_data_line_is_invalid_response_not_empty_ok (test_agentsroom_ctl.T4JsonSseParity) ... ok\ntest_sse_body_parses_to_same_object (test_agentsroom_ctl.T4JsonSseParity) ... ok\ntest_agents_spawn_timeout_is_unknown_without_retry (test_agentsroom_ctl.T5AmbiguousTimeout) ... ok\ntest_read_timeout_budget_is_45s (test_agentsroom_ctl.T5AmbiguousTimeout) ... ok\ntest_token_redacted_in_transport_error (test_agentsroom_ctl.T6SecretRedaction) ... ok\n\n----------------------------------------------------------------------\nRan 33 tests in 0.029s\n\nOK\n",
+        "combined_output_sha256": "662b69e6f5c3b21552a9b0cf22d92e66dce2e2125ec83abdbef85c2d32133d54",
+        "source_sha256": "588ac5f798ee862c5d8d4e6452894d9c29055c0da412bf2aaee7a3df6307f498",
+        "tests_sha256": "feb005c98d27300f7cd623a24bd6b5bf96b2a95faa0cbd176942d766f2fad614"
+      },
+      {
+        "interpreter": "python3",
+        "version": "3.14.7",
+        "executable": "/Users/rig128gb/.homebrew/opt/python@3.14/bin/python3.14",
+        "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s capabilities/commands/tests -p test_agentsroom_ctl.py -v",
+        "exit_code": 0,
+        "tests": 33,
+        "result": "OK",
+        "combined_output": "test_all_cli_output_states_redact_both_credentials (test_agentsroom_ctl.CorrectiveRegressions.test_all_cli_output_states_redact_both_credentials) ... ok\ntest_cli_redacts_credentials_inside_json_encoded_text (test_agentsroom_ctl.CorrectiveRegressions.test_cli_redacts_credentials_inside_json_encoded_text) ... ok\ntest_empty_and_malformed_payloads_never_succeed (test_agentsroom_ctl.CorrectiveRegressions.test_empty_and_malformed_payloads_never_succeed) ... ok\ntest_initialize_rpc_error_stops_before_tool_request (test_agentsroom_ctl.CorrectiveRegressions.test_initialize_rpc_error_stops_before_tool_request) ... ok\ntest_initialize_transport_failures_are_preserved_without_retry (test_agentsroom_ctl.CorrectiveRegressions.test_initialize_transport_failures_are_preserved_without_retry) ... ok\ntest_live_accepts_native_members_payload (test_agentsroom_ctl.CorrectiveRegressions.test_live_accepts_native_members_payload) ... ok\ntest_local_api_uses_its_own_bearer_token (test_agentsroom_ctl.CorrectiveRegressions.test_local_api_uses_its_own_bearer_token) ... ok\ntest_local_api_without_credential_does_not_send (test_agentsroom_ctl.CorrectiveRegressions.test_local_api_without_credential_does_not_send) ... ok\ntest_mismatched_scope_blocks_every_project_read (test_agentsroom_ctl.CorrectiveRegressions.test_mismatched_scope_blocks_every_project_read) ... ok\ntest_multiline_sse_event_assembly (test_agentsroom_ctl.CorrectiveRegressions.test_multiline_sse_event_assembly) ... ok\ntest_only_read_commands_are_exposed (test_agentsroom_ctl.CorrectiveRegressions.test_only_read_commands_are_exposed) ... ok\ntest_raw_rpc_error_redacted_at_cli_boundary (test_agentsroom_ctl.CorrectiveRegressions.test_raw_rpc_error_redacted_at_cli_boundary) ... ok\ntest_response_id_type_must_match_for_json_and_sse (test_agentsroom_ctl.CorrectiveRegressions.test_response_id_type_must_match_for_json_and_sse) ... ok\ntest_status_reuses_validated_record_without_second_refusal_call (test_agentsroom_ctl.CorrectiveRegressions.test_status_reuses_validated_record_without_second_refusal_call) ... ok\ntest_structured_content_supported_and_failures_preserved (test_agentsroom_ctl.CorrectiveRegressions.test_structured_content_supported_and_failures_preserved) ... ok\ntest_typed_and_text_failures_never_succeed (test_agentsroom_ctl.CorrectiveRegressions.test_typed_and_text_failures_never_succeed) ... ok\ntest_status_never_emits_removed_tool (test_agentsroom_ctl.T1RemovedToolDrift.test_status_never_emits_removed_tool) ... ok\ntest_unknown_tool_error_is_refused_not_ok (test_agentsroom_ctl.T1RemovedToolDrift.test_unknown_tool_error_is_refused_not_ok) ... ok\ntest_iserror_true_refused (test_agentsroom_ctl.T2RefusalWithoutIsError.test_iserror_true_refused) ... ok\ntest_plain_text_refusal_no_iserror (test_agentsroom_ctl.T2RefusalWithoutIsError.test_plain_text_refusal_no_iserror) ... ok\ntest_valid_payload_is_ok (test_agentsroom_ctl.T2RefusalWithoutIsError.test_valid_payload_is_ok) ... ok\ntest_matching_id_and_path_exits_0_with_name (test_agentsroom_ctl.T3ProjectValidation.test_matching_id_and_path_exits_0_with_name) ... ok\ntest_missing_args_exit_2_no_default_fallback (test_agentsroom_ctl.T3ProjectValidation.test_missing_args_exit_2_no_default_fallback) ... ok\ntest_path_unverifiable_when_local_api_down (test_agentsroom_ctl.T3ProjectValidation.test_path_unverifiable_when_local_api_down) ... ok\ntest_unknown_id_is_project_invalid_exit_3 (test_agentsroom_ctl.T3ProjectValidation.test_unknown_id_is_project_invalid_exit_3) ... ok\ntest_wrong_path_is_project_mismatch_exit_3 (test_agentsroom_ctl.T3ProjectValidation.test_wrong_path_is_project_mismatch_exit_3) ... ok\ntest_json_body_parses (test_agentsroom_ctl.T4JsonSseParity.test_json_body_parses) ... ok\ntest_mismatched_id_is_never_used (test_agentsroom_ctl.T4JsonSseParity.test_mismatched_id_is_never_used) ... ok\ntest_no_data_line_is_invalid_response_not_empty_ok (test_agentsroom_ctl.T4JsonSseParity.test_no_data_line_is_invalid_response_not_empty_ok) ... ok\ntest_sse_body_parses_to_same_object (test_agentsroom_ctl.T4JsonSseParity.test_sse_body_parses_to_same_object) ... ok\ntest_agents_spawn_timeout_is_unknown_without_retry (test_agentsroom_ctl.T5AmbiguousTimeout.test_agents_spawn_timeout_is_unknown_without_retry) ... ok\ntest_read_timeout_budget_is_45s (test_agentsroom_ctl.T5AmbiguousTimeout.test_read_timeout_budget_is_45s) ... ok\ntest_token_redacted_in_transport_error (test_agentsroom_ctl.T6SecretRedaction.test_token_redacted_in_transport_error) ... ok\n\n----------------------------------------------------------------------\nRan 33 tests in 0.019s\n\nOK\n",
+        "combined_output_sha256": "d276c48d4dc06941e407cf253c32c49a4ebf5d9381d1e38e59c5b9d0cae16a98",
+        "source_sha256": "588ac5f798ee862c5d8d4e6452894d9c29055c0da412bf2aaee7a3df6307f498",
+        "tests_sha256": "feb005c98d27300f7cd623a24bd6b5bf96b2a95faa0cbd176942d766f2fad614"
+      }
+    ],
+    "post_suite_delta": "None. Both 33-test suites ran against the stable final source hash and current test hash."
+  },
+  "native_checks": [
+    {
+      "argv": [
+        "python3",
+        "/Users/rig128gb/Developer/rig-capabilities/capabilities/commands/agentsroom-ctl",
+        "status",
+        "--project-id",
+        "proj-1794869849823-9nubcx",
+        "--project-path",
+        "/Users/rig128gb/Developer/rig-capabilities",
+        "--json"
+      ],
+      "started_at": "2026-11-16T23:50:38.735726+00:00",
+      "exit_code": 0,
+      "state": "ok",
+      "ok": true,
+      "data_keys": [
+        "identity_source",
+        "project"
+      ],
+      "stdout_sha256": "07a82e60c071fef89deb35d25b252a20b4be2b309d995603184f9b8342fb9734",
+      "stderr_empty": true,
+      "output": {
+        "ok": true,
+        "state": "ok",
+        "data": {
+          "project": {
+            "id": "proj-1794869849823-9nubcx",
+            "name": "Autark RIG \u2014 Build & Integration",
+            "path": "/Users/rig128gb/Developer/rig-capabilities"
+          },
+          "identity_source": [
+            "mcp:projects_list",
+            "local_api:/v1/projects"
+          ]
+        },
+        "tool": "projects_list"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "/Users/rig128gb/Developer/rig-capabilities/capabilities/commands/agentsroom-ctl",
+        "status",
+        "--project-id",
+        "proj-1794869849823-9nubcx",
+        "--project-path",
+        "/Users/rig128gb/Developer/rig-capabilities-wrong",
+        "--json"
+      ],
+      "started_at": "2026-11-16T23:50:43.226617+00:00",
+      "exit_code": 3,
+      "state": "refused",
+      "ok": false,
+      "data_keys": [],
+      "stdout_sha256": "044db7f86b5cb96290e9bfa46dba6c7041d04a10f1a16b0c44443f14181fc529",
+      "stderr_empty": true,
+      "output": {
+        "ok": false,
+        "state": "refused",
+        "error": "project_mismatch: id proj-1794869849823-9nubcx is bound to /Users/rig128gb/Developer/rig-capabilities, not /Users/rig128gb/Developer/rig-capabilities-wrong",
+        "tool": "/v1/projects"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "/Users/rig128gb/Developer/rig-capabilities/capabilities/commands/agentsroom-ctl",
+        "teams",
+        "--project-id",
+        "proj-1794869849823-9nubcx",
+        "--project-path",
+        "/Users/rig128gb/Developer/rig-capabilities",
+        "--json"
+      ],
+      "started_at": "2026-11-16T23:50:46.869258+00:00",
+      "exit_code": 0,
+      "state": "ok",
+      "ok": true,
+      "data_keys": [
+        "note",
+        "projectList",
+        "teams",
+        "total"
+      ],
+      "stdout_sha256": "1755282742cf39a4cccdaf3f21f2f936ca843ab83163e67c2576ea4ed0aefc7d",
+      "stderr_empty": true
+    },
+    {
+      "argv": [
+        "python3",
+        "/Users/rig128gb/Developer/rig-capabilities/capabilities/commands/agentsroom-ctl",
+        "backlog",
+        "--project-id",
+        "proj-1794869849823-9nubcx",
+        "--project-path",
+        "/Users/rig128gb/Developer/rig-capabilities",
+        "--json"
+      ],
+      "started_at": "2026-11-16T23:50:52.188419+00:00",
+      "exit_code": 0,
+      "state": "ok",
+      "ok": true,
+      "data_keys": [
+        "count",
+        "tasks",
+        "total"
+      ],
+      "stdout_sha256": "782935bbe1e1da3f0d75f5a4bfab20d6ebd6b43668859f3fcaedb678535fbbda",
+      "stderr_empty": true
+    },
+    {
+      "argv": [
+        "python3",
+        "/Users/rig128gb/Developer/rig-capabilities/capabilities/commands/agentsroom-ctl",
+        "live",
+        "--project-id",
+        "proj-1794869849823-9nubcx",
+        "--project-path",
+        "/Users/rig128gb/Developer/rig-capabilities",
+        "--json"
+      ],
+      "started_at": "2026-11-16T23:50:58.192062+00:00",
+      "exit_code": 1,
+      "state": "invalid_response",
+      "ok": false,
+      "data_keys": [],
+      "stdout_sha256": "f6101b69eb6f0aee9e716a124921b59312c655c1fd293f252b7dc547fdbd1a07",
+      "stderr_empty": true
+    },
+    {
+      "argv": [
+        "python3",
+        "/Users/rig128gb/Developer/rig-capabilities/capabilities/commands/agentsroom-ctl",
+        "teams",
+        "--project-id",
+        "proj-1794869849823-9nubcx",
+        "--project-path",
+        "/Users/rig128gb/Developer/rig-capabilities-wrong",
+        "--json"
+      ],
+      "started_at": "2026-11-16T23:51:06.134485+00:00",
+      "exit_code": 3,
+      "state": "refused",
+      "ok": false,
+      "data_keys": [],
+      "stdout_sha256": "044db7f86b5cb96290e9bfa46dba6c7041d04a10f1a16b0c44443f14181fc529",
+      "stderr_empty": true,
+      "output": {
+        "ok": false,
+        "state": "refused",
+        "error": "project_mismatch: id proj-1794869849823-9nubcx is bound to /Users/rig128gb/Developer/rig-capabilities, not /Users/rig128gb/Developer/rig-capabilities-wrong",
+        "tool": "/v1/projects"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "/Users/rig128gb/Developer/rig-capabilities/capabilities/commands/agentsroom-ctl",
+        "live",
+        "--project-id",
+        "proj-1794869849823-9nubcx",
+        "--project-path",
+        "/Users/rig128gb/Developer/rig-capabilities",
+        "--json"
+      ],
+      "started_at": "2026-11-16T23:52:23.691793+00:00",
+      "exit_code": 0,
+      "state": "ok",
+      "ok": true,
+      "data_keys": [
+        "members",
+        "note",
+        "projectInbox",
+        "you"
+      ],
+      "stdout_sha256": "25cb04c7202d504bacd286b3d0c392686c6b3a722d9eadee6ea0b9ad961a6b8c",
+      "stderr_empty": true
+    }
+  ],
+  "gates": {
+    "repository_guard": "ALLOW for all three owned destinations",
+    "diff_check": "git diff --check exited 0, but source/tests are untracked, so no baseline diff was checked; not accepted as evidence.",
+    "global_startup": "RED, unchanged under scoped override",
+    "independent_review": "Root reports adapter/native review passed; final compatibility fixture acceptance remains with root.",
+    "install": "NOT AUTHORIZED YET",
+    "build_certification": "NOT CLAIMED",
+    "owned_file_trailing_whitespace": {
+      "passed": true
+    },
+    "syntax": "PASS: compile(source) and compile(tests) without writing bytecode",
+    "python_3_9_compatibility": "PASS: /usr/bin/python3 3.9.6, 33 tests, exit 0",
+    "current_python_compatibility": "PASS: python3 3.14.7, 33 tests, exit 0"
+  },
+  "unresolved": [
+    "Root final compatibility fixture acceptance and install clearance pending",
+    "No owner-bound worker dispatch or mutation exercised",
+    "No production acceptance or global-gate repair performed"
+  ],
+  "rollback": "No install performed; installed CLI remains its measured preimage. Preserve unrelated work and review only owned source/test/receipt changes.",
+  "compatibility_correction": {
+    "authorization": "Root explicitly authorized one evidence-backed fixture correction in the current stage, both Python interpreters, and members-shape regression; no installation.",
+    "reported_failure": "Xcode Python 3.9 HTTPError(fp=None).close() raises KeyError: file",
+    "repair": "Supply io.BytesIO(b\"Unauthorized\") as the HTTPError response fixture. Retain explicit close with no swallowed cleanup exceptions.",
+    "regression": "test_live_accepts_native_members_payload covers both empty and populated native members lists",
+    "source_unchanged": true,
+    "independent_review_reported_by_root": "Seven former defects and native status/projects/teams/backlog/wrongpath plus corrected live passed; final fixture review remains with root."
+  }
+}

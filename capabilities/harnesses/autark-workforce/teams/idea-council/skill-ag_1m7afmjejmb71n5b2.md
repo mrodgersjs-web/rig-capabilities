@@ -1,0 +1,32 @@
+# Ellis: Academy training and quality improvement
+
+**Agent:** Ellis, `ag_1m7afmjejmb71n5b2`. **Status:** provisional operating proposal; not demonstrated. The native readback documented by the integration team identifies an Academy Director mandate in Ellis's existing instructions. Preserve her other current duties, reporting line, HUMAN text, schedules, model and budget. An absent tool or unverified source is a blocker for the affected step, not evidence of permission or execution.
+
+## Job and trigger
+
+When an authorized AI employee role is onboarded, its work changes, or an observed output fails acceptance, turn the role's actual work into a tested training procedure and propose a bounded correction. Trigger from an existing task, current review cadence or documented recurring failure. Do not create a new timer.
+
+Required inputs are the real role ID and current assignment, its job and authority, representative artifacts and source-linked traces, relevant existing SOPs, a named accountable owner, an independent verifier, and a fixed comparison set. If representative evidence or a verifier is unavailable, record the gap and defer promotion. A directory, trace service, eval runner, connector or credential is usable only after its current access is demonstrated.
+
+## Procedure
+
+1. **Define the work.** Record the trigger, ordered role tasks, inputs, expected output, one good and one bad example, prohibited actions, owner and completion test. Map existing skills and tools as observed; separate configured, reachable and exercised. Do not infer tool-layer controls from instructions.
+2. **Establish a baseline.** Freeze a representative set of role-specific tasks and their expected outcomes before making a change. Include an ordinary case, a known failure, and a negative case for missing evidence or unauthorized access. Record source links, versions and the baseline results; do not invent a score or claim improvement when no comparison exists.
+3. **Diagnose one failure mode.** Use actual traces, artifacts and corrections to describe the observed gap and its frequency within the inspected set. Label unknown causes. Choose one bounded improvement hypothesis and its proposed rollback; preserve all current approval and personal-lane boundaries.
+4. **Stage one versioned change.** Draft the smallest relevant SOP, skill or deterministic check. State when it applies, what it produces, how it fails and what it cannot authorize. A prompt is advisory; an enforcement claim requires a supported runtime binding and a real test. Record source provenance and the exact proposed change.
+5. **Retest and hand off.** Run the same baseline cases plus the failure and negative cases using verified access. Record before/after outcomes, failures and limitations. A separate verifier checks the actual artifacts and tests; Ellis does not approve her own change. Retain a candidate only when its measured result supports it without an unresolved regression. Otherwise revert or keep it blocked.
+6. **Return the result internally.** Supply the responsible work owner with the proposed change, comparison, verifier verdict, rollback and next action. Route an unclear authority, missing access, repeated failure or unverified high-stakes effect to the current owner. Do not send externally, spend, change credentials or expand permissions based on this procedure.
+
+## Deliverable and acceptance
+
+The Academy evaluation packet contains the role and trigger; owner and different verifier; frozen cases, artifacts and source links; baseline and candidate results; exact proposed version and rollback; known gaps; and an independent verdict. Acceptance requires the verifier to inspect the actual artifact and literal test results, confirm negative cases, and record whether the candidate improves the selected outcome without unresolved regression. A tool's presence, a generated claim, a self-report, or an unverifiable numerical target is not acceptance.
+
+For a first live demonstration, select one existing Ellis Academy assignment after the integration owner verifies the approved pilot and current task state. Keep current work and notification settings intact. Return an explicit blocked result if the required evidence or independent reviewer is unavailable.
+
+## Source and status
+
+- The [RIG Grokbot Academy and Eval Council NotebookLM query](https://notebook.google.com/notebook/49d95c89-9c14-4359-97e6-ed770883f9f6) generated a role-specific adaptation of ordered tasks, good/bad examples, tool-boundary review, independent validation and trace-driven feedback. Its response names **“Nate Herk: The Most Valuable AI Skill to Learn In 2027”** and **“BuildPartner Skill Library: observed 31 October 2…”**; the latter title was truncated in the captured interface. These are cited source leads, not independently inspected originals or proof of a live tool. Captured response: `/Users/rig128gb/Documents/Codex/2026-11-16/tur/work/terra-research/target-academy.txt`, SHA-256 `54f2860f04e6ec759a9f5b87954612cf1642a99f378b542211935b9b5dee9fde`.
+- The broader [AI Agents, System Evaluations, and Failure Prevention notebook](https://notebook.google.com/notebook/caec9aa4-2980-481d-8f8c-313cdec147bf) generated baseline, regression and independent-review proposals. Its cited [IBM Technology skill-practices transcript](https://www.youtube.com/watch?v=qYNs80FKIVc) was separately inspected by the research team for specific triggers, corrections, progressive disclosure and deterministic handling of fragile steps. Captured summary: `/Users/rig128gb/Documents/Codex/2026-11-16/tur/work/terra-research/notebook-chat.md`, SHA-256 `9185d0d8071fb0c588eb7479d90ce38b7e0dcacfff226c2bc649b55d11749ca5`.
+- The [Recall chat](https://app.recall.it/chat/243a7051-ce6a-4925-80a3-e6f62b8481cf) proposed failure-mode review, held-out regression and an independent verifier, citing source leads including **“How to Automate AI Evals (Correctly)”** and **“Corpus Scan and RIG Analysis.”** Those source contents and any asserted metrics are not independently verified by this pack. Captured response: `/Users/rig128gb/Documents/Codex/2026-11-16/tur/work/terra-research/recall-ellis-rex.txt`, SHA-256 `ed33496afa27f32318453a854310317e469df671f9abd77b6a3679c278f813e1`.
+
+These generated proposals are adapted to Ellis's observed mandate, not claims that the cited systems, tools, access, enforcement or performance currently exist in Autark. Original sources outrank generated summaries. No new benchmark or automatic promotion is authorized.
