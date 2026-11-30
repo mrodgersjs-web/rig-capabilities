@@ -8,11 +8,6 @@ class Unreachable(Exception): pass
 class Refused(Exception): pass
 class EmptySurface(Exception): pass
 
-INIT = {"jsonrpc":"2.0","id":1,"method":"initialize","params":
-        {"protocolVersion":"2024-11-05","capabilities":{},
-         "clientInfo":{"name":"ar-dispatch","version":"1"}}}
-NOTIF = {"jsonrpc":"2.0","method":"notifications/initialized","params":{}}
-
 def _url(port, project_id, project_path):
     q = urllib.parse.urlencode({"AR_PROJECT_ID": project_id,
                                 "AR_PROJECT_PATH": project_path})
@@ -57,6 +52,12 @@ class McpClient:
             raise
         except Exception as e:
             raise Unreachable(repr(e)[:120])
+    def list_tools(self, project_id, project_path):
+        url=_url(self.port,project_id,project_path)
+        hdr,_=self._post(url,_INIT); sid=hdr.get("mcp-session-id")
+        self._post(url,_NOTIF,sid)
+        _,body=self._post(url,{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}},sid)
+        return json.loads(body)["result"]["tools"]
     def call_tool(self, tool, arguments, project_id, project_path):
         url = _url(self.port, project_id, project_path)
         init = {"jsonrpc":"2.0","id":1,"method":"initialize","params":
@@ -77,10 +78,3 @@ class McpClient:
         if "error" in j:
             raise Refused(str(j["error"].get("message"))[:120])
         return j["result"]
-
-    def list_tools(self, project_id, project_path):
-        url=_url(self.port, project_id, project_path)
-        hdr,_=self._post(url, INIT); sid=hdr.get("mcp-session-id")
-        self._post(url, NOTIF, sid)
-        _,body=self._post(url, {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}, sid)
-        return json.loads(body)["result"]["tools"]
