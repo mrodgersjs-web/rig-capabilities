@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jakebrain.appliance</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/mikerodgers/.jakebrain-v30/appliance/jakebrain_server.py</string>
+        <string>--host</string>
+        <string>0.0.0.0</string>
+        <string>--port</string>
+        <string>18890</string>
+        <string>--pulse-interval</string>
+        <string>300</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/mikerodgers/.jakebrain-v30</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/mikerodgers/.jakebrain-v30/logs/appliance.out.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/mikerodgers/.jakebrain-v30/logs/appliance.err.log</string>
+
+    <key>ProcessType</key>
+    <string>Standard</string>
+
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>JAKEBRAIN_DATA_DIR</key>
+        <string>/Users/mikerodgers/.jakebrain-v30/data</string>
+        <key>JAKEBRAIN_QNAP_DIR</key>
+        <string>/Users/mikerodgers/.jakebrain-v30/qnap_spool</string>
+        <key>JAKEBRAIN_ROLE</key>
+        <string>PRIMARY</string>
+        <key>JAKEBRAIN_PEER_URL</key>
+        <string>http://192.168.68.52:18890</string>
+        <key>JAKEBRAIN_LOCAL_LLM_TIMEOUT_SEC</key>
+        <string>45.0</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+</dict>
+</plist>

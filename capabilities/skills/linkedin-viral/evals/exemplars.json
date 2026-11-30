@@ -1,0 +1,384 @@
+{
+ "steps": [
+  {
+   "step": "lv-guard-preflight",
+   "good": "runs/<date>/preflight.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "runs/<date>/preflight.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-guard-lane-register",
+   "good": "runs/<date>/lane-decision.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "runs/<date>/lane-decision.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-guard-identity",
+   "good": "runs/<date>/identity-instruction.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "runs/<date>/identity-instruction.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-guard-draft-only",
+   "good": "runs/<date>/outward-ledger.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "runs/<date>/outward-ledger.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-guard-stop-signals",
+   "good": "runs/<date>/stop-log.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "runs/<date>/stop-log.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-strategy",
+   "good": "strategy/LANE-STRATEGY.md written with status draft and every field sourced; done-test exits 0.",
+   "bad": "strategy/LANE-STRATEGY.md missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-strategy-metric-ladder",
+   "good": "measure/ladder.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "measure/ladder.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-strategy-pillars",
+   "good": "plan/pillars.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "plan/pillars.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-strategy-open-decisions",
+   "good": "strategy/OPEN-DECISIONS.md written with status draft and every field sourced; done-test exits 0.",
+   "bad": "strategy/OPEN-DECISIONS.md missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-research-own-history",
+   "good": "research/own-history.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "research/own-history.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-research-median-map",
+   "good": "research/median-<topic>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "research/median-<topic>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-research-forbidden-list",
+   "good": "research/forbidden-<topic>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "research/forbidden-<topic>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-research-pop-calendar",
+   "good": "plan/pop-calendar.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "plan/pop-calendar.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-research-niche",
+   "good": "research/icp-language.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "research/icp-language.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-research-creator-corpus",
+   "good": "research/pattern-<name>.md written with status draft and every field sourced; done-test exits 0.",
+   "bad": "research/pattern-<name>.md missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-research-eden-discover",
+   "good": "plan/backlog.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "plan/backlog.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-plan",
+   "good": "plan/week-<iso>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "plan/week-<iso>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-plan-matrix",
+   "good": "plan/matrix.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "plan/matrix.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-plan-slot-ledger",
+   "good": "plan/slot-ledger.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "plan/slot-ledger.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-plan-same-day-guard",
+   "good": "runs/<date>/same-day-<draft>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "runs/<date>/same-day-<draft>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-plan-backlog-prune",
+   "good": "plan/backlog-ranked.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "plan/backlog-ranked.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-hooks",
+   "good": "drafts/<id>/hooks.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/hooks.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-hooks-pop-reference",
+   "good": "drafts/<id>/pop-facts.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/pop-facts.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-hooks-shootout",
+   "good": "drafts/<id>/hooks-ranked.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/hooks-ranked.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-hooks-taxonomy-tag",
+   "good": "research/hook-tags.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "research/hook-tags.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-draft",
+   "good": "drafts/<id>/draft.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/draft.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-draft-voice",
+   "good": "draft/voice-<lane>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "draft/voice-<lane>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-draft-comms-sequence",
+   "good": "drafts/<id>/comms-map.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/comms-map.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-draft-format",
+   "good": "drafts/<id>/draft.json with the body re-laid-out, plus drafts/<id>/format-report.json listing each format rule applied written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/draft.json with the body re-laid-out, plus drafts/<id>/format-report.json listing each format rule applied missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-draft-quote",
+   "good": "drafts/<id>/draft.json with the quote block, plus drafts/<id>/quote-source.json holding the exact quote, speaker, source URL and checked date written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/draft.json with the quote block, plus drafts/<id>/quote-source.json holding the exact quote, speaker, source URL and checked date missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-draft-first-comment",
+   "good": "drafts/<id>/first-comment.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/first-comment.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-draft-claims-table",
+   "good": "drafts/<id>/claims.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/claims.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-draft-carousel-script",
+   "good": "drafts/<id>/carousel.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/carousel.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-visuals",
+   "good": "drafts/<id>/visual-decision.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/visual-decision.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-visuals-brief",
+   "good": "drafts/<id>/brief.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/brief.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-visuals-carousel",
+   "good": "drafts/<id>/carousel-render.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/carousel-render.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-visuals-infographic",
+   "good": "drafts/<id>/infographic.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/infographic.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-visuals-check",
+   "good": "drafts/<id>/visual-check.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/visual-check.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-gate",
+   "good": "drafts/<id>/gate.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/gate.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-gate-claim-lint",
+   "good": "drafts/<id>/claim-lint.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/claim-lint.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-gate-register-fit",
+   "good": "drafts/<id>/register-fit.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/register-fit.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-gate-viral-risk",
+   "good": "drafts/<id>/viral-risk.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/viral-risk.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-gate-slop",
+   "good": "drafts/<id>/slop.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/slop.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-gate-image",
+   "good": "drafts/<id>/image-gate.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/image-gate.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-gate-score",
+   "good": "drafts/<id>/score.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/score.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-gate-reword",
+   "good": "drafts/<id>/reword-<n>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "drafts/<id>/reword-<n>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-gate-approval-packet",
+   "good": "packets/<id>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "packets/<id>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-launch",
+   "good": "handoff/<id>/eden-draft.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "handoff/<id>/eden-draft.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-launch-approval-verify",
+   "good": "handoff/<id>/approval-verify.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "handoff/<id>/approval-verify.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-launch-pre-slot",
+   "good": "runs/<date>/pre-slot.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "runs/<date>/pre-slot.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-launch-golden-hour",
+   "good": "handoff/<id>/golden-hour.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "handoff/<id>/golden-hour.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-launch-readback",
+   "good": "handoff/<id>/readback.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "handoff/<id>/readback.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-engage",
+   "good": "engage/batch-<date>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "engage/batch-<date>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-engage-comment-draft",
+   "good": "engage/comments/<id>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "engage/comments/<id>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-engage-reply-draft",
+   "good": "engage/replies-<post>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "engage/replies-<post>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-engage-target-list",
+   "good": "engage/targets.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "engage/targets.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-engage-inbound-triage",
+   "good": "engage/inbound-<date>.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "engage/inbound-<date>.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-network",
+   "good": "network/week-<iso>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "network/week-<iso>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-outreach",
+   "good": "network/notes/<id>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "network/notes/<id>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-outreach-follower",
+   "good": "network/follower/<id>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "network/follower/<id>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-network-warm-path",
+   "good": "network/warm/<target>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "network/warm/<target>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-profile",
+   "good": "profile/personal-audit-<date>.md written with status draft and every field sourced; done-test exits 0.",
+   "bad": "profile/personal-audit-<date>.md missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-profile-company-page",
+   "good": "profile/page-audit-<date>.md written with status draft and every field sourced; done-test exits 0.",
+   "bad": "profile/page-audit-<date>.md missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-profile-edit-packet",
+   "good": "profile/edit-packet-<date>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "profile/edit-packet-<date>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-measure",
+   "good": "measure/pass-<date>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "measure/pass-<date>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-measure-t24",
+   "good": "measure/t24-<date>.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "measure/t24-<date>.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-measure-scorecard",
+   "good": "measure/scorecard-<iso>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "measure/scorecard-<iso>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-measure-register-split",
+   "good": "measure/register-split-<date>.md written with status draft and every field sourced; done-test exits 0.",
+   "bad": "measure/register-split-<date>.md missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-measure-calibration",
+   "good": "calibrate/result-<date>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "calibrate/result-<date>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-distribute",
+   "good": "distribute/<id>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "distribute/<id>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-learn-retro",
+   "good": "loop/retro-<iso>.md written with status draft and every field sourced; done-test exits 0.",
+   "bad": "loop/retro-<iso>.md missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-learn-golden-set",
+   "good": "golden/own-<lane>.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "golden/own-<lane>.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-learn-kill-list",
+   "good": "loop/kill-list-<date>.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "loop/kill-list-<date>.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-run-daily",
+   "good": "runs/<date>/coverage.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "runs/<date>/coverage.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-canvas-sync",
+   "good": "runs/<date>/canvas-sync.json written with status draft and every field sourced; done-test exits 0.",
+   "bad": "runs/<date>/canvas-sync.json missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  },
+  {
+   "step": "lv-learn-lesson",
+   "good": "loop/lessons.jsonl written with status draft and every field sourced; done-test exits 0.",
+   "bad": "loop/lessons.jsonl missing, or written with an unsourced value or an outward status; done-test exits non-zero."
+  }
+ ]
+}

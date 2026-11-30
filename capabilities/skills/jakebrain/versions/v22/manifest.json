@@ -1,0 +1,73 @@
+{
+  "version": "v22",
+  "title": "Hyper-Memory & Temporal Knowledge Graph Engine",
+  "layer_count": 10,
+  "stdlib_only": true,
+  "entrypoints": {
+    "run_layer": "engine:run_layer",
+    "run_all_layers": "engine:run_all_layers",
+    "self_test": "engine:self_test"
+  },
+  "layers": [
+    {
+      "id": "v22.L01",
+      "layer_num": 1,
+      "name": "bi_temporal_entity_versioning",
+      "summary": "Tracks entities with valid_from, valid_to, observed_at, writes to state when provided, and supports point-in-time queries."
+    },
+    {
+      "id": "v22.L02",
+      "layer_num": 2,
+      "name": "hybrid_outcome_ranker",
+      "summary": "Computes combined retrieval score 0.45*bm25_norm + 0.30*recency_decay + 0.25*outcome_weight with exponential half-life decay."
+    },
+    {
+      "id": "v22.L03",
+      "layer_num": 3,
+      "name": "causal_graph_impact_traversal",
+      "summary": "Cycle-safe BFS/DFS over entity edges returning multi-hop blast radius, dependency chains, and cycle warnings."
+    },
+    {
+      "id": "v22.L04",
+      "layer_num": 4,
+      "name": "graveyard_fingerprint_blocker",
+      "summary": "Generates deterministic SHA-256 approach fingerprints and blocks proposed approaches matching known dead-ends."
+    },
+    {
+      "id": "v22.L05",
+      "layer_num": 5,
+      "name": "temporal_contradiction_resolver",
+      "summary": "Detects conflicting attribute claims on an entity and supersedes older claims by timestamp with full provenance."
+    },
+    {
+      "id": "v22.L06",
+      "layer_num": 6,
+      "name": "coala_memory_promoter",
+      "summary": "Promotes high-salience Working items -> Episodic traces -> Semantic facts based on recurrence and outcome thresholds."
+    },
+    {
+      "id": "v22.L07",
+      "layer_num": 7,
+      "name": "nmem_immune_poison_screen",
+      "summary": "Prompt-injection, role-override, secret-exfil, and instruction-smuggling scanner returning ALLOW | QUARANTINE | BLOCK."
+    },
+    {
+      "id": "v22.L08",
+      "layer_num": 8,
+      "name": "federated_memory_merger",
+      "summary": "Merges and deduplicates records across 5 stores preserving provenance, content hashes, and source priority order."
+    },
+    {
+      "id": "v22.L09",
+      "layer_num": 9,
+      "name": "progressive_disclosure_compactor",
+      "summary": "Enforces bytes/4 token budget, computes L1 3,000-token headroom, and drops lowest-salience items while keeping pinned invariants."
+    },
+    {
+      "id": "v22.L10",
+      "layer_num": 10,
+      "name": "merkle_memory_receipt",
+      "summary": "Builds deterministic SHA-256 Merkle root and verifiable inclusion proof write-receipt over a batch of memory records."
+    }
+  ]
+}

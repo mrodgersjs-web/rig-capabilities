@@ -1,0 +1,38 @@
+{
+ "type": "object",
+ "required": [
+  "draft_id",
+  "predicted_band",
+  "produced_by",
+  "made_at",
+  "metric"
+ ],
+ "properties": {
+  "draft_id": {
+   "type": "string"
+  },
+  "metric": {
+   "type": "string"
+  },
+  "predicted_band": {
+   "enum": [
+    "low",
+    "mid",
+    "high"
+   ]
+  },
+  "probability": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1
+  },
+  "produced_by": {
+   "type": "string",
+   "description": "model, rubric or decision id"
+  },
+  "made_at": {
+   "type": "string",
+   "description": "ISO time with offset, before approval"
+  }
+ }
+}

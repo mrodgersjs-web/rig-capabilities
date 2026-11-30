@@ -1,0 +1,73 @@
+{
+  "version": "v23",
+  "title": "Adversarial Council & Roast Room Swarm Intelligence",
+  "layer_count": 10,
+  "stdlib_only": true,
+  "entrypoints": {
+    "run_layer": "engine:run_layer",
+    "run_all_layers": "engine:run_all_layers",
+    "self_test": "engine:self_test"
+  },
+  "layers": [
+    {
+      "id": "v23.L01",
+      "layer_num": 1,
+      "name": "falsifiable_decision_framer",
+      "summary": "Validates question, horizon, observable outcome, and distinctness of options A-D (rejects umbrella options)."
+    },
+    {
+      "id": "v23.L02",
+      "layer_num": 2,
+      "name": "dynamic_25_seat_selector",
+      "summary": "Reads real 18 council + 7 roast-room seat docs, computes SHA-256 doc IDs, and selects optimal panel by domain."
+    },
+    {
+      "id": "v23.L03",
+      "layer_num": 3,
+      "name": "frozen_brief_sealer",
+      "summary": "Seals identical zero-anchoring brief packet with SHA-256 hash so Round-1 subagents never leak peer opinions."
+    },
+    {
+      "id": "v23.L04",
+      "layer_num": 4,
+      "name": "round1_vote_validator",
+      "summary": "Validates Round-1 votes (distinct seats, legal options, 0-10 scores, rationale/unknown/failure) and rejects invented metrics."
+    },
+    {
+      "id": "v23.L05",
+      "layer_num": 5,
+      "name": "max_disagreement_rebuttal_router",
+      "summary": "Computes pairwise score distances, pairs strongest opponents for Round-2 rebuttal, and forces 2-seat steelman if unanimous."
+    },
+    {
+      "id": "v23.L06",
+      "layer_num": 6,
+      "name": "bayesian_conviction_tracker",
+      "summary": "Computes Round-1 -> Round-2 belief shifts, mean/std-dev deltas, and decisive arguments that moved seats."
+    },
+    {
+      "id": "v23.L07",
+      "layer_num": 7,
+      "name": "premortem_blackswan_extractor",
+      "summary": "Aggregates seat failure cases into severity x likelihood matrix separating Type-2 reversible vs Type-1 ruinous risks."
+    },
+    {
+      "id": "v23.L08",
+      "layer_num": 8,
+      "name": "unweighted_tally_and_dissent",
+      "summary": "Tallies votes and unweighted mean scores honestly, reports ties, and isolates strongest minority dissent + answer."
+    },
+    {
+      "id": "v23.L09",
+      "layer_num": 9,
+      "name": "roast_room_artifact_builder",
+      "summary": "Builds render-room.mjs-validated final.json schema payload verifying all required keys and 7-seat roast structure."
+    },
+    {
+      "id": "v23.L10",
+      "layer_num": 10,
+      "name": "cofounder_verdict_sealer",
+      "summary": "Emits ONE co-founder recommendation, next internal step with owner/deadline, falsifiable stop criterion, and persists to state."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+ "type": "object",
+ "required": [
+  "targets"
+ ],
+ "properties": {
+  "follow_cap_per_day": {
+   "type": "integer",
+   "maximum": 15,
+   "description": "guard/caps.json; the banner rules first"
+  },
+  "targets": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "handle",
+     "reason",
+     "lane",
+     "last_engaged"
+    ],
+    "properties": {
+     "handle": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "lane": {
+      "enum": [
+       "personal",
+       "rig_page"
+      ]
+     },
+     "last_engaged": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "follow_candidate": {
+      "type": "boolean"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "type": "object",
+ "required": [
+  "lane",
+  "options"
+ ],
+ "properties": {
+  "lane": {
+   "enum": [
+    "personal",
+    "rig_page"
+   ]
+  },
+  "options": {
+   "type": "array",
+   "minItems": 3,
+   "items": {
+    "type": "object",
+    "required": [
+     "text",
+     "claim"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 220
+     },
+     "claim": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

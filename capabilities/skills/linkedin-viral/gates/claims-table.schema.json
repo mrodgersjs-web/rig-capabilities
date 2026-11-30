@@ -1,0 +1,45 @@
+{
+ "type": "object",
+ "required": [
+  "draft_id",
+  "claims"
+ ],
+ "properties": {
+  "draft_id": {
+   "type": "string"
+  },
+  "claims": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "claim",
+     "source",
+     "date"
+    ],
+    "properties": {
+     "claim": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string",
+      "description": "file path or read-back id"
+     },
+     "date": {
+      "type": "string",
+      "format": "date"
+     },
+     "kind": {
+      "enum": [
+       "number",
+       "quote",
+       "name",
+       "event"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

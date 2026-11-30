@@ -1,0 +1,25 @@
+{
+ "type": "object",
+ "required": [
+  "date",
+  "comments",
+  "status"
+ ],
+ "properties": {
+  "date": {
+   "type": "string",
+   "format": "date"
+  },
+  "comments": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 5,
+   "items": {
+    "$ref": "comment.schema.json"
+   }
+  },
+  "status": {
+   "const": "draft"
+  }
+ }
+}

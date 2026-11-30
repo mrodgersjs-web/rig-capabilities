@@ -1,0 +1,79 @@
+{
+  "version": "v24",
+  "title": "Autonomous DAG Planning, Resource Economics & Simulation Engine",
+  "schema_version": "24.0.0",
+  "layer_count": 10,
+  "stdlib_only": true,
+  "entry_module": "engine.py",
+  "test_module": "test_v24.py",
+  "exports": [
+    "VERSION",
+    "TITLE",
+    "LAYER_SPECS",
+    "run_layer",
+    "run_all_layers",
+    "self_test"
+  ],
+  "layers": [
+    {
+      "id": "v24.L01",
+      "layer_num": 1,
+      "name": "dag_topological_decomposer",
+      "summary": "Kahn's topological sort over task nodes/edges; detects cycles and missing dependencies cleanly."
+    },
+    {
+      "id": "v24.L02",
+      "layer_num": 2,
+      "name": "critical_path_wave_scheduler",
+      "summary": "Computes earliest/latest start, slack, critical path, and parallel execution waves (flags fake serial waits where a step does not consume its predecessor's output)."
+    },
+    {
+      "id": "v24.L03",
+      "layer_num": 3,
+      "name": "disjoint_write_scope_guard",
+      "summary": "Normalizes file/dir write scopes across parallel workers and mathematically proves zero overlapping write paths (returns exact collision pairs if any)."
+    },
+    {
+      "id": "v24.L04",
+      "layer_num": 4,
+      "name": "model_pool_failover_planner",
+      "summary": "Assigns distinct non-throttled model pools to parallel workers, enforces seat-spread, and computes ordered failover chains on 429/410/usage limits."
+    },
+    {
+      "id": "v24.L05",
+      "layer_num": 5,
+      "name": "roi_and_spend_governor",
+      "summary": "Evaluates expected value vs hours/dollars, enforces $300 Jake-CEO spend escalation floor, and returns APPROVE | ESCALATE_MIKE | KILL."
+    },
+    {
+      "id": "v24.L06",
+      "layer_num": 6,
+      "name": "capacity_load_pushback",
+      "summary": "Evaluates open loops (goals + packets + crons) against soft cap 25 and hard cap 40; generates data-backed co-founder pushback when high or over."
+    },
+    {
+      "id": "v24.L07",
+      "layer_num": 7,
+      "name": "blast_radius_reversibility",
+      "summary": "Classifies changes into Type-1 (irreversible/outward) vs Type-2 (reversible/inward) doors, computes blast radius score, and builds mandatory backup + rollback steps."
+    },
+    {
+      "id": "v24.L08",
+      "layer_num": 8,
+      "name": "seeded_scenario_simulator",
+      "summary": "Deterministic seeded Monte-Carlo (N=500) latency/cost/success-probability simulation returning P10/P50/P90 and tail-risk warnings."
+    },
+    {
+      "id": "v24.L09",
+      "layer_num": 9,
+      "name": "retry_and_budget_breaker",
+      "summary": "Enforces turn caps, minute ceilings, and runaway-retry kill-switches so loops never spin indefinitely."
+    },
+    {
+      "id": "v24.L10",
+      "layer_num": 10,
+      "name": "done_test_contract_sealer",
+      "summary": "Validates that every milestone carries an executable done-test command + expected exit code 0 and seals the plan contract with SHA-256."
+    }
+  ]
+}

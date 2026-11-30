@@ -1,0 +1,60 @@
+{
+ "type": "object",
+ "required": [
+  "subject_id",
+  "sha12",
+  "checks",
+  "decision_id",
+  "run_at"
+ ],
+ "properties": {
+  "subject_id": {
+   "type": "string"
+  },
+  "sha12": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{12}$"
+  },
+  "decision_id": {
+   "type": "string"
+  },
+  "run_at": {
+   "type": "string"
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "probabilities"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "probabilities": {
+      "type": "object"
+     },
+     "status": {
+      "enum": [
+       "pass",
+       "fail",
+       "DEFERRED"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "not": {
+  "required": [
+   "self_verdict"
+  ]
+ },
+ "description": "Records labels and probabilities from the judge; never a verdict the drafting step wrote about itself."
+}

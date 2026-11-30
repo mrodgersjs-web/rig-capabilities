@@ -1,0 +1,79 @@
+{
+  "version": "v25",
+  "title": "Bidirectional Jake <-> Owen Distributed Execution Fabric",
+  "schema_version": "25.0.0",
+  "layer_count": 10,
+  "stdlib_only": true,
+  "entry_module": "engine.py",
+  "test_module": "test_v25.py",
+  "exports": [
+    "VERSION",
+    "TITLE",
+    "LAYER_SPECS",
+    "run_layer",
+    "run_all_layers",
+    "self_test"
+  ],
+  "layers": [
+    {
+      "id": "v25.L01",
+      "layer_num": 1,
+      "name": "five_stage_handoff_compiler",
+      "summary": "Compiles canonical Intent, Plan, Delegation, Verification, and Consolidation envelopes aligned with handoff-schemas.json."
+    },
+    {
+      "id": "v25.L02",
+      "layer_num": 2,
+      "name": "envelope_schema_and_signer",
+      "summary": "Validates required fields/types and signs canonical JSON payload with SHA-256 digest + monotonic nonce."
+    },
+    {
+      "id": "v25.L03",
+      "layer_num": 3,
+      "name": "idempotent_outbox_queue",
+      "summary": "Enqueues into jake_to_owen_queue (via state when given) with deterministic idempotency keys preventing duplicate dispatch on retry/restart."
+    },
+    {
+      "id": "v25.L04",
+      "layer_num": 4,
+      "name": "gate_d_exact_text_guard",
+      "summary": "Hard Gate-D interceptor for outbound Owen chat messages - stages drafts ONLY and refuses live send unless approved_send=True AND hmac.compare_digest(sha256, approved_hash) passes AND outward block is lifted."
+    },
+    {
+      "id": "v25.L05",
+      "layer_num": 5,
+      "name": "autark_cursor_monotonicity",
+      "summary": "Tracks ch_1m78pfsw0vy2sqpbf sequence cursor (last-seq), prevents backwards rewind/duplicate replay, and parses asks targeting Jake (ext:api:e67228beac:Jake)."
+    },
+    {
+      "id": "v25.L06",
+      "layer_num": 6,
+      "name": "rig96gb_execution_verifier",
+      "summary": "Enforces the standing Owen verification rule - rejects claims backed only by owner label ag_1m73yrcknax6r8frz and requires wf CLI run evidence + artifact hashes from rig96gb."
+    },
+    {
+      "id": "v25.L07",
+      "layer_num": 7,
+      "name": "cross_agent_lease_arbiter",
+      "summary": "Implements single-writer file/repo lease acquisition, TTL expiration, and conflict refusal between Jake (rig128gb) and Owen (rig96gb)."
+    },
+    {
+      "id": "v25.L08",
+      "layer_num": 8,
+      "name": "owen_telemetry_normalizer",
+      "summary": "Normalizes incoming Owen status/run telemetry into structured owen_to_jake_telemetry records and surfaces stalled/blocked tasks immediately."
+    },
+    {
+      "id": "v25.L09",
+      "layer_num": 9,
+      "name": "fleet_node_workload_router",
+      "summary": "Routes jobs across rig128gb (cockpit/browser, laptop load cap <=40), rig96gb (Owen/always-on Hermes), and rig256gb (heavy reads/LiteLLM/local models)."
+    },
+    {
+      "id": "v25.L10",
+      "layer_num": 10,
+      "name": "handoff_receipt_auditor",
+      "summary": "Verifies end-to-end receipt linkage from Intent -> Delegation -> Verification -> Consolidation with zero dangling handoffs."
+    }
+  ]
+}

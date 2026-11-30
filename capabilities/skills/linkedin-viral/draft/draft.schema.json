@@ -1,0 +1,50 @@
+{
+ "type": "object",
+ "required": [
+  "id",
+  "lane",
+  "text",
+  "sha12",
+  "claims_table_ref",
+  "hook_id",
+  "visual_ref",
+  "status"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "lane": {
+   "enum": [
+    "personal",
+    "rig_page"
+   ]
+  },
+  "text": {
+   "type": "string"
+  },
+  "sha12": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{12}$"
+  },
+  "claims_table_ref": {
+   "type": "string"
+  },
+  "hook_id": {
+   "type": "string"
+  },
+  "visual_ref": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "held",
+    "approved_text"
+   ]
+  }
+ }
+}

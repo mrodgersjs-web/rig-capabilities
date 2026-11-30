@@ -1,0 +1,17 @@
+{
+ "window_hours": 24,
+ "source": "eden_records",
+ "rows_read": [
+  "posted",
+  "scheduled"
+ ],
+ "compare": [
+  "hook_line",
+  "headline_entities"
+ ],
+ "on_match": "hold_as_draft",
+ "on_skip": {
+  "log_reason_to": "plan/same-day-skips.jsonl"
+ },
+ "rule": "Same profile, same hook line or same headline entities inside 24 hours holds the new draft."
+}

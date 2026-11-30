@@ -1,0 +1,729 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rig.internal/schemas/jakebrain/v20/handoff-schemas.json",
+  "title": "JakeBrain v20 Execution Pipeline Handoff Schemas",
+  "description": "Strict JSON Schema (Draft 2020-12) contracts governing deterministic state transitions and RPC/queue handoffs across Jake (CEO/Co-Founder), Owen (Autark Builder/Executor), Council of High Intelligence + Roast Room (18+7 Adversarial Swarm), and Goldfish Verifier.",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/IntentPacket" },
+    { "$ref": "#/$defs/ExecutivePlanPacket" },
+    { "$ref": "#/$defs/DelegationContract" },
+    { "$ref": "#/$defs/VerificationProofPacket" },
+    { "$ref": "#/$defs/ConsolidationPacket" },
+    { "$ref": "#/$defs/CouncilRoastVerdict" },
+    { "$ref": "#/$defs/OwenBridgeEnvelope" },
+    { "$ref": "#/$defs/StageBoundaryCheckpoint" }
+  ],
+  "$defs": {
+    "IntentPacket": {
+      "title": "IntentPacket",
+      "description": "Emitted at Stage 1 Boundary (Step 12: CKPT-S1-012). Captures parsed user signal, hydrated episodic/semantic/Recall/GBrain context, Graveyard anti-patterns, active learned heuristics, hard floor constraints, and initial repo snapshot.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_type",
+        "schema_version",
+        "intent_id",
+        "session_id",
+        "timestamp_utc",
+        "checkpoint_id",
+        "actor_owner",
+        "metaskill_id",
+        "raw_signal",
+        "parsed_intent",
+        "memory_hydration",
+        "graveyard_warnings",
+        "learned_heuristics_injected",
+        "hard_floor_locks",
+        "repo_snapshot"
+      ],
+      "properties": {
+        "packet_type": { "const": "IntentPacket" },
+        "schema_version": { "const": "20.0.0" },
+        "intent_id": { "type": "string", "pattern": "^INT-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "session_id": { "type": "string", "minLength": 6 },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "checkpoint_id": { "const": "CKPT-S1-012" },
+        "actor_owner": { "enum": ["Jake", "Jake+Owen"] },
+        "metaskill_id": { "type": "string", "pattern": "^meta-(0[1-9]|1[0-8])$" },
+        "raw_signal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_channel", "raw_text", "sha256_hash"],
+          "properties": {
+            "source_channel": { "enum": ["aside_chat", "telegram", "orca_terminal", "routine_cron", "autark_rpc", "voice_orb"] },
+            "raw_text": { "type": "string", "minLength": 1 },
+            "sha256_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          }
+        },
+        "parsed_intent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["domain_lane", "primary_objective", "deliverable_type", "urgency_slot", "is_outward_facing"],
+          "properties": {
+            "domain_lane": { "type": "string", "minLength": 2 },
+            "primary_objective": { "type": "string", "minLength": 5 },
+            "deliverable_type": { "enum": ["code_patch", "skill_pack", "browser_action", "held_draft_packet", "ops_remediation", "research_dossier", "memory_consolidation"] },
+            "urgency_slot": { "enum": ["immediate", "mike_time_morning", "mike_time_midday", "mike_time_evening", "night_window"] },
+            "is_outward_facing": { "type": "boolean" }
+          }
+        },
+        "memory_hydration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rig_memory_os_package_id", "episodic_refs", "semantic_refs", "recall_card_ids", "gbrain_node_ids", "forage_salience_top_k"],
+          "properties": {
+            "rig_memory_os_package_id": { "type": "string" },
+            "episodic_refs": { "type": "array", "items": { "type": "string" } },
+            "semantic_refs": { "type": "array", "items": { "type": "string" } },
+            "recall_card_ids": { "type": "array", "items": { "type": "string" } },
+            "gbrain_node_ids": { "type": "array", "items": { "type": "string" } },
+            "forage_salience_top_k": { "type": "integer", "minimum": 0, "maximum": 50 }
+          }
+        },
+        "graveyard_warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tombstone_id", "failed_pattern", "avoidance_directive"],
+            "properties": {
+              "tombstone_id": { "type": "string" },
+              "failed_pattern": { "type": "string" },
+              "avoidance_directive": { "type": "string" }
+            }
+          }
+        },
+        "learned_heuristics_injected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rule_id", "confidence", "directive"],
+            "properties": {
+              "rule_id": { "type": "string" },
+              "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "directive": { "type": "string" }
+            }
+          }
+        },
+        "hard_floor_locks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["no_oracle_enforced", "minors_floor_clean", "james_lane_isolated", "outward_gate_d_armed", "secrets_keychain_only", "banned_words_clean"],
+          "properties": {
+            "no_oracle_enforced": { "const": true },
+            "minors_floor_clean": { "const": true },
+            "james_lane_isolated": { "const": true },
+            "outward_gate_d_armed": { "type": "boolean" },
+            "secrets_keychain_only": { "const": true },
+            "banned_words_clean": { "const": true }
+          }
+        },
+        "repo_snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["working_dir", "git_branch", "git_head_sha", "is_dirty"],
+          "properties": {
+            "working_dir": { "type": "string" },
+            "git_branch": { "type": "string" },
+            "git_head_sha": { "type": "string" },
+            "is_dirty": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "CouncilRoastVerdict": {
+      "title": "CouncilRoastVerdict",
+      "description": "Emitted during Stage 2 (Steps 17-19) by the 18-Seat Council of High Intelligence and 7-Icon Roast Room adversarial swarm gate.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_type",
+        "schema_version",
+        "verdict_id",
+        "intent_id",
+        "timestamp_utc",
+        "actor_owner",
+        "council_quorum",
+        "roast_room_quorum",
+        "composite_score",
+        "gate_decision",
+        "blocking_objections",
+        "mandatory_amendments",
+        "jev_decision_id"
+      ],
+      "properties": {
+        "packet_type": { "const": "CouncilRoastVerdict" },
+        "schema_version": { "const": "20.0.0" },
+        "verdict_id": { "type": "string", "pattern": "^CRV-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "intent_id": { "type": "string", "pattern": "^INT-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "actor_owner": { "const": "Council-Swarm" },
+        "council_quorum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seats_convened", "doc_ids_loaded", "seat_votes"],
+          "properties": {
+            "seats_convened": { "type": "integer", "minimum": 1, "maximum": 18 },
+            "doc_ids_loaded": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 18,
+              "items": { "type": "string", "minLength": 3 }
+            },
+            "seat_votes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["seat_id", "backing_doc_id", "vote", "rationale"],
+                "properties": {
+                  "seat_id": { "type": "string" },
+                  "backing_doc_id": { "type": "string" },
+                  "vote": { "enum": ["APPROVE", "AMEND", "VETO"] },
+                  "rationale": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "roast_room_quorum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["icons_convened", "attack_vectors_tested", "surviving_flaws"],
+          "properties": {
+            "icons_convened": { "type": "integer", "minimum": 1, "maximum": 7 },
+            "attack_vectors_tested": { "type": "array", "items": { "type": "string" } },
+            "surviving_flaws": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "composite_score": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+        "gate_decision": { "enum": ["PASS", "AMEND_REQUIRED", "BLOCK", "DEFERRED"] },
+        "blocking_objections": { "type": "array", "items": { "type": "string" } },
+        "mandatory_amendments": { "type": "array", "items": { "type": "string" } },
+        "jev_decision_id": { "type": "string", "minLength": 4 }
+      }
+    },
+    "ExecutivePlanPacket": {
+      "title": "ExecutivePlanPacket",
+      "description": "Emitted at Stage 2 Boundary (Step 24: CKPT-S2-024) by Jake after ROI scoring, blast-radius check, Council/Roast gate, DAG synthesis, jev_route model pinning, and rollback anchor creation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_type",
+        "schema_version",
+        "plan_id",
+        "intent_id",
+        "checkpoint_id",
+        "timestamp_utc",
+        "actor_owner",
+        "metaskill_id",
+        "roi_assessment",
+        "blast_radius",
+        "council_roast_verdict_ref",
+        "execution_dag",
+        "model_routing_pins",
+        "rollback_anchor",
+        "done_test_command"
+      ],
+      "properties": {
+        "packet_type": { "const": "ExecutivePlanPacket" },
+        "schema_version": { "const": "20.0.0" },
+        "plan_id": { "type": "string", "pattern": "^PLAN-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "intent_id": { "type": "string", "pattern": "^INT-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "checkpoint_id": { "const": "CKPT-S2-024" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "actor_owner": { "const": "Jake" },
+        "metaskill_id": { "type": "string", "pattern": "^meta-(0[1-9]|1[0-8])$" },
+        "roi_assessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["move_quality_score", "leverage_tier", "estimated_minutes", "token_budget_cap"],
+          "properties": {
+            "move_quality_score": { "type": "number", "minimum": 0, "maximum": 10 },
+            "leverage_tier": { "enum": ["L1_CRITICAL", "L2_HIGH", "L3_STANDARD", "L4_REJECT"] },
+            "estimated_minutes": { "type": "integer", "minimum": 1, "maximum": 240 },
+            "token_budget_cap": { "type": "integer", "minimum": 1000 }
+          }
+        },
+        "blast_radius": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reversibility", "hold_deploy_clear", "affected_paths", "external_side_effects"],
+          "properties": {
+            "reversibility": { "enum": ["FULLY_REVERSIBLE", "SNAPSHOT_GUARDED", "IRREVERSIBLE_GATED"] },
+            "hold_deploy_clear": { "type": "boolean" },
+            "affected_paths": { "type": "array", "items": { "type": "string" } },
+            "external_side_effects": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "council_roast_verdict_ref": { "$ref": "#/$defs/CouncilRoastVerdict" },
+        "execution_dag": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["node_id", "step_range", "owner", "depends_on", "write_scope", "verification_probe"],
+            "properties": {
+              "node_id": { "type": "string" },
+              "step_range": { "type": "string" },
+              "owner": { "enum": ["Jake", "Owen", "Jake+Owen", "Council-Swarm", "Goldfish-Verifier"] },
+              "depends_on": { "type": "array", "items": { "type": "string" } },
+              "write_scope": { "type": "array", "items": { "type": "string" } },
+              "verification_probe": { "type": "string" }
+            }
+          }
+        },
+        "model_routing_pins": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["jev_decision_id", "primary_model_pin", "fallback_policy", "silent_downgrade_blocked"],
+          "properties": {
+            "jev_decision_id": { "type": "string" },
+            "primary_model_pin": { "type": "string" },
+            "fallback_policy": { "type": "string" },
+            "silent_downgrade_blocked": { "const": true }
+          }
+        },
+        "rollback_anchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["git_tag_or_sha", "backup_archive_path", "restore_command"],
+          "properties": {
+            "git_tag_or_sha": { "type": "string" },
+            "backup_archive_path": { "type": "string" },
+            "restore_command": { "type": "string" }
+          }
+        },
+        "done_test_command": { "type": "string", "minLength": 5 }
+      }
+    },
+    "DelegationContract": {
+      "title": "DelegationContract",
+      "description": "Emitted at Stage 3 Boundary (Step 36: CKPT-S3-036) and pushed onto jake_to_owen_queue. Binds Owen (or parallel swarm slices) to isolated git worktrees, locked dependencies, disjoint write scopes, MCP tool allowlists, and deterministic done-tests.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_type",
+        "schema_version",
+        "contract_id",
+        "plan_id",
+        "checkpoint_id",
+        "timestamp_utc",
+        "issuer",
+        "assignee",
+        "metaskill_id",
+        "workspace_isolation",
+        "mcp_bridge_health",
+        "write_scope_lock",
+        "allowed_mcp_tools",
+        "swarm_slices",
+        "budget_guardrails",
+        "done_test_spec",
+        "signature_sha256"
+      ],
+      "properties": {
+        "packet_type": { "const": "DelegationContract" },
+        "schema_version": { "const": "20.0.0" },
+        "contract_id": { "type": "string", "pattern": "^DLG-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "plan_id": { "type": "string", "pattern": "^PLAN-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "checkpoint_id": { "const": "CKPT-S3-036" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "issuer": { "const": "Jake" },
+        "assignee": { "enum": ["Owen", "Jake+Owen"] },
+        "metaskill_id": { "type": "string", "pattern": "^meta-(0[1-9]|1[0-8])$" },
+        "workspace_isolation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["worktree_path", "branch_name", "base_commit_sha", "dependency_lock_sha256", "state_db_path"],
+          "properties": {
+            "worktree_path": { "type": "string" },
+            "branch_name": { "type": "string" },
+            "base_commit_sha": { "type": "string" },
+            "dependency_lock_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "state_db_path": { "type": "string" }
+          }
+        },
+        "mcp_bridge_health": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["jake_pai_mcp_online", "jake_owen_bin_online", "litellm_gateway_online", "ping_latency_ms"],
+          "properties": {
+            "jake_pai_mcp_online": { "const": true },
+            "jake_owen_bin_online": { "const": true },
+            "litellm_gateway_online": { "type": "boolean" },
+            "ping_latency_ms": { "type": "number", "minimum": 0 }
+          }
+        },
+        "write_scope_lock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowed_globs", "forbidden_globs", "single_writer_lease_id"],
+          "properties": {
+            "allowed_globs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "forbidden_globs": { "type": "array", "items": { "type": "string" } },
+            "single_writer_lease_id": { "type": "string" }
+          }
+        },
+        "allowed_mcp_tools": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "swarm_slices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slice_id", "model_pin", "disjoint_paths", "verify_cmd"],
+            "properties": {
+              "slice_id": { "type": "string" },
+              "model_pin": { "type": "string" },
+              "disjoint_paths": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "verify_cmd": { "type": "string" }
+            }
+          }
+        },
+        "budget_guardrails": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_turns", "max_wall_seconds", "circuit_breaker_max_retries"],
+          "properties": {
+            "max_turns": { "type": "integer", "minimum": 1, "maximum": 100 },
+            "max_wall_seconds": { "type": "integer", "minimum": 10, "maximum": 7200 },
+            "circuit_breaker_max_retries": { "type": "integer", "minimum": 1, "maximum": 5 }
+          }
+        },
+        "done_test_spec": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["command", "expected_exit_code", "required_artifacts"],
+          "properties": {
+            "command": { "type": "string" },
+            "expected_exit_code": { "const": 0 },
+            "required_artifacts": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "signature_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "VerificationProofPacket": {
+      "title": "VerificationProofPacket",
+      "description": "Emitted at Stage 5 Boundary (Step 65: CKPT-S5-065) after static analysis, unit/integration tests, smoke tests, constraint diff audit, secret scan, zero-context Goldfish verification, hosted Jev s1gate, rig-e2e, and proofpacket_seal.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_type",
+        "schema_version",
+        "proof_id",
+        "contract_id",
+        "checkpoint_id",
+        "timestamp_utc",
+        "actor_owner",
+        "metaskill_id",
+        "different_tool_path_verified",
+        "static_and_unit_checks",
+        "secret_and_floor_scan",
+        "goldfish_zero_context_audit",
+        "jev_s1gate_receipt",
+        "e2e_smoke_receipt",
+        "sealed_artifacts",
+        "proofpacket_seal_hash"
+      ],
+      "properties": {
+        "packet_type": { "const": "VerificationProofPacket" },
+        "schema_version": { "const": "20.0.0" },
+        "proof_id": { "type": "string", "pattern": "^PRF-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "contract_id": { "type": "string", "pattern": "^DLG-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "checkpoint_id": { "const": "CKPT-S5-065" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "actor_owner": { "const": "Goldfish-Verifier" },
+        "metaskill_id": { "type": "string", "pattern": "^meta-(0[1-9]|1[0-8])$" },
+        "different_tool_path_verified": { "const": true },
+        "static_and_unit_checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lint_exit_code", "unit_test_exit_code", "math_fixtures_passed", "verify_py_passed"],
+          "properties": {
+            "lint_exit_code": { "const": 0 },
+            "unit_test_exit_code": { "const": 0 },
+            "math_fixtures_passed": { "type": "boolean" },
+            "verify_py_passed": { "type": "boolean" }
+          }
+        },
+        "secret_and_floor_scan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["raw_secrets_found", "banned_words_found", "minors_floor_violations", "oracle_contact_violations"],
+          "properties": {
+            "raw_secrets_found": { "const": 0 },
+            "banned_words_found": { "const": 0 },
+            "minors_floor_violations": { "const": 0 },
+            "oracle_contact_violations": { "const": 0 }
+          }
+        },
+        "goldfish_zero_context_audit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["auditor_session_id", "context_Shared_with_builder", "verdict", "findings"],
+          "properties": {
+            "auditor_session_id": { "type": "string" },
+            "context_Shared_with_builder": { "const": false },
+            "verdict": { "enum": ["MET", "NOT_MET", "IMPOSSIBLE"] },
+            "findings": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "jev_s1gate_receipt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["subject_id_hash", "gate_domain", "label", "probability", "decision_id"],
+          "properties": {
+            "subject_id_hash": { "type": "string", "minLength": 8 },
+            "gate_domain": { "type": "string" },
+            "label": { "enum": ["PASS", "ESCALATE", "BLOCK", "DEFERRED"] },
+            "probability": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+            "decision_id": { "type": "string" }
+          }
+        },
+        "e2e_smoke_receipt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["applicable", "report_json_path", "exit_code"],
+          "properties": {
+            "applicable": { "type": "boolean" },
+            "report_json_path": { "type": "string" },
+            "exit_code": { "type": "integer", "enum": [0] }
+          }
+        },
+        "sealed_artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "bytes", "sha256"],
+            "properties": {
+              "path": { "type": "string" },
+              "bytes": { "type": "integer", "minimum": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          }
+        },
+        "proofpacket_seal_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "ConsolidationPacket": {
+      "title": "ConsolidationPacket",
+      "description": "Emitted at Stage 7 Boundary (Step 86: CKPT-S7-086) after episodic write receipt, Graveyard upsert, semantic contradiction resolution, self_learner.py heuristic extraction, staged SKILL.md diffing, and SQLite WAL checkpoint.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_type",
+        "schema_version",
+        "consolidation_id",
+        "proof_id",
+        "checkpoint_id",
+        "timestamp_utc",
+        "actor_owner",
+        "metaskill_id",
+        "episodic_write_receipt",
+        "memory_lint_audit",
+        "graveyard_upserts",
+        "semantic_graph_delta",
+        "learned_heuristics_update",
+        "skill_evolution_diff",
+        "wal_checkpoint_status"
+      ],
+      "properties": {
+        "packet_type": { "const": "ConsolidationPacket" },
+        "schema_version": { "const": "20.0.0" },
+        "consolidation_id": { "type": "string", "pattern": "^CNS-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "proof_id": { "type": "string", "pattern": "^PRF-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "checkpoint_id": { "const": "CKPT-S7-086" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "actor_owner": { "const": "Jake+Owen" },
+        "metaskill_id": { "type": "string", "pattern": "^meta-(0[1-9]|1[0-8])$" },
+        "episodic_write_receipt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reference_path", "expected_sha256", "new_sha256", "idempotency_key", "lesson_line"],
+          "properties": {
+            "reference_path": { "type": "string" },
+            "expected_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "new_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "idempotency_key": { "type": "string" },
+            "lesson_line": { "type": "string", "minLength": 10 }
+          }
+        },
+        "memory_lint_audit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["finding_count_before", "finding_count_after", "l1_token_budget_estimate"],
+          "properties": {
+            "finding_count_before": { "type": "integer", "minimum": 0 },
+            "finding_count_after": { "const": 0 },
+            "l1_token_budget_estimate": { "type": "integer", "maximum": 3000 }
+          }
+        },
+        "graveyard_upserts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tombstone_id", "dead_end_signature", "root_cause", "permanent_guard"],
+            "properties": {
+              "tombstone_id": { "type": "string" },
+              "dead_end_signature": { "type": "string" },
+              "root_cause": { "type": "string" },
+              "permanent_guard": { "type": "string" }
+            }
+          }
+        },
+        "semantic_graph_delta": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nodes_upserted", "edges_upserted", "contradictions_resolved"],
+          "properties": {
+            "nodes_upserted": { "type": "integer", "minimum": 0 },
+            "edges_upserted": { "type": "integer", "minimum": 0 },
+            "contradictions_resolved": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "learned_heuristics_update": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target_file", "rules_added", "rules_promoted", "rules_pruned"],
+          "properties": {
+            "target_file": { "const": "rules/learned-heuristics.json" },
+            "rules_added": { "type": "integer", "minimum": 0 },
+            "rules_promoted": { "type": "integer", "minimum": 0 },
+            "rules_pruned": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "skill_evolution_diff": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["staged_patch_path", "auto_applied_to_production"],
+          "properties": {
+            "staged_patch_path": { "type": "string" },
+            "auto_applied_to_production": { "const": false }
+          }
+        },
+        "wal_checkpoint_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "busy_frames", "checkpointed_frames"],
+          "properties": {
+            "mode": { "const": "TRUNCATE" },
+            "busy_frames": { "const": 0 },
+            "checkpointed_frames": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "OwenBridgeEnvelope": {
+      "title": "OwenBridgeEnvelope",
+      "description": "Wire-level RPC and queue envelope wrapping all messages across jake_to_owen_queue and owen_to_jake_telemetry via ~/.rig/bin/jake-owen and jake-pai-mcp.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_type",
+        "schema_version",
+        "envelope_id",
+        "queue_channel",
+        "timestamp_utc",
+        "sender",
+        "recipient",
+        "correlation_id",
+        "idempotency_key",
+        "ttl_seconds",
+        "payload_type",
+        "payload",
+        "hmac_sha256"
+      ],
+      "properties": {
+        "packet_type": { "const": "OwenBridgeEnvelope" },
+        "schema_version": { "const": "20.0.0" },
+        "envelope_id": { "type": "string", "pattern": "^ENV-[0-9]{8}-[A-Z0-9]{6,}$" },
+        "queue_channel": { "enum": ["jake_to_owen_queue", "owen_to_jake_telemetry", "owen_dead_letter_queue"] },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "sender": { "enum": ["Jake", "Owen", "Council-Swarm", "Goldfish-Verifier"] },
+        "recipient": { "enum": ["Jake", "Owen", "Council-Swarm", "Goldfish-Verifier"] },
+        "correlation_id": { "type": "string", "minLength": 6 },
+        "idempotency_key": { "type": "string", "minLength": 8 },
+        "ttl_seconds": { "type": "integer", "minimum": 10, "maximum": 86400 },
+        "payload_type": {
+          "enum": [
+            "IntentPacket",
+            "ExecutivePlanPacket",
+            "DelegationContract",
+            "VerificationProofPacket",
+            "ConsolidationPacket",
+            "CouncilRoastVerdict",
+            "StageBoundaryCheckpoint"
+          ]
+        },
+        "payload": {
+          "oneOf": [
+            { "$ref": "#/$defs/IntentPacket" },
+            { "$ref": "#/$defs/ExecutivePlanPacket" },
+            { "$ref": "#/$defs/DelegationContract" },
+            { "$ref": "#/$defs/VerificationProofPacket" },
+            { "$ref": "#/$defs/ConsolidationPacket" },
+            { "$ref": "#/$defs/CouncilRoastVerdict" },
+            { "$ref": "#/$defs/StageBoundaryCheckpoint" }
+          ]
+        },
+        "hmac_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "StageBoundaryCheckpoint": {
+      "title": "StageBoundaryCheckpoint",
+      "description": "Deterministic boundary gate receipt emitted at each of the 8 stage boundaries (CKPT-S1-012, CKPT-S2-024, CKPT-S3-036, CKPT-S4-052, CKPT-S5-065, CKPT-S6-076, CKPT-S7-086, CKPT-S8-095) enabling exact crash-resumable state recovery.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_type",
+        "schema_version",
+        "checkpoint_id",
+        "stage_number",
+        "boundary_step_number",
+        "timestamp_utc",
+        "owner",
+        "gate_verdict",
+        "state_db_wal_lsn",
+        "artifact_hashes",
+        "next_stage_resume_cmd"
+      ],
+      "properties": {
+        "packet_type": { "const": "StageBoundaryCheckpoint" },
+        "schema_version": { "const": "20.0.0" },
+        "checkpoint_id": {
+          "enum": [
+            "CKPT-S1-012",
+            "CKPT-S2-024",
+            "CKPT-S3-036",
+            "CKPT-S4-052",
+            "CKPT-S5-065",
+            "CKPT-S6-076",
+            "CKPT-S7-086",
+            "CKPT-S8-095"
+          ]
+        },
+        "stage_number": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "boundary_step_number": { "enum": [12, 24, 36, 52, 65, 76, 86, 95] },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "owner": { "enum": ["Jake", "Owen", "Jake+Owen", "Council-Swarm", "Goldfish-Verifier"] },
+        "gate_verdict": { "enum": ["PASS", "HOLD", "ROLLBACK", "ABORT"] },
+        "state_db_wal_lsn": { "type": "integer", "minimum": 0 },
+        "artifact_hashes": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        },
+        "next_stage_resume_cmd": { "type": "string" }
+      }
+    }
+  }
+}

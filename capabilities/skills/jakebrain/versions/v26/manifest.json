@@ -1,0 +1,74 @@
+{
+  "version": "v26",
+  "title": "Self-Healing, Chaos Resilience & Autonomic Recovery Core",
+  "layer_count": 10,
+  "stdlib_only": true,
+  "mutates_live_services": false,
+  "entrypoints": {
+    "run_layer": "engine:run_layer",
+    "run_all_layers": "engine:run_all_layers",
+    "self_test": "engine:self_test"
+  },
+  "layers": [
+    {
+      "id": "v26.L01",
+      "layer_num": 1,
+      "name": "rigrescue_signature_classifier",
+      "summary": "Deterministically classifies logs/stderr into canonical RIG failure classes with draft-only remediation playbooks."
+    },
+    {
+      "id": "v26.L02",
+      "layer_num": 2,
+      "name": "decoupled_circuit_breaker",
+      "summary": "CLOSED -> OPEN -> HALF_OPEN -> CLOSED state machine separating local core probes from external RPC dependencies."
+    },
+    {
+      "id": "v26.L03",
+      "layer_num": 3,
+      "name": "decorrelated_jitter_backoff",
+      "summary": "Computes deterministic seeded decorrelated-jitter exponential backoff schedules bounded by max cap and retry budget."
+    },
+    {
+      "id": "v26.L04",
+      "layer_num": 4,
+      "name": "dlq_poison_pill_triage",
+      "summary": "Separates retryable transient DLQ failures from permanent poison pills and builds safe replay plans."
+    },
+    {
+      "id": "v26.L05",
+      "layer_num": 5,
+      "name": "sqlite_wal_health_guard",
+      "summary": "Checks WAL size, PRAGMA quick_check, schema completeness, and passive checkpoint need without blocking readers."
+    },
+    {
+      "id": "v26.L06",
+      "layer_num": 6,
+      "name": "mcp_watchdog_planner",
+      "summary": "Validates MCP server syntax/process state and builds loop-guarded dry-run restart plans."
+    },
+    {
+      "id": "v26.L07",
+      "layer_num": 7,
+      "name": "orphan_worktree_detector",
+      "summary": "Parses git worktree list --porcelain output to flag prunable/orphan worktrees and branch conflicts read-only."
+    },
+    {
+      "id": "v26.L08",
+      "layer_num": 8,
+      "name": "regression_rollback_engine",
+      "summary": "Compares pre/post test baselines and triggers a deterministic rollback plan when any passing check regresses."
+    },
+    {
+      "id": "v26.L09",
+      "layer_num": 9,
+      "name": "isolated_chaos_injector",
+      "summary": "Runs isolated in-memory/temp-dir fault simulations and verifies autonomic recovery invariants."
+    },
+    {
+      "id": "v26.L10",
+      "layer_num": 10,
+      "name": "recovery_slo_scoreboard",
+      "summary": "Computes MTTR, circuit-breaker trip rate, DLQ clearance ratio, and overall resilience score (0-100)."
+    }
+  ]
+}

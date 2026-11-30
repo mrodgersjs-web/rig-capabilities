@@ -1,0 +1,47 @@
+{
+ "on_fail": "hold",
+ "rule": "Any FAIL or DEFERRED in any check holds the draft; checks run in this order and none is skipped.",
+ "source": "memory/social/COMMON-GATES.md",
+ "chain": [
+  {
+   "id": "claim_lint",
+   "what": "every fact in the claims table has a source and date; gates/claim-lint.rules.json",
+   "step": "lv-gate-claim-lint"
+  },
+  {
+   "id": "register_fit",
+   "what": "lane register matches guard/lanes.json",
+   "step": "lv-gate-register-fit"
+  },
+  {
+   "id": "viral_risk",
+   "what": "hosted Jev linkedin.viral_risk probabilities",
+   "step": "lv-gate-viral-risk"
+  },
+  {
+   "id": "slop",
+   "what": "SlopMonster and draft/forbidden.json",
+   "step": "lv-gate-slop"
+  },
+  {
+   "id": "image",
+   "what": "hosted Jev image, two questions",
+   "step": "lv-gate-image"
+  },
+  {
+   "id": "same_day_duplicate",
+   "what": "gates/same-day-guard.json",
+   "step": "lv-plan-same-day-guard"
+  },
+  {
+   "id": "score",
+   "what": "median-relative score and BDF30 as inputs, bar 0.90",
+   "step": "lv-gate-score"
+  },
+  {
+   "id": "approval",
+   "what": "exact-text approval on the sha12, never a waiver",
+   "step": "lv-gate-approval-packet"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "type": "object",
+ "required": [
+  "recipient_profile_url",
+  "verified_name",
+  "text",
+  "sha12",
+  "source_facts",
+  "lane"
+ ],
+ "properties": {
+  "recipient_profile_url": {
+   "type": "string"
+  },
+  "verified_name": {
+   "type": "string",
+   "description": "name as read from the profile in this run"
+  },
+  "text": {
+   "type": "string",
+   "maxLength": 300
+  },
+  "sha12": {
+   "type": "string"
+  },
+  "source_facts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "lane": {
+   "enum": [
+    "personal",
+    "rig_page"
+   ]
+  },
+  "status": {
+   "const": "draft"
+  }
+ }
+}

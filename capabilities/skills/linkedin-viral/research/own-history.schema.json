@@ -1,0 +1,65 @@
+{
+ "type": "object",
+ "required": [
+  "id",
+  "lane",
+  "register_tag",
+  "date",
+  "metrics"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "lane": {
+   "enum": [
+    "personal",
+    "rig_page"
+   ]
+  },
+  "register_tag": {
+   "enum": [
+    "pop_culture",
+    "enterprise",
+    "other"
+   ]
+  },
+  "date": {
+   "type": "string",
+   "format": "date"
+  },
+  "metrics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "value",
+     "read_path",
+     "read_date"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "value": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "null_reason": {
+      "type": "string"
+     },
+     "read_path": {
+      "type": "string"
+     },
+     "read_date": {
+      "type": "string",
+      "format": "date"
+     }
+    }
+   }
+  }
+ }
+}

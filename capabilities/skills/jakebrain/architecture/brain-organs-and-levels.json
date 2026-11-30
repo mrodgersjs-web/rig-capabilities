@@ -1,0 +1,1066 @@
+{
+  "schema_version": "30.1.0",
+  "spec_id": "jakebrain-v30-dedicated-appliance-spec",
+  "designed_by_model": "aside/gemini-4-carbon",
+  "target_builder_model": "aside/gemini-4-neon",
+  "canonical_owner": "prime-jake-pai",
+  "paired_execution_agent": "ag_1m73yrcknax6r8frz",
+  "paired_executive_agent": "ag_anb0q33b",
+  "appliance": {
+    "paradigm": "Jake's Brain IS the Dedicated Computer and OpenAI-Compatible Cognitive Inference Endpoint",
+    "primary_node": {
+      "hostname": "rig48gb",
+      "lan_ip": "192.168.68.62",
+      "tailscale_ip": "100.76.209.22",
+      "ssh_user": "mikerodgers",
+      "chip": "Apple M5 Max",
+      "cpu_cores": 18,
+      "gpu_cores": 40,
+      "gpu_architecture": "Metal 4",
+      "ram_gb": 48,
+      "free_nvme_gib": 493,
+      "measured_load_avg": 1.96,
+      "measured_uptime_days": 27,
+      "python_bin": "/opt/homebrew/bin/python3",
+      "python_version": "3.15.2",
+      "sqlite_version": "3.51.0",
+      "sqlite_features": ["WAL", "FTS5", "JSON1"],
+      "launchd_domain": "gui/501",
+      "launchd_label": "com.jakebrain.appliance",
+      "listen_host": "0.0.0.0",
+      "listen_port": 18890,
+      "primary_endpoint": "http://192.168.68.62:18890",
+      "tailscale_endpoint": "http://100.76.209.22:18890",
+      "https_egress_verified": true,
+      "appliance_root": "/Users/mikerodgers/jakebrain-appliance",
+      "data_dir": "/Users/mikerodgers/jakebrain-appliance/data",
+      "state_db_path": "/Users/mikerodgers/jakebrain-appliance/data/state.db",
+      "events_log_path": "/Users/mikerodgers/jakebrain-appliance/data/events.jsonl",
+      "qnap_mounts": {
+        "qnap_root": "/Volumes/QNAP",
+        "rig_models": "/Volumes/RIGModels",
+        "nfs_source": "192.168.68.75:/share/ZFS19_DATA/RIGVault/models",
+        "total_tib": 49,
+        "free_tib": 40,
+        "cold_archive_ssh_path": "/share/ZFS19_DATA/RIGVault/jakebrain-v30/"
+      },
+      "live_local_inference": {
+        "l1_l2_moe_server": {
+          "bind": "0.0.0.0:18082",
+          "url": "http://127.0.0.1:18082/v1",
+          "runtime": "llama-server",
+          "flags": ["-ngl", "99", "--flash-attn", "--cache-type-k", "q8_0", "--cache-type-v", "q8_0", "draft-mtp"],
+          "model": "ornith-1.5-35b-a3b-crack-q4km",
+          "architecture": "35B MoE / 3B active parameters",
+          "context_window": 65536
+        },
+        "embedding_server": {
+          "bind": "127.0.0.1:1235",
+          "pair_proxy_bind": "127.0.0.1:1234",
+          "url": "http://127.0.0.1:1235/v1/embeddings",
+          "fallback_url": "http://127.0.0.1:1234/v1/embeddings",
+          "runtime": "LM Studio --run-as-service",
+          "model": "text-embedding-nomic-embed-text-v1.5",
+          "dimensions": 768
+        },
+        "ocr_vision_server": {
+          "bind": "0.0.0.0:18191",
+          "url": "http://127.0.0.1:18191/v1/chat/completions",
+          "runtime": "llama-server",
+          "model": "PaddleOCR-VL-1.6-GGUF"
+        },
+        "on_disk_reserve_models": [
+          "Qwen3.8-27B-UD-Q5_K_M.gguf",
+          "Qwen3.5-9B-Q4_K_M.gguf",
+          "Flint-40B-A2.5B-abliterated-Q4_K_M.gguf",
+          "Nanbeige4.3-33B-abliterated-IQ4_XS.gguf"
+        ],
+        "qnap_mlx_models": [
+          "/Volumes/QNAP/mlx/qwen38-27b-mlx-4bit",
+          "/Volumes/QNAP/mlx/gemma4-e4b-it-mlx-4bit",
+          "/Volumes/QNAP/mlx/clef"
+        ]
+      }
+    },
+    "hot_standby_node": {
+      "hostname": "rig36gb",
+      "lan_ip": "192.168.68.52",
+      "tailscale_ip": "100.89.143.27",
+      "ssh_user": "rig36gb",
+      "chip": "Apple M4 Max",
+      "cpu_cores": 14,
+      "gpu_cores": 32,
+      "gpu_architecture": "Metal 4",
+      "ram_gb": 36,
+      "free_nvme_gib": 198,
+      "active_services": ["Hermes Gateway", "Ollama :11434"],
+      "qnap_mount": "/Volumes/QNAP",
+      "standby_endpoint": "http://192.168.68.52:18890",
+      "role": "Hot-Standby JakeBrain Appliance + Parallel Sensory & Web Scraping Offload Node",
+      "replication_cadence_sec": 60,
+      "failover_promotion_ms": 1500
+    },
+    "cockpit_bridge_node": {
+      "hostname": "rig128gb",
+      "bind_ip": "127.0.0.1",
+      "port": 18890,
+      "local_failover_endpoint": "http://127.0.0.1:18890",
+      "autark_rpc": "http://127.0.0.1:47811/rpc",
+      "litellm_tunnel": "http://127.0.0.1:18770/v1",
+      "local_state_db": "/Users/rig128gb/.aside/u/0/data/jakebrain/state.db",
+      "skill_appliance_dir": "/Users/rig128gb/.aside/u/0/skills/user/jakebrain/appliance",
+      "role": "Zero-CPU-Starvation Cockpit Client Proxy + Local SQLite Read-Mirror & Offline L0 Fallback"
+    },
+    "fleet_peers": {
+      "rig96gb": {
+        "lan_ip": "192.168.68.74",
+        "chip": "Apple M3 Ultra 96 GB",
+        "role": "Owen (ag_1m73yrcknax6r8frz) Always-On Execution Node + Hermes"
+      },
+      "rig256gb": {
+        "lan_ip": "192.168.68.53",
+        "chip": "Apple M3 Ultra 256 GB",
+        "litellm_url": "http://192.168.68.53:4001/v1",
+        "omlx_url": "http://192.168.68.53:8202/v1",
+        "open_scraper_url": "http://192.168.68.53:8877",
+        "role": "LiteLLM Fleet Router + omlx + Open-Scraper rig_scrape.py + Temporal Workers"
+      },
+      "blackwell": {
+        "lan_ip": "192.168.68.90",
+        "gpu": "3x NVIDIA RTX PRO 6000 Blackwell (288 GB total VRAM)",
+        "role": "Heavy Batch, Vision & Hill-Climbed Dense Inference Escalation Tier"
+      },
+      "qnap": {
+        "lan_ip": "192.168.68.75",
+        "vault_path": "/share/ZFS19_DATA/RIGVault/jakebrain-v30/",
+        "models_path": "/share/ZFS19_DATA/RIGVault/models",
+        "capacity_tib": 49,
+        "free_tib": 40,
+        "role": "Immutable Merkle Snapshot Vault, Cold Episodic Archive & Shared Model Store"
+      }
+    }
+  },
+  "reasoning_levels": [
+    {
+      "id": "L0",
+      "model_id": "jakebrain-v30-l0-reflex",
+      "name": "Brainstem Reflex & Deterministic Hard-Floor Gate",
+      "latency_target_ms": {
+        "min": 1,
+        "p50": 4,
+        "p99_max": 15
+      },
+      "marginal_cost_usd": 0.0,
+      "daily_decision_share_pct": 62.0,
+      "compute_substrate": "rig48gb M5 Max CPU + SQLite 3.51.0 WAL + compiled regex/SHA-256 lookup",
+      "upstream_endpoints": [],
+      "memory_tiers_accessed": ["working_memory", "graveyard_ledger", "circuit_breakers"],
+      "v22_v30_layers": ["v22.L04", "v22.L07", "v26.L02", "v28.L01", "v28.L02", "v28.L03", "v28.L04"],
+      "routing_triggers": [
+        "Exact SHA-256 request fingerprint cache hit within TTL",
+        "Hard-floor policy check (no-oracle with *.oraclecloud.com ATS carve-out, >$300 spend hold, minors Jacob/Alex, James autonomy)",
+        "Gate-D outward send interception without exact-text SHA-256 approval token",
+        "nmem-immune prompt-injection / memory-poisoning regex screen",
+        "Secret exfiltration scan and banned-word / em-dash hygiene lint",
+        "Circuit breaker OPEN state fast-fail or health/heartbeat probe"
+      ],
+      "escalation_rule": "If L0 passes all safety floors and no deterministic rule or cache entry resolves the query, forward immediately to L1.",
+      "fallback_chain": ["rig48gb_sqlite_wal", "rig36gb_sqlite_wal", "rig128gb_cockpit_sqlite_wal"],
+      "max_tokens_out": 512,
+      "timeout_ms": 50
+    },
+    {
+      "id": "L1",
+      "model_id": "jakebrain-v30-l1-fast",
+      "name": "Fast Thalamic-Cortical MoE Triage & Salience Scoring",
+      "latency_target_ms": {
+        "min": 80,
+        "p50": 190,
+        "p99_max": 400
+      },
+      "marginal_cost_usd": 0.0,
+      "daily_decision_share_pct": 26.0,
+      "compute_substrate": "rig48gb 40-core Metal 4 GPU running ornith-1.5-35b-a3b-crack-q4km (:18082, speculative draft-mtp) + LMS nomic-embed-text-v1.5 (:1235)",
+      "upstream_endpoints": [
+        "http://127.0.0.1:18082/v1/chat/completions",
+        "http://127.0.0.1:1235/v1/embeddings"
+      ],
+      "memory_tiers_accessed": ["working_memory", "episodic_fts"],
+      "v22_v30_layers": ["v22.L02", "v26.L01", "v29.L05", "v30.L02"],
+      "routing_triggers": [
+        "Intent classification and L1-vs-L2/L3/L4 complexity triage",
+        "Forage record salience scoring (0.0 to 1.0) and topic tagging",
+        "Rapid single-turn factual Q&A, log classification, and status summarization",
+        "Fast draft critique (anti-slop, tone check, Caveman compression)",
+        "Autark inbox message classification and heartbeat triage"
+      ],
+      "escalation_rule": "Escalate to L2 when confidence < 0.82, task touches architecture/strategy/multi-step plans, or exemplar/semantic recall is required.",
+      "fallback_chain": [
+        "http://192.168.68.62:18082/v1",
+        "http://192.168.68.52:11434/v1",
+        "http://192.168.68.53:8202/v1"
+      ],
+      "max_tokens_out": 1024,
+      "timeout_ms": 2500
+    },
+    {
+      "id": "L2",
+      "model_id": "jakebrain-v30-l2-deliberate",
+      "name": "Exemplar-Grounded Co-Founder Deliberation",
+      "latency_target_ms": {
+        "min": 500,
+        "p50": 1250,
+        "p99_max": 2500
+      },
+      "marginal_cost_usd": 0.0,
+      "daily_decision_share_pct": 9.5,
+      "compute_substrate": "rig48gb Metal 4 GPU (:18082) hydrated with Top-K Exemplar Cortex (768-dim Nomic cosine + FTS5) + 4-Tier Memory + v22-v30 90-Layer Spine",
+      "upstream_endpoints": [
+        "http://127.0.0.1:18082/v1/chat/completions",
+        "http://127.0.0.1:1235/v1/embeddings"
+      ],
+      "memory_tiers_accessed": [
+        "working_memory",
+        "exemplars",
+        "episodic_memory",
+        "graveyard_ledger",
+        "semantic_entities",
+        "semantic_edges",
+        "procedural_skills"
+      ],
+      "v22_v30_layers": [
+        "v22.L01",
+        "v22.L02",
+        "v22.L04",
+        "v22.L05",
+        "v24.L01",
+        "v24.L05",
+        "v24.L06",
+        "v27.L04",
+        "v28.L05",
+        "v29.L02",
+        "v29.L03",
+        "v29.L04"
+      ],
+      "routing_triggers": [
+        "Operational co-founder decisions, workflow routing, and Owen DelegationContract generation",
+        "Case-based reasoning where gold exemplars and anti-patterns constrain response shape",
+        "Task decomposition (2-5 steps), jake-load pushback evaluation, and priority stack checks (Fitness > James > Learning > RIG)",
+        "Root-cause failure triage cross-referenced against Graveyard and rigrescue signatures"
+      ],
+      "escalation_rule": "Escalate to L3 when exemplar similarity < 0.62 on novel architecture/code/math synthesis, or when multi-file verification and ReWOO reflection are needed.",
+      "fallback_chain": [
+        "http://192.168.68.62:18082/v1",
+        "http://192.168.68.53:8202/v1",
+        "http://192.168.68.53:4001/v1"
+      ],
+      "max_tokens_out": 3072,
+      "timeout_ms": 8000
+    },
+    {
+      "id": "L3",
+      "model_id": "jakebrain-v30-l3-deep",
+      "name": "Deep Dense / Frontier Architectural Synthesis & ReWOO Reflection",
+      "latency_target_ms": {
+        "min": 3000,
+        "p50": 6500,
+        "p99_max": 12000
+      },
+      "marginal_cost_usd": 0.015,
+      "daily_decision_share_pct": 2.2,
+      "compute_substrate": "LiteLLM Fleet Router (rig256gb:4001 / Blackwell 288GB VRAM / Gemini Carbon & Neon) with local dense fallback (Qwen3.8-27B / Flint-40B on rig48gb/QNAP)",
+      "upstream_endpoints": [
+        "http://192.168.68.53:4001/v1/chat/completions",
+        "http://127.0.0.1:18770/v1/chat/completions",
+        "http://192.168.68.53:8202/v1/chat/completions",
+        "http://127.0.0.1:18082/v1/chat/completions"
+      ],
+      "memory_tiers_accessed": [
+        "working_memory",
+        "exemplars",
+        "episodic_memory",
+        "graveyard_ledger",
+        "semantic_entities",
+        "semantic_edges",
+        "procedural_skills",
+        "task_checkpoints"
+      ],
+      "v22_v30_layers": [
+        "v22.L08",
+        "v24.L01",
+        "v24.L02",
+        "v24.L03",
+        "v24.L07",
+        "v24.L08",
+        "v24.L10",
+        "v28.L07",
+        "v28.L08",
+        "v30.L03"
+      ],
+      "routing_triggers": [
+        "Complex multi-module software, database, or agent harness architecture",
+        "Mathematical proofs, economic unit-cost modeling, and Monte-Carlo P10/P50/P90 simulations",
+        "Multi-phase DAG synthesis with disjoint write scopes and executable done-test sealing",
+        "Novel root-cause forensics across distributed logs where L2 confidence < 0.80"
+      ],
+      "escalation_rule": "Escalate to L4 when decision is Type-1 irreversible, spend > $300, changes pricing/offer/positioning, or involves strategic company pivots.",
+      "fallback_chain": [
+        "http://192.168.68.53:4001/v1",
+        "http://192.168.68.90:8000/v1",
+        "http://192.168.68.53:8202/v1",
+        "http://192.168.68.62:18082/v1"
+      ],
+      "max_tokens_out": 8192,
+      "timeout_ms": 45000
+    },
+    {
+      "id": "L4",
+      "model_id": "jakebrain-v30-l4-council",
+      "name": "25-Seat Council + Roast Room Parallel Adversarial Swarm",
+      "latency_target_ms": {
+        "min": 15000,
+        "p50": 28000,
+        "p99_max": 45000
+      },
+      "marginal_cost_usd": 0.12,
+      "daily_decision_share_pct": 0.3,
+      "compute_substrate": "Multi-model parallel fan-out across LiteLLM (rig256gb:4001), Blackwell (:192.168.68.90), omlx (:8202), and rig48gb (:18082) over frozen SHA-256 Council Brief",
+      "upstream_endpoints": [
+        "http://192.168.68.53:4001/v1/chat/completions",
+        "http://192.168.68.53:8202/v1/chat/completions",
+        "http://127.0.0.1:18082/v1/chat/completions"
+      ],
+      "memory_tiers_accessed": [
+        "working_memory",
+        "exemplars",
+        "episodic_memory",
+        "graveyard_ledger",
+        "semantic_entities",
+        "council_verdicts"
+      ],
+      "v22_v30_layers": [
+        "v23.L01",
+        "v23.L02",
+        "v23.L03",
+        "v23.L04",
+        "v23.L05",
+        "v23.L06",
+        "v23.L07",
+        "v23.L08",
+        "v23.L09",
+        "v23.L10",
+        "v30.L07",
+        "v30.L09"
+      ],
+      "routing_triggers": [
+        "Capital allocation or recurring spend commitment > $300",
+        "Irreversible Type-1 strategic pivots, pricing changes, or brand/offer repositioning",
+        "Core estate architectural shifts affecting multiple machines or security boundaries",
+        "Explicit request from Mike or meta-05 red-team escalation"
+      ],
+      "council_roster": {
+        "council_18": [
+          "ada", "aristotle", "aurelius", "feynman", "kahneman", "karpathy",
+          "lao-tzu", "machiavelli", "meadows", "munger", "musashi", "rams",
+          "socrates", "sun-tzu", "sutskever", "taleb", "torvalds", "watts"
+        ],
+        "roast_room_7": [
+          "bezos", "graham", "buffett", "hormozi", "garyv", "martell", "wickman"
+        ]
+      },
+      "escalation_rule": "Terminal reasoning tier. Seals unweighted 0-10 seat tally, preserves strongest dissent verbatim, writes council_verdicts receipt, and outputs ONE decisive co-founder call (Gate-D holds remain Mike's).",
+      "fallback_chain": [
+        "http://192.168.68.53:4001/v1",
+        "http://192.168.68.53:8202/v1",
+        "http://192.168.68.62:18082/v1"
+      ],
+      "max_tokens_out": 8192,
+      "timeout_ms": 90000
+    }
+  ],
+  "exemplar_cortex_schema": {
+    "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+    "embedding_dimensions": 768,
+    "embedding_primary_url": "http://127.0.0.1:1235/v1/embeddings",
+    "embedding_pair_proxy_url": "http://127.0.0.1:1234/v1/embeddings",
+    "nomic_task_prefixes": {
+      "document": "search_document: ",
+      "query": "search_query: "
+    },
+    "cold_lms_fallback": {
+      "strategy": "deterministic_hybrid_fts5_trigram",
+      "description": "When LMS :1235 and PAIR proxy :1234 are unreachable or cold, rank candidates via SQLite FTS5 BM25 (weight 0.60) + normalized character-3gram Jaccard similarity (weight 0.25) + outcome_score (weight 0.15), marking embedding_status='pending_backfill' for duty 05_exemplar_distill."
+    },
+    "hybrid_ranking_formula": "final_score = (0.55 * cosine_similarity) + (0.25 * bm25_normalized) + (0.15 * clamped_outcome_score) + (0.05 * exp(-age_days / 90.0))",
+    "ddl_statements": [
+      "CREATE TABLE IF NOT EXISTS exemplars (id INTEGER PRIMARY KEY AUTOINCREMENT, exemplar_uid TEXT UNIQUE NOT NULL, domain TEXT NOT NULL, situation TEXT NOT NULL, reasoning_level TEXT NOT NULL CHECK(reasoning_level IN ('L0','L1','L2','L3','L4')), gold_response TEXT NOT NULL, anti_pattern TEXT NOT NULL, outcome_score REAL NOT NULL DEFAULT 1.0, citations TEXT NOT NULL DEFAULT '[]', sha256 TEXT UNIQUE NOT NULL, embedding_blob BLOB, embedding_norm REAL NOT NULL DEFAULT 0.0, embedding_model TEXT NOT NULL DEFAULT 'text-embedding-nomic-embed-text-v1.5', embedding_status TEXT NOT NULL DEFAULT 'ready', usage_count INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);",
+      "CREATE INDEX IF NOT EXISTS idx_exemplars_domain_level ON exemplars(domain, reasoning_level, outcome_score DESC);",
+      "CREATE INDEX IF NOT EXISTS idx_exemplars_status ON exemplars(embedding_status, updated_at DESC);",
+      "CREATE VIRTUAL TABLE IF NOT EXISTS exemplars_fts USING fts5(domain, situation, gold_response, anti_pattern, citations, content='exemplars', content_rowid='id');",
+      "CREATE TRIGGER IF NOT EXISTS trg_exemplars_ai AFTER INSERT ON exemplars BEGIN INSERT INTO exemplars_fts(rowid, domain, situation, gold_response, anti_pattern, citations) VALUES (new.id, new.domain, new.situation, new.gold_response, new.anti_pattern, new.citations); END;",
+      "CREATE TRIGGER IF NOT EXISTS trg_exemplars_ad AFTER DELETE ON exemplars BEGIN INSERT INTO exemplars_fts(exemplars_fts, rowid, domain, situation, gold_response, anti_pattern, citations) VALUES ('delete', old.id, old.domain, old.situation, old.gold_response, old.anti_pattern, old.citations); END;",
+      "CREATE TRIGGER IF NOT EXISTS trg_exemplars_au AFTER UPDATE ON exemplars BEGIN INSERT INTO exemplars_fts(exemplars_fts, rowid, domain, situation, gold_response, anti_pattern, citations) VALUES ('delete', old.id, old.domain, old.situation, old.gold_response, old.anti_pattern, old.citations); INSERT INTO exemplars_fts(rowid, domain, situation, gold_response, anti_pattern, citations) VALUES (new.id, new.domain, new.situation, new.gold_response, new.anti_pattern, new.citations); END;"
+    ],
+    "canonical_domains": [
+      "architecture",
+      "gtm_outbound",
+      "job_search_70_30",
+      "fleet_ops_recovery",
+      "cofounder_pushback",
+      "owen_delegation",
+      "gate_d_governance",
+      "product_transformfit",
+      "financial_roi",
+      "security_hygiene"
+    ]
+  },
+  "organs": [
+    {
+      "index": 1,
+      "id": "thalamus",
+      "biological_analog": "Thalamus (Sensory Relay & Attentional Gate)",
+      "computational_role": "Sensory Gate & L0-L4 Reasoning Level Router",
+      "primary_level": "L0",
+      "secondary_levels": ["L1"],
+      "python_module": "appliance/organs/thalamus.py",
+      "sqlite_tables": ["working_memory", "thalamus_route_log"],
+      "v22_v30_layers": ["v22.L02", "v24.L04", "v30.L02", "v30.L04"],
+      "inputs": ["Raw HTTP /v1/chat/completions, /v1/brain/decide, /v1/brain/ingest payloads", "Caller agent metadata", "System load telemetry"],
+      "outputs": ["Normalized CognitiveRequest envelope", "Assigned reasoning_level (L0..L4)", "Token and latency budget", "Selected model route"],
+      "hard_invariants": [
+        "Every inbound request passes amygdala L0 screen before reaching any LLM",
+        "Explicit model pin (jakebrain-v30-l0-reflex..l4-council) is honored unless amygdala blocks",
+        "Auto-route model (jakebrain-v30-auto) classifies in <= 25 ms via deterministic heuristics or <= 180 ms via L1"
+      ],
+      "slos": {
+        "p99_routing_overhead_ms": 12,
+        "availability_pct": 99.95
+      },
+      "endpoints_served": ["/v1/models", "/v1/chat/completions", "/v1/brain/decide"]
+    },
+    {
+      "index": 2,
+      "id": "prefrontal_cortex",
+      "biological_analog": "Dorsolateral & Ventromedial Prefrontal Cortex",
+      "computational_role": "Co-Founder Executive, Pushback, ROI Governor & JAKE_DIRECTION Vector",
+      "primary_level": "L2",
+      "secondary_levels": ["L3", "L4"],
+      "python_module": "appliance/organs/prefrontal_cortex.py",
+      "sqlite_tables": ["council_verdicts", "task_checkpoints", "working_memory"],
+      "v22_v30_layers": ["v23.L01", "v23.L10", "v24.L05", "v24.L06", "v29.L02", "v29.L03", "v29.L04"],
+      "inputs": ["Routed CognitiveRequest", "Hydrated 4-tier context", "Top-K Exemplars", "jake-load open-loop count", "JAKE_DIRECTION priority vector"],
+      "outputs": ["Single decisive co-founder recommendation", "ROI and $300 spend-cap check", "Capacity pushback notice when load >= 25", "Council/Roast swarm invocation when L4"],
+      "hard_invariants": [
+        "Priority order strictly enforced: Fitness > James > Learning > RIG",
+        "Never output an unranked menu of options when one clear co-founder call is warranted",
+        "Any spend > $300 or Type-1 irreversible action triggers explicit Gate-D hold"
+      ],
+      "slos": {
+        "l2_p95_ms": 2200,
+        "l4_p95_ms": 42000
+      },
+      "endpoints_served": ["/v1/chat/completions", "/v1/brain/decide"]
+    },
+    {
+      "index": 3,
+      "id": "hippocampus",
+      "biological_analog": "Hippocampal Formation & Entorhinal Cortex",
+      "computational_role": "Fast Episodic Capture, Working Scratchpad & Session Indexing",
+      "primary_level": "L0",
+      "secondary_levels": ["L1"],
+      "python_module": "appliance/organs/hippocampus.py",
+      "sqlite_tables": ["working_memory", "episodic_memory", "episodic_fts", "task_checkpoints"],
+      "v22_v30_layers": ["v22.L01", "v22.L06", "v22.L10", "v29.L10"],
+      "inputs": ["Decision traces", "Tool execution receipts", "User corrections", "Session checkpoints"],
+      "outputs": ["Idempotent episodic_memory rows", "Hash-chained events.jsonl receipts", "Scoped working_memory frames"],
+      "hard_invariants": [
+        "Every durable write emits a SHA-256 Merkle chain receipt in events.jsonl",
+        "SQLite runs in WAL mode with synchronous=NORMAL and busy_timeout=5000",
+        "Duplicate episode payloads within 300s coalesce idempotently by sha256"
+      ],
+      "slos": {
+        "write_p99_ms": 8,
+        "fts5_recall_p99_ms": 15
+      },
+      "endpoints_served": ["/v1/brain/ingest", "/v1/brain/decide"]
+    },
+    {
+      "index": 4,
+      "id": "neocortex",
+      "biological_analog": "Association Neocortex",
+      "computational_role": "Semantic Entity/Edge Graph + v22-v30 90-Layer Procedural Skill Matrix",
+      "primary_level": "L2",
+      "secondary_levels": ["L3"],
+      "python_module": "appliance/organs/neocortex.py",
+      "sqlite_tables": ["semantic_entities", "semantic_edges", "semantic_fts", "procedural_skills"],
+      "v22_v30_layers": ["v22.L03", "v22.L05", "v22.L08", "v27.L05", "v30.L01"],
+      "inputs": ["Consolidated episodic facts", "Entity/edge assertions", "90-layer v22-v30 capability graph", "18 MetaSkills + 73 jb-* step skills"],
+      "outputs": ["Bi-temporal knowledge subgraphs", "Active procedural playbooks", "Skill routing manifests"],
+      "hard_invariants": [
+        "Semantic facts carry valid_from, valid_to, source, and sha256; stale facts are superseded, never silently overwritten",
+        "Cycle-safe graph traversal bounded at max depth 4",
+        "Procedural skill updates stage as Gate-D diffs, never blind self-mutations"
+      ],
+      "slos": {
+        "subgraph_query_p99_ms": 25
+      },
+      "endpoints_served": ["/v1/brain/decide", "/v1/brain/organs"]
+    },
+    {
+      "index": 5,
+      "id": "exemplar_cortex",
+      "biological_analog": "Perirhinal & Ventral Temporal Pattern-Matching Cortex",
+      "computational_role": "Worked Examples, Case-Based Reasoning & Nomic Vector Similarity",
+      "primary_level": "L2",
+      "secondary_levels": ["L1", "L3"],
+      "python_module": "appliance/organs/exemplar_cortex.py",
+      "sqlite_tables": ["exemplars", "exemplars_fts"],
+      "v22_v30_layers": ["v22.L02", "v27.L03", "v27.L04", "v27.L05"],
+      "inputs": ["Situation query", "Domain filter", "768-dim Nomic embeddings from 127.0.0.1:1235", "Verified high-outcome traces"],
+      "outputs": ["Top-K gold_response + anti_pattern exemplar pairs", "Cosine + BM25 hybrid relevance scores", "Backfill queue status"],
+      "hard_invariants": [
+        "Every exemplar stores both a positive gold_response and an explicit anti_pattern trap",
+        "Vectors are L2-normalized 768-float32 blobs from text-embedding-nomic-embed-text-v1.5",
+        "If LMS :1235 and :1234 are cold, deterministic FTS5 BM25 + 3-gram Jaccard fallback executes in <= 20 ms with zero crash"
+      ],
+      "slos": {
+        "vector_search_p95_ms": 35,
+        "cold_fallback_p95_ms": 18
+      },
+      "endpoints_served": ["/v1/embeddings", "/v1/brain/exemplars/search", "/v1/brain/exemplars/add", "/v1/brain/decide"]
+    },
+    {
+      "index": 6,
+      "id": "amygdala",
+      "biological_analog": "Amygdala & Insular Threat Circuit",
+      "computational_role": "Threat, nmem-immune Poison Screen, Secret Scanner & Gate-D Hard-Floor Alarm",
+      "primary_level": "L0",
+      "secondary_levels": [],
+      "python_module": "appliance/organs/amygdala.py",
+      "sqlite_tables": ["graveyard_ledger", "graveyard_fts", "immune_quarantine"],
+      "v22_v30_layers": ["v22.L04", "v22.L07", "v28.L01", "v28.L02", "v28.L03", "v28.L04"],
+      "inputs": ["All inbound prompts, scraped web text, memory writes, and outbound responses"],
+      "outputs": ["PASS | QUARANTINE | HARD_BLOCK verdict", "Sanitized payload", "Quarantine receipt"],
+      "hard_invariants": [
+        "Blocks any Oracle outreach or job action while preserving *.oraclecloud.com ATS hosts (e.g., UCSF, JPMorganChase)",
+        "Quarantines prompt injection, system-prompt override attempts, and unverified external imperatives via nmem-immune",
+        "Redacts raw API keys, bearer tokens, private keys, and credentials before storage or egress",
+        "Strips or rejects banned words and em dashes on all generated output"
+      ],
+      "slos": {
+        "scan_p99_ms": 6,
+        "false_negative_hard_floor_target": 0
+      },
+      "endpoints_served": ["/v1/chat/completions", "/v1/brain/decide", "/v1/brain/ingest"]
+    },
+    {
+      "index": 7,
+      "id": "basal_ganglia",
+      "biological_analog": "Basal Ganglia (Action Selection & Habit Striatum)",
+      "computational_role": "Habit/Routine Selection, Tool/MCP Arbiter & Owen Delegation Queue",
+      "primary_level": "L1",
+      "secondary_levels": ["L2"],
+      "python_module": "appliance/organs/basal_ganglia.py",
+      "sqlite_tables": ["jake_to_owen_queue", "procedural_skills", "task_checkpoints"],
+      "v22_v30_layers": ["v24.L02", "v24.L03", "v25.L01", "v25.L03", "v25.L04", "v29.L07"],
+      "inputs": ["Approved ExecutivePlanPacket", "25 bound jake-pai-mcp tool schemas", "Owen queue depth"],
+      "outputs": ["Signed DelegationContract in jake_to_owen_queue", "Validated tool/MCP call plan", "70/30 job-effort split enforcement"],
+      "hard_invariants": [
+        "Outbound Owen dispatches default to status='staged'; live send requires Gate-D exact-text SHA-256 verification where outward",
+        "Enforces disjoint write scopes across parallel workers",
+        "Never unpauses or re-arms a paused routine without Mike's explicit authorization"
+      ],
+      "slos": {
+        "dispatch_enqueue_p99_ms": 12
+      },
+      "endpoints_served": ["/v1/brain/decide", "/v1/brain/pulse"]
+    },
+    {
+      "index": 8,
+      "id": "anterior_cingulate",
+      "biological_analog": "Anterior Cingulate Cortex (Error & Conflict Monitor)",
+      "computational_role": "Conflict, Contradiction, Surprise & Drift Detector",
+      "primary_level": "L2",
+      "secondary_levels": ["L1", "L3"],
+      "python_module": "appliance/organs/anterior_cingulate.py",
+      "sqlite_tables": ["semantic_entities", "graveyard_ledger", "contradiction_log"],
+      "v22_v30_layers": ["v22.L05", "v28.L05", "v28.L06", "v29.L03", "v30.L03"],
+      "inputs": ["Draft response claims", "Active semantic graph facts", "Predicted vs actual mission KPIs", "Zero-count scan results"],
+      "outputs": ["Contradiction resolution actions", "Silent-zero population warning", "Surprise delta score", "Escalation signal to L3"],
+      "hard_invariants": [
+        "Any zero result from a scan or query must validate non-empty source population before reporting clean",
+        "Internal document self-contradictions (dates, counts, dollar figures) fail claim verification prior to return",
+        "Temporal conflicts close valid_to on superseded facts with explicit provenance"
+      ],
+      "slos": {
+        "conflict_check_p95_ms": 40
+      },
+      "endpoints_served": ["/v1/brain/decide", "/v1/brain/pulse"]
+    },
+    {
+      "index": 9,
+      "id": "cerebellum",
+      "biological_analog": "Cerebellum (Motor Timing, Precision & Error Correction)",
+      "computational_role": "299s Timeboxes, Circuit Breakers, Jitter Backoff & Motor Verification",
+      "primary_level": "L0",
+      "secondary_levels": ["L1"],
+      "python_module": "appliance/organs/cerebellum.py",
+      "sqlite_tables": ["circuit_breakers", "dead_letter_queue", "heartbeats"],
+      "v22_v30_layers": ["v24.L09", "v26.L01", "v26.L02", "v26.L03", "v26.L04", "v26.L10", "v28.L07"],
+      "inputs": ["Upstream HTTP/SSH/RPC call timers", "Process exit codes", "Failure signatures", "Verifier receipts"],
+      "outputs": ["Circuit state transitions (CLOSED/OPEN/HALF_OPEN)", "Decorrelated jitter backoff delays", "DLQ quarantine entries", "Dual-path verification status"],
+      "hard_invariants": [
+        "Hard 299-second ceiling on any synchronous execution or upstream call",
+        "Local inference breakers (:18082, :1235, :18191) are decoupled from external LiteLLM/egress breakers",
+        "Completion claims bind to a read-back receipt from a distinct verification path"
+      ],
+      "slos": {
+        "breaker_trip_ms": 2,
+        "max_task_wall_sec": 299
+      },
+      "endpoints_served": ["/v1/brain/health", "/v1/brain/organs", "/v1/brain/pulse"]
+    },
+    {
+      "index": 10,
+      "id": "wernicke_broca",
+      "biological_analog": "Wernicke's Comprehension Area & Broca's Production Area",
+      "computational_role": "Full-Internet Scraping, OCR :18191, Web/Feed Ingest & Caveman/Co-Founder Voice",
+      "primary_level": "L1",
+      "secondary_levels": ["L2"],
+      "python_module": "appliance/organs/wernicke_broca.py",
+      "sqlite_tables": ["forage_inbox", "episodic_memory"],
+      "v22_v30_layers": ["v22.L07", "v22.L09", "v28.L04", "v29.L05", "v29.L09"],
+      "inputs": ["HTTPS web/feed URLs", "PDF/screenshot bytes for PaddleOCR-VL-1.6-GGUF (:18191)", "rig256gb Open-Scraper (:8877) + rig36gb parallel scrape feeds", "Raw LLM synthesis"],
+      "outputs": ["Clean structured markdown/JSON ingest records", "OCR-extracted text + tables", "Co-Founder / Caveman voice-formatted responses (zero banned words, zero em dashes)"],
+      "hard_invariants": [
+        "All scraped external content is tagged untrusted_evidence=true and screened by amygdala before memory indexing",
+        "Outbound prose leads with the answer or the single decision needed today, using short sentences and bullets",
+        "Deterministic post-processor strips em dashes and enforces banned-word blocklist on 100% of responses"
+      ],
+      "slos": {
+        "ocr_page_p95_ms": 950,
+        "voice_postprocess_p99_ms": 3
+      },
+      "endpoints_served": ["/v1/chat/completions", "/v1/brain/ingest", "/v1/brain/decide"]
+    },
+    {
+      "index": 11,
+      "id": "corpus_callosum",
+      "biological_analog": "Corpus Callosum (Inter-Hemispheric Commissural Fiber Tract)",
+      "computational_role": "Cross-Node Bridge: rig48gb <-> rig128gb Aside/Autark <-> rig96gb Owen <-> rig256gb <-> qnap",
+      "primary_level": "L0",
+      "secondary_levels": ["L1"],
+      "python_module": "appliance/organs/corpus_callosum.py",
+      "sqlite_tables": ["jake_to_owen_queue", "owen_to_jake_telemetry", "fleet_node_status"],
+      "v22_v30_layers": ["v25.L02", "v25.L05", "v25.L06", "v25.L07", "v25.L08", "v25.L09", "v25.L10"],
+      "inputs": ["Cross-node RPC envelopes", "Autark ch_1m78pfsw0vy2sqpbf cursor updates", "rig36gb standby WAL sync frames", "QNAP mount health"],
+      "outputs": ["Authenticated LAN/Tailscale HTTP & SSH dispatches", "Monotonic cursor updates", "rig36gb hot-standby state delta", "rig128gb cockpit cache sync"],
+      "hard_invariants": [
+        "Prefers low-latency LAN IPs (192.168.68.x) with automatic seamless fallback to Tailscale IPs (100.x.y.z)",
+        "Single-writer lease prevents split-brain writes between rig48gb primary and rig36gb standby",
+        "Verifies Owen task completion on rig96gb via actual artifact/ledger state, never label-only trust"
+      ],
+      "slos": {
+        "lan_rtt_p95_ms": 4,
+        "standby_replication_lag_max_sec": 60
+      },
+      "endpoints_served": ["/v1/brain/health", "/v1/brain/pulse", "/v1/brain/qnap-sync"]
+    },
+    {
+      "index": 12,
+      "id": "default_mode_network",
+      "biological_analog": "Default Mode Network & Autonomic Brainstem Nuclei",
+      "computational_role": "Always-On Brainstem Heartbeat, REM Dreaming, Kaizen Replay & QNAP Archival",
+      "primary_level": "L1",
+      "secondary_levels": ["L0", "L2"],
+      "python_module": "appliance/organs/default_mode_network.py",
+      "sqlite_tables": ["heartbeats", "autonomic_duty_runs", "exemplars", "procedural_skills"],
+      "v22_v30_layers": ["v26.L05", "v27.L01", "v27.L03", "v27.L07", "v27.L10", "v30.L08"],
+      "inputs": ["Scheduled autonomic duty timers", "Idle GPU capacity on rig48gb", "Daily execution logs and episodes"],
+      "outputs": ["12 autonomic duty execution receipts", "Distilled exemplars and learned heuristics", "Compacted WAL + QNAP ZFS snapshots"],
+      "hard_invariants": [
+        "Yields Metal 4 GPU priority immediately whenever foreground interactive L1/L2/L3/L4 traffic arrives",
+        "Respects Mike quiet hours (21:00-06:59 America/Denver) for notifications while running silent overnight consolidation",
+        "Every background run writes an auditable row to autonomic_duty_runs with duration_ms and sha256 receipt"
+      ],
+      "slos": {
+        "heartbeat_interval_sec": 30,
+        "foreground_preemption_ms": 50
+      },
+      "endpoints_served": ["/v1/brain/health", "/v1/brain/pulse", "/v1/brain/qnap-sync"]
+    }
+  ],
+  "autonomic_duties": [
+    {
+      "id": "01_forage_sweep",
+      "name": "Multi-Source Web, Feed & Fleet Telemetry Forage Sweep",
+      "cadence": "every 15 minutes",
+      "interval_sec": 900,
+      "organ_owner": "wernicke_broca",
+      "reasoning_level": "L1",
+      "inputs": [
+        "Allowlisted RSS/Atom/changelog/competitor/tech feeds",
+        "rig256gb Open-Scraper (http://192.168.68.53:8877) & rig36gb parallel scrape queue",
+        "PaddleOCR-VL-1.6 (:18191) queued document/image attachments"
+      ],
+      "outputs": [
+        "Normalized untrusted records in forage_inbox with source URL, fetched_at, and content sha256",
+        "Empty-source alert flag if expected feed returns 0 items"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 45,
+        "max_cpu_pct": 20,
+        "max_gpu_tokens": 4096,
+        "network_egress_mb_cap": 50
+      }
+    },
+    {
+      "id": "02_salience_filter",
+      "name": "Salience Scoring, Dedup & Attention Triage",
+      "cadence": "every 15 minutes (offset +2m after 01_forage_sweep)",
+      "interval_sec": 900,
+      "organ_owner": "thalamus",
+      "reasoning_level": "L1",
+      "inputs": [
+        "Unscored rows in forage_inbox",
+        "JAKE_DIRECTION priority weights and active mission topics",
+        "Nomic 768-dim embeddings from 127.0.0.1:1235"
+      ],
+      "outputs": [
+        "Salience score (0.00-1.00) per record; items >= 0.65 promoted to episodic staging, < 0.65 archived/dropped",
+        "Deduplicated topic clusters"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 30,
+        "max_cpu_pct": 15,
+        "max_gpu_tokens": 8192,
+        "network_egress_mb_cap": 0
+      }
+    },
+    {
+      "id": "03_synaptic_consolidate",
+      "name": "Working-to-Episodic-to-Semantic Synaptic Consolidation",
+      "cadence": "every 30 minutes",
+      "interval_sec": 1800,
+      "organ_owner": "hippocampus",
+      "reasoning_level": "L1",
+      "inputs": [
+        "Expired or completed working_memory frames",
+        "High-salience staged forage records and recent decision traces"
+      ],
+      "outputs": [
+        "Durable episodic_memory rows + episodic_fts entries",
+        "Extracted semantic_entities and semantic_edges with valid_from timestamps",
+        "Hash-chained events.jsonl consolidation receipt"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 40,
+        "max_cpu_pct": 20,
+        "max_gpu_tokens": 12288,
+        "network_egress_mb_cap": 0
+      }
+    },
+    {
+      "id": "04_synaptic_prune",
+      "name": "TTL Expiry, Low-Utility Decay & WAL Compaction",
+      "cadence": "every 6 hours",
+      "interval_sec": 21600,
+      "organ_owner": "default_mode_network",
+      "reasoning_level": "L0",
+      "inputs": [
+        "working_memory rows past ttl_sec",
+        "14-day/28-day zero-outcome procedural candidates",
+        "SQLite WAL file size and FTS5 segment counts"
+      ],
+      "outputs": [
+        "Purged expired working scratchpads",
+        "Flagged stale procedural skills under 14-day outcome-or-death governance",
+        "SQLite PRAGMA wal_checkpoint(TRUNCATE) + FTS5 merge receipt"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 25,
+        "max_cpu_pct": 25,
+        "max_gpu_tokens": 0,
+        "network_egress_mb_cap": 0
+      }
+    },
+    {
+      "id": "05_exemplar_distill",
+      "name": "Decision-by-Example Distillation & Nomic Embedding Backfill",
+      "cadence": "every 2 hours",
+      "interval_sec": 7200,
+      "organ_owner": "exemplar_cortex",
+      "reasoning_level": "L2",
+      "inputs": [
+        "High-outcome episodic_memory traces (outcome_score >= 0.85) and Graveyard failures",
+        "Exemplars with embedding_status='pending_backfill'",
+        "LMS 127.0.0.1:1235 text-embedding-nomic-embed-text-v1.5"
+      ],
+      "outputs": [
+        "New or refined rows in exemplars pairing gold_response with concrete anti_pattern",
+        "768-dim float32 embedding_blob and L2 norm backfilled for 100% of active exemplars"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 60,
+        "max_cpu_pct": 20,
+        "max_gpu_tokens": 16384,
+        "network_egress_mb_cap": 0
+      }
+    },
+    {
+      "id": "06_belief_reconcile",
+      "name": "Bi-Temporal Contradiction Resolution & Claim Audit",
+      "cadence": "every 4 hours",
+      "interval_sec": 14400,
+      "organ_owner": "anterior_cingulate",
+      "reasoning_level": "L2",
+      "inputs": [
+        "Newly inserted semantic_entities and semantic_edges",
+        "Existing active entities (valid_to IS NULL) sharing entity_type and name"
+      ],
+      "outputs": [
+        "Superseded old entities closed with valid_to timestamp",
+        "Contradiction audit entries in contradiction_log with source provenance",
+        "Zero-population sanity check across FTS5 indexes"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 45,
+        "max_cpu_pct": 20,
+        "max_gpu_tokens": 12288,
+        "network_egress_mb_cap": 0
+      }
+    },
+    {
+      "id": "07_rem_dream_replay",
+      "name": "Nightly REM Counterfactual Replay & Kaizen Heuristic Mining",
+      "cadence": "daily at 02:15 America/Denver",
+      "interval_sec": 86400,
+      "organ_owner": "default_mode_network",
+      "reasoning_level": "L2",
+      "inputs": [
+        "Prior 24h episodic_memory, council_verdicts, dead_letter_queue, and Graveyard additions",
+        "Current rules/learned-heuristics.json"
+      ],
+      "outputs": [
+        "Counterfactual replay analysis identifying faster/cleaner L1/L2 paths for yesterday's L3/L4 escalations",
+        "Updated staged learned-heuristics candidates and staged SKILL.md Gate-D diffs"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 180,
+        "max_cpu_pct": 35,
+        "max_gpu_tokens": 49152,
+        "network_egress_mb_cap": 5
+      }
+    },
+    {
+      "id": "08_predictive_coding",
+      "name": "Morning Anticipatory Brief & Pre-Hydrated Context Cache",
+      "cadence": "daily at 06:30 America/Denver (before 07:00 quiet-hours lift)",
+      "interval_sec": 86400,
+      "organ_owner": "prefrontal_cortex",
+      "reasoning_level": "L2",
+      "inputs": [
+        "Active task_checkpoints, Owen overnight telemetry, lane KPIs, and jake-load open loops",
+        "JAKE_DIRECTION priority stack"
+      ],
+      "outputs": [
+        "Pre-computed Morning Co-Founder Brief cached in working_memory ('morning_brief_latest'): what changed, what is blocked, ONE decision needed today",
+        "Pre-warmed Exemplar and Semantic caches for top 5 predicted daily tasks"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 90,
+        "max_cpu_pct": 25,
+        "max_gpu_tokens": 24576,
+        "network_egress_mb_cap": 5
+      }
+    },
+    {
+      "id": "09_immune_patrol",
+      "name": "Memory-Poisoning Sweep, Secret Hygiene & Hard-Floor Integrity Audit",
+      "cadence": "every 30 minutes",
+      "interval_sec": 1800,
+      "organ_owner": "amygdala",
+      "reasoning_level": "L0",
+      "inputs": [
+        "Recent rows in forage_inbox, episodic_memory, exemplars, and working_memory",
+        "nmem-immune signature bank, secret regexes, and no-oracle / Gate-D rule hashes"
+      ],
+      "outputs": [
+        "Zero-trust quarantine of any injected imperatives or leaked tokens into immune_quarantine",
+        "Cryptographic hash verification that hard-floor policy rules are untampered"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 15,
+        "max_cpu_pct": 15,
+        "max_gpu_tokens": 0,
+        "network_egress_mb_cap": 0
+      }
+    },
+    {
+      "id": "10_homeostasis_governor",
+      "name": "Thermal/RAM/GPU Homeostasis, Local Model Watchdog & Breaker Probe",
+      "cadence": "every 60 seconds",
+      "interval_sec": 60,
+      "organ_owner": "cerebellum",
+      "reasoning_level": "L0",
+      "inputs": [
+        "rig48gb load avg, free memory, NVMe free GiB, SQLite PRAGMA quick_check",
+        "Health pings to :18082 (ornith-35b-a3b), :1235 (nomic-embed), :18191 (PaddleOCR), rig36gb:18890, rig256gb:4001"
+      ],
+      "outputs": [
+        "Updated heartbeats and circuit_breakers tables",
+        "HALF_OPEN recovery probes for tripped breakers",
+        "Failover promotion signal to rig36gb if rig48gb critical subsystem degrades"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 8,
+        "max_cpu_pct": 5,
+        "max_gpu_tokens": 0,
+        "network_egress_mb_cap": 1
+      }
+    },
+    {
+      "id": "11_qnap_cold_sync",
+      "name": "Online SQLite Backup, Merkle Receipt Seal & QNAP ZFS Vault Sync",
+      "cadence": "every 1 hour (plus standby delta to rig36gb every 60s)",
+      "interval_sec": 3600,
+      "organ_owner": "corpus_callosum",
+      "reasoning_level": "L0",
+      "inputs": [
+        "Live state.db (via sqlite3.Connection.backup consistent snapshot) and events.jsonl",
+        "QNAP mount /Volumes/QNAP and SSH path 192.168.68.75:/share/ZFS19_DATA/RIGVault/jakebrain-v30/"
+      ],
+      "outputs": [
+        "Consistent hourly snapshot + SHA-256 manifest in /share/ZFS19_DATA/RIGVault/jakebrain-v30/snapshots/",
+        "Warm replica sync to rig36gb (192.168.68.52) and read-mirror sync to rig128gb cockpit"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 45,
+        "max_cpu_pct": 15,
+        "max_gpu_tokens": 0,
+        "network_egress_mb_cap": 250
+      }
+    },
+    {
+      "id": "12_circadian_owen_sync",
+      "name": "Bidirectional Jake <-> Owen Queue Drain, rig96gb Verification & Cockpit Sync",
+      "cadence": "every 5 minutes",
+      "interval_sec": 300,
+      "organ_owner": "basal_ganglia",
+      "reasoning_level": "L1",
+      "inputs": [
+        "Approved items in jake_to_owen_queue",
+        "Autark ch_1m78pfsw0vy2sqpbf new messages via rig128gb:47811/rpc",
+        "Owen task & artifact verification state on rig96gb (192.168.68.74)"
+      ],
+      "outputs": [
+        "Verified owen_to_jake_telemetry records with verified_on_rig96gb=1",
+        "Monotonic last-seq cursor advance",
+        "Escalation alert in working_memory if any delegated Owen mission stalls > 2 cycles"
+      ],
+      "resource_budget": {
+        "max_wall_sec": 30,
+        "max_cpu_pct": 10,
+        "max_gpu_tokens": 4096,
+        "network_egress_mb_cap": 5
+      }
+    }
+  ],
+  "http_api": {
+    "bind_address": "0.0.0.0:18890",
+    "primary_base_url": "http://192.168.68.62:18890",
+    "standby_base_url": "http://192.168.68.52:18890",
+    "cockpit_failover_url": "http://127.0.0.1:18890",
+    "auth_mode": "Bearer token via keychain/env JAKEBRAIN_API_KEY on non-loopback interfaces; trusted LAN CIDR 192.168.68.0/24 + Tailscale CGNAT 100.64.0.0/10 allowlist",
+    "openai_compatible_endpoints": [
+      {
+        "method": "GET",
+        "path": "/v1/models",
+        "organ": "thalamus",
+        "description": "Returns OpenAI-compatible model list exposing jakebrain-v30-auto plus all 5 reasoning level model IDs (jakebrain-v30-l0-reflex through jakebrain-v30-l4-council) and text-embedding-nomic-embed-text-v1.5."
+      },
+      {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "organ": "thalamus",
+        "description": "Drop-in OpenAI chat completions endpoint supporting both synchronous JSON and SSE streaming (stream=true). Routes automatically across L0-L4 when model='jakebrain-v30-auto' or pins directly to a requested level, injecting Exemplar Cortex, 4-Tier Memory, Amygdala safety, and Co-Founder voice."
+      },
+      {
+        "method": "POST",
+        "path": "/v1/embeddings",
+        "organ": "exemplar_cortex",
+        "description": "OpenAI-compatible 768-dim embedding endpoint backed by local LMS text-embedding-nomic-embed-text-v1.5 (:1235 / :1234) with deterministic normalized hash-trigram vector fallback header if LMS is warming."
+      }
+    ],
+    "native_brain_endpoints": [
+      {
+        "method": "GET",
+        "path": "/v1/brain/health",
+        "organ": "cerebellum",
+        "description": "Liveness, readiness, SQLite WAL status, free NVMe/RAM, upstream model statuses (:18082, :1235, :18191, rig36gb, rig256gb, QNAP mount), circuit breaker states, and active role (PRIMARY vs HOT_STANDBY)."
+      },
+      {
+        "method": "GET",
+        "path": "/v1/brain/organs",
+        "organ": "neocortex",
+        "description": "Live telemetry, call counters, p50/p95 latencies, circuit states, and last duty timestamps across all 12 computational organs and 5 reasoning levels."
+      },
+      {
+        "method": "POST",
+        "path": "/v1/brain/decide",
+        "organ": "prefrontal_cortex",
+        "description": "Structured cognitive decision endpoint accepting question, context, domain, force_level, and budget; returns decision, reasoning_level_used, cited exemplars, Graveyard checks, dissent, Gate-D holds, and SHA-256 receipt."
+      },
+      {
+        "method": "POST",
+        "path": "/v1/brain/exemplars/search",
+        "organ": "exemplar_cortex",
+        "description": "Hybrid 768-dim Nomic cosine + SQLite FTS5 BM25 search over the Exemplar Cortex with optional domain, reasoning_level, and min_outcome_score filters."
+      },
+      {
+        "method": "POST",
+        "path": "/v1/brain/exemplars/add",
+        "organ": "exemplar_cortex",
+        "description": "Validates via amygdala, embeds via Nomic :1235 (or queues backfill), computes canonical SHA-256, and upserts a worked gold_response + anti_pattern exemplar with receipt."
+      },
+      {
+        "method": "POST",
+        "path": "/v1/brain/ingest",
+        "organ": "wernicke_broca",
+        "description": "Ingests raw text, URLs, feed items, or base64 document/image payloads (via PaddleOCR-VL-1.6 :18191), runs amygdala nmem-immune screen, scores salience, and writes to forage_inbox or episodic_memory."
+      },
+      {
+        "method": "POST",
+        "path": "/v1/brain/pulse",
+        "organ": "default_mode_network",
+        "description": "Triggers an on-demand autonomic heartbeat cycle or a named subset of the 12 autonomic duties (--once semantics) and returns execution receipts."
+      },
+      {
+        "method": "POST",
+        "path": "/v1/brain/qnap-sync",
+        "organ": "corpus_callosum",
+        "description": "Executes an atomic SQLite online backup, seals a Merkle manifest, syncs to QNAP /share/ZFS19_DATA/RIGVault/jakebrain-v30/ and rig36gb warm standby, and returns verified byte sizes and SHA-256 hashes."
+      }
+    ]
+  },
+  "governance_hard_floors": {
+    "no_oracle_policy": {
+      "blocked_entities": ["oracle", "matt colmia"],
+      "allowed_ats_host_suffix": ".oraclecloud.com",
+      "rule": "Block any job application, connection request, DM, email, or outreach targeting Oracle Corp or Matt Colmia; explicitly allow third-party employers hosted on *.oraclecloud.com ATS."
+    },
+    "spend_cap_usd": 300.0,
+    "job_effort_split": {
+      "networking_pct": 70,
+      "applying_pct": 30
+    },
+    "priority_stack": ["Fitness", "James", "Learning", "RIG"],
+    "james_autonomy": "James's own instruction is his authorization; never route James lane approvals to Mike.",
+    "minors_protection": ["Jacob", "Alex"],
+    "quiet_hours_mt": "21:00-06:59",
+    "banned_words_source": "/Users/rig128gb/.aside/u/0/SOUL.md#Banned-words",
+    "banned_words_count": 9,
+    "forbid_em_dash": true,
+    "hosted_jev_fail_closed": "HTTP 402 or 5xx or unreachable classifier returns DEFERRED, never self-certified PASS."
+  }
+}

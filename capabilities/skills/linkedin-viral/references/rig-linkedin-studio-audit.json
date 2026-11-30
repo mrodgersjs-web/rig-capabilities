@@ -1,0 +1,4062 @@
+{
+  "repo_root": "/Users/rig128gb/Developer/rig-linkedin-studio-luca",
+  "git_head": "177298f7295934bcd1b30b372217b128f33c831c",
+  "cli_entrypoints": [
+    {
+      "name": "rig-viral",
+      "target": "rig_linkedin_studio.entrypoints:rig_viral",
+      "purpose": "visual pipeline via checkout bin/rig-viral (editable install required)"
+    },
+    {
+      "name": "rig-workflow",
+      "target": "rig_linkedin_studio.entrypoints:rig_workflow",
+      "purpose": "personal / business / jobs workflow engine"
+    },
+    {
+      "name": "rig-daily",
+      "target": "rig_linkedin_studio.entrypoints:rig_daily",
+      "purpose": "daily execution tracks"
+    },
+    {
+      "name": "rig-smoke",
+      "target": "rig_linkedin_studio.entrypoints:rig_smoke",
+      "purpose": "deterministic smoke"
+    },
+    {
+      "name": "rig-mcp",
+      "target": "rig_linkedin_studio.entrypoints:rig_mcp",
+      "purpose": "packaged MCP (distinct from Luca MCP)"
+    },
+    {
+      "name": "rig-content",
+      "target": "rig_linkedin_studio.entrypoints:rig_content",
+      "purpose": "daily content engine"
+    },
+    {
+      "name": "bin/rig",
+      "target": "bin/rig",
+      "purpose": "umbrella checkout CLI"
+    },
+    {
+      "name": "bin/rig-viral",
+      "target": "bin/rig-viral",
+      "purpose": "visual pipeline checkout CLI"
+    },
+    {
+      "name": "bin/rig-studio",
+      "target": "bin/rig-studio",
+      "purpose": "flagship text scoring / pipeline CLI"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "publish_post",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Publish today's scheduled personal-brand post to LinkedIn (PB-1). dry_run=True by default. See LUCA_ULTRAPLAN \u00a74.1."
+    },
+    {
+      "name": "engage",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Drop the anchor first-comment / golden-hour engagement on a published post (PB-2/PB-3). Requires post_url. dry_run=True by default."
+    },
+    {
+      "name": "find_prospects",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Search + scrape RIG prospects for a vertical (RB-1). Verticals: medspa, law, dental, pe, cfo, manufacturing. dry_run=True."
+    },
+    {
+      "name": "send_connections",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Send Connect+note requests to status=new prospects (RB-2). Cap 14/day. dry_run=True by default."
+    },
+    {
+      "name": "run_dm_sequence",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Run the nurture DM sequence for accepted prospects (RB-3). Only DMs accepters; the workflow auto-selects by connection age. dry_run=True."
+    },
+    {
+      "name": "find_jobs",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Scrape LinkedIn Jobs for AI-leadership roles (MJ-1). dry_run=True. See LUCA_ULTRAPLAN \u00a74.3."
+    },
+    {
+      "name": "find_recruiters",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Search People for healthcare-AI recruiters (MJ-2). dry_run=True."
+    },
+    {
+      "name": "connect_recruiters",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Send Connect+note recruiter intros (MJ-3). Cap 5/day. dry_run=True."
+    },
+    {
+      "name": "connect_hiring_managers",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Find + Connect+note hiring managers for a target job (MJ-4). Pass job_id, or omit it (0) to auto-pick the newest status=new job. Cap 5/day. dry_run=True."
+    },
+    {
+      "name": "apply_prefill",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "ASSISTED job application (MJ-5): tailor the resume, PRE-FILL the Easy Apply / ATS form, and QUEUE it. A HUMAN MUST CLICK THE FINAL SUBMIT \u2014 this tool never auto-submits (auto_submit is rejected). LinkedIn ToS forbids automated applying. dry_run=True by default. See \u00a74.3 step 5."
+    },
+    {
+      "name": "daily_run",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Run a full daily workflow checklist (personal_brand | rig_business | mike_jobs | all). dry_run=True by default. See LUCA_ULTRAPLAN \u00a74."
+    },
+    {
+      "name": "daily_summary",
+      "module": "mcp_server.py; identical installed ~/.rig/mcp-servers/rig-linkedin-studio/mcp_server.py",
+      "description": "Return today's KPI dashboard (counts vs goals) across all workflows (MJ-6 track). Read-only."
+    },
+    {
+      "name": "generate_hooks",
+      "module": "rig_linkedin_studio/mcp_server.py",
+      "description": "Generate LinkedIn hook variations for *topic*."
+    },
+    {
+      "name": "score_hook",
+      "module": "rig_linkedin_studio/mcp_server.py",
+      "description": "Score *hook* against the doctrine rubric."
+    },
+    {
+      "name": "get_campaign_status",
+      "module": "rig_linkedin_studio/mcp_server.py",
+      "description": "Return JSON status for *campaign_id*."
+    },
+    {
+      "name": "list_campaigns",
+      "module": "rig_linkedin_studio/mcp_server.py",
+      "description": "List all campaign directories available in this checkout."
+    },
+    {
+      "name": "run_smoke",
+      "module": "rig_linkedin_studio/mcp_server.py",
+      "description": "Run the deterministic health check and return the JSON result."
+    }
+  ],
+  "core_modules": [
+    {
+      "file": "rig_linkedin_studio/adaptive_intelligence.py",
+      "classes_or_functions": [
+        "DebateArgument",
+        "DebateResult",
+        ".summary",
+        "CapabilityPrediction",
+        "EvolutionPattern",
+        "MemoryStats",
+        "AdaptiveResult",
+        "AdaptiveIntelligence",
+        ".__init__",
+        ".debate",
+        "._gather_evidence_for",
+        "._gather_evidence_against",
+        "._gather_contrarian_evidence",
+        "._gather_operator_evidence",
+        "._gather_red_team_evidence",
+        "._compute_debate_confidence",
+        "._synthesize_debate",
+        ".predict_capability",
+        ".detect_patterns",
+        ".consolidate_memory",
+        ".full_analysis"
+      ],
+      "role_in_pipeline": "Adaptive Intelligence Layer \u2014 brings transform-fit's collective intelligence",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/agent_team.py",
+      "classes_or_functions": [
+        "AgentRun",
+        "TeamResult",
+        ".summary",
+        "RIGAgentTeam",
+        ".__init__",
+        ".execute",
+        "._run_strategist",
+        "._run_researcher",
+        "._run_writer",
+        "._run_validator",
+        "._run_observer",
+        "._seal_proof"
+      ],
+      "role_in_pipeline": "RIG AI Agent Team \u2014 Jake's multi-agent team using Pydantic AI, LangGraph,",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/approval_queue.py",
+      "classes_or_functions": [
+        "ApprovalRequest",
+        "ApprovalQueue",
+        ".__init__",
+        ".submit",
+        ".pending"
+      ],
+      "role_in_pipeline": "Local approval queue for Atlas daily brief handoff.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/archon/content_runs.py",
+      "classes_or_functions": [
+        "ContentArtifact",
+        "run_content_process"
+      ],
+      "role_in_pipeline": "Archon-wrapped content processes.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/archon/harness.py",
+      "classes_or_functions": [
+        "_now_iso",
+        "RunAborted",
+        ".__init__",
+        "CostCapExceeded",
+        "CostCap",
+        ".check",
+        "CostActuals",
+        "DoneContract",
+        ".evaluate",
+        "KillCriterion",
+        "RunEnvelope",
+        ".to_dict",
+        "RunRecord",
+        "._body",
+        ".compute_seal",
+        ".seal_record",
+        ".verify_seal",
+        ".to_dict",
+        "_Run",
+        ".__init__",
+        ".spend",
+        "._refresh_wall",
+        ".step",
+        ".mark",
+        ".record_guardrail",
+        "._context",
+        "._enforce",
+        "ArchonHarness",
+        ".__init__",
+        ".run",
+        "._persist"
+      ],
+      "role_in_pipeline": "Archon run-envelope harness + sealed run record.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/campaign_ledger.py",
+      "classes_or_functions": [
+        "CampaignLedger",
+        ".__init__",
+        ".start_turn",
+        ".end_turn",
+        ".log_failure",
+        ".mark_fixed",
+        ".log_gate",
+        ".current_turn",
+        ".turn_count",
+        ".open_failures",
+        ".summary",
+        "._current_commit",
+        ".close"
+      ],
+      "role_in_pipeline": "RIG Campaign Ledger \u2014 durable turn tracking for the 100-turn 1000x campaign.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/capability_registry.py",
+      "classes_or_functions": [
+        "RIGCapability",
+        "CapabilityMatch",
+        "CapabilitySearchResult",
+        ".summary",
+        "RIGCapabilityRegistry",
+        ".__init__",
+        ".find_capabilities",
+        ".by_category",
+        ".by_repo",
+        ".summary"
+      ],
+      "role_in_pipeline": "RIG Capability Registry \u2014 unified registry of ALL RIG AI capabilities",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/chaos_integrator.py",
+      "classes_or_functions": [
+        "LaneScore",
+        "LaneSelectionResult",
+        ".summary",
+        "ChaosLaneIntegrator",
+        ".__init__",
+        "._load_lanes",
+        "._load_engine_bank",
+        ".select_lane",
+        "._compute_lane_fit",
+        "._compute_confidence",
+        "._compute_ci",
+        "._verify_lane_math",
+        ".list_lanes",
+        ".get_engine"
+      ],
+      "role_in_pipeline": "Chaos Lane Integrator \u2014 brings RIG chaos lanes into Jake's problem solving.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/cli.py",
+      "classes_or_functions": [
+        "_check_package_import",
+        "_check_config",
+        "_check_entry_points",
+        "_check_workflows",
+        "_check_hooks",
+        "_check_storage",
+        "_check_mcp_surface",
+        "run_smoke",
+        "_cmd_smoke",
+        "main"
+      ],
+      "role_in_pipeline": "Deterministic CLI for RIG LinkedIn Studio.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/cognition.py",
+      "classes_or_functions": [
+        "Candidate",
+        ".gates_passed",
+        ".gates_total",
+        ".is_median",
+        ".fitness",
+        "Metacognition",
+        "CognitiveResult",
+        ".to_dict",
+        "CognitiveEngine",
+        ".__init__",
+        "._evaluate",
+        "._metacognize",
+        "._formulate_subgoal",
+        ".run"
+      ],
+      "role_in_pipeline": "The Human-3 cognitive engine \u2014 a CoALA loop over the 7-agent panel.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/config.py",
+      "classes_or_functions": [
+        "Settings",
+        ".resolved_data_dir",
+        ".resolved_campaigns_dir",
+        ".require_postiz_linkedin_integration_id",
+        ".require_postiz_api_key",
+        ".configured_frame_providers",
+        "_default_rig_skills_dir",
+        "MissingSettingError",
+        "load_settings"
+      ],
+      "role_in_pipeline": "Typed runtime settings for RIG LinkedIn Studio.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/criteria_scorer.py",
+      "classes_or_functions": [
+        "QuestionResult",
+        "PackResult",
+        "CriteriaScoreResult",
+        ".summary",
+        "CriteriaScorer",
+        ".__init__",
+        "._load_packs",
+        ".score",
+        "._score_pack",
+        "._score_question",
+        ".list_packs"
+      ],
+      "role_in_pipeline": "Criteria Pack Loader \u2014 runs the actual regex-based criteria packs from",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/daemon_hardener.py",
+      "classes_or_functions": [
+        "CostEntry",
+        "HealthReport",
+        "DaemonHardener",
+        ".__init__",
+        "._load_knowledge",
+        ".check_costs",
+        ".log_cost",
+        ".get_cost_report",
+        ".acquire_lock",
+        ".release_lock",
+        ".check_crash_recovery",
+        ".health_check",
+        ".get_health_report",
+        ".send_heartbeat",
+        ".log_event",
+        ".close"
+      ],
+      "role_in_pipeline": "Daemon Hardening Module \u2014 Sprint-6.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/dashboard.py",
+      "classes_or_functions": [
+        "generate_dashboard",
+        "_build_html"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Unified HTML Dashboard.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/deep_research.py",
+      "classes_or_functions": [
+        "ResearchPaper",
+        "KnowledgeMatch",
+        "ResearchResult",
+        ".summary",
+        "DeepResearch",
+        ".__init__",
+        ".search",
+        "._search_consensus",
+        "._search_knowledge_base",
+        "._synthesize",
+        "._compute_confidence",
+        "._compute_ci"
+      ],
+      "role_in_pipeline": "Deep Research Module \u2014 Consensus MCP + knowledge base search.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/deviation_integrator.py",
+      "classes_or_functions": [
+        "EngineScore",
+        "DeviationResult",
+        ".summary",
+        "DeviationIntegrator",
+        ".__init__",
+        "._load_formula_registry",
+        "._get_cached_formulas",
+        ".score_content",
+        "._run_engine",
+        "._compute_raw_score",
+        "._get_baseline_scores",
+        "._compute_sigma",
+        "._verify_engine_math",
+        ".list_engines"
+      ],
+      "role_in_pipeline": "Deviation Engine Integrator \u2014 loads all 40 RIG deviation engines,",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/entrypoints.py",
+      "classes_or_functions": [
+        "_run_script",
+        "rig_viral",
+        "rig_workflow",
+        "rig_daily",
+        "rig_smoke",
+        "rig_mcp",
+        "rig_content"
+      ],
+      "role_in_pipeline": "Console-script entry points for the rig-linkedin-studio package.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/formula_verifier.py",
+      "classes_or_functions": [
+        "FormulaResult",
+        "VerificationReport",
+        ".summary",
+        "FormulaVerifier",
+        ".__init__",
+        ".verify_all",
+        "._run_formula",
+        ".verify_chain",
+        ".scan_text",
+        ".generate_proofpacket"
+      ],
+      "role_in_pipeline": "Formula Verification Pipeline \u2014 runs ALL RIG deviate/chaos engine formulas",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/frame_scraper.py",
+      "classes_or_functions": [
+        "FrameBrief",
+        ".to_dict",
+        "build_frame_brief"
+      ],
+      "role_in_pipeline": "Frame brief generation with provider readiness metadata.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/gtm_bridge.py",
+      "classes_or_functions": [
+        "ProspectIntelligence",
+        "GTMProspectResult",
+        ".summary",
+        "GTMBridge",
+        ".__init__",
+        "._ensure_loaded",
+        ".process_prospect",
+        "._recommend",
+        "._seal_proof",
+        "discover_capabilities"
+      ],
+      "role_in_pipeline": "RIG Meta-Harness Bridge \u2014 wires LinkedIn Studio intelligence into GTM Studio execution.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/gtm_pipeline.py",
+      "classes_or_functions": [
+        "GTMProposalResult",
+        ".summary",
+        "GTMPipelineIntegrator",
+        ".__init__",
+        "._ensure_gtm_loaded",
+        ".process",
+        "._run_gtm_pipeline",
+        "._seal_proof"
+      ],
+      "role_in_pipeline": "GTM Pipeline Integrator \u2014 runs the GTM Studio pipeline with RIG intelligence.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/guardrails/deviation.py",
+      "classes_or_functions": [
+        "DeviationVerdict",
+        ".to_dict",
+        "DeviationGateError",
+        ".__init__",
+        "deviation_hard_gate",
+        "build_baseline_from_posts"
+      ],
+      "role_in_pipeline": "Deviation hard-gate \u2014 blocks MEDIAN content using the \u00b1\u03c3 scorer.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/guardrails/human_gate.py",
+      "classes_or_functions": [
+        "LiveSendRefused",
+        ".__init__",
+        "LiveSendBlocked",
+        "LiveSendDecision",
+        ".to_dict",
+        "SenderSpy",
+        ".called",
+        ".call_count",
+        ".__call__",
+        "_preview",
+        ".render",
+        "live_send",
+        "_via_canonical_iaa",
+        "_via_embedded",
+        "._blocked"
+      ],
+      "role_in_pipeline": "LIVE-SEND human gate \u2014 refuse real external actions by default.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/guardrails/safety.py",
+      "classes_or_functions": [
+        "_now",
+        "RateLimitLedger",
+        ".__init__",
+        "._load",
+        "._save",
+        "._day_key",
+        ".count_today",
+        ".timestamps_today",
+        ".record",
+        "_normalise",
+        "_shingles",
+        "_jaccard",
+        "ContentMemory",
+        ".__post_init__",
+        ".add",
+        ".best_similarity",
+        "_spam_score",
+        "BanRiskVerdict",
+        ".to_dict",
+        "BanRiskError",
+        ".__init__",
+        "ban_risk_gate"
+      ],
+      "role_in_pipeline": "REAL ban-risk / account-safety gate.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/hooks.py",
+      "classes_or_functions": [
+        "HookSample",
+        ".eligible",
+        "HookPattern",
+        "HookRubric",
+        "HookGrade",
+        "HookMachine",
+        ".generate",
+        ".grade",
+        ".rewrite",
+        "classify_samples",
+        "build_rubric",
+        "grade_hook",
+        "build_hook_machine"
+      ],
+      "role_in_pipeline": "Deterministic Hook Machine primitives.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/hyperframe_composer.py",
+      "classes_or_functions": [
+        "HyperframeComposer",
+        ".__init__",
+        ".compose",
+        "._slots"
+      ],
+      "role_in_pipeline": "HyperFrame image composition helpers.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/knowledge_bridge.py",
+      "classes_or_functions": [
+        "KnowledgeBridge",
+        ".load_all",
+        "._load_obsidian_critical_facts",
+        "._load_obsidian_direction",
+        "._load_obsidian_recent_memory",
+        "._load_obsidian_research",
+        "._load_rig_intelligence",
+        "._load_deviate_engines",
+        "._load_startup_intelligence_os",
+        "._load_rig_deviator",
+        "._load_rig_instagram",
+        "._load_rig_chaos_lanes",
+        "._load_rig_business_builder",
+        "._load_obsidian_doctrine",
+        "._load_obsidian_knowledge",
+        "._load_obsidian_boards",
+        "._load_gtm_studio",
+        "._load_design_studio",
+        "._load_looper_cockpit",
+        "._load_scoring_intelligence",
+        "._load_campaign_intelligence",
+        "._load_soul_refs",
+        "._load_atlas_brief",
+        ".get_direction_summary",
+        ".get_hook_distribution",
+        ".get_top_keywords_str",
+        ".get_deviation_stats",
+        ".get_recent_memory_str",
+        ".status_report",
+        "get_knowledge_bridge"
+      ],
+      "role_in_pipeline": "RIG Knowledge Bridge \u2014 loads EVERY knowledge source at Jake startup.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/llm.py",
+      "classes_or_functions": [
+        "LLMError",
+        "Provider",
+        ".api_key",
+        ".is_available",
+        "LLMResponse",
+        "LLMClient",
+        ".available_providers",
+        ".complete",
+        "._post_chat",
+        "._scrub"
+      ],
+      "role_in_pipeline": "Provider-agnostic LLM client (OpenAI-compatible).",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/mcp_server.py",
+      "classes_or_functions": [
+        "tool_generate_hooks",
+        "tool_score_hook",
+        "tool_get_campaign_status",
+        "tool_list_campaigns",
+        "tool_run_smoke",
+        "resource_campaign_post",
+        "resource_campaign_status",
+        "resource_agent_health",
+        "get_prompt",
+        "start_server",
+        ".generate_hooks",
+        ".score_hook",
+        ".get_campaign_status",
+        ".list_campaigns",
+        ".run_smoke",
+        ".campaign_post",
+        ".campaign_status",
+        ".agent_health",
+        ".review_post",
+        ".plan_weekly"
+      ],
+      "role_in_pipeline": "MCP server skeleton for RIG LinkedIn Studio.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/memory/content.py",
+      "classes_or_functions": [
+        "GenerationResult",
+        "_select_hook_from_memory",
+        "_assemble",
+        "generate_post"
+      ],
+      "role_in_pipeline": "Memory-driven post generation \u2014 the load-bearing closing of the loop.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/memory/store.py",
+      "classes_or_functions": [
+        "_tokens",
+        "_relevance",
+        "_recency",
+        "EpisodicRecord",
+        ".importance",
+        ".realized_engagement_rate",
+        ".realized_score",
+        ".searchable",
+        "SemanticRecord",
+        ".importance",
+        ".searchable",
+        "ProceduralRecord",
+        ".win_rate",
+        ".importance",
+        ".searchable",
+        "RankedItem",
+        ".score",
+        "MemoryStore",
+        ".__init__",
+        ".from_settings",
+        ".close",
+        ".__enter__",
+        ".__exit__",
+        "._init_schema",
+        ".set_working",
+        ".get_working",
+        ".working_context",
+        ".clear_working",
+        ".write_episode",
+        ".get_episode",
+        ".record_outcome",
+        ".all_episodes",
+        ".retrieve_episodes",
+        "._row_to_episode",
+        ".upsert_semantic",
+        ".retrieve_semantic",
+        "._row_to_semantic",
+        ".upsert_procedural",
+        ".retrieve_procedural",
+        "._row_to_procedural",
+        "._rank",
+        ".consolidate"
+      ],
+      "role_in_pipeline": "Four-layer memory store backed by a single SQLite file.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/panel.py",
+      "classes_or_functions": [
+        "Persona",
+        "PanelVote",
+        "PanelVerdict",
+        ".mean",
+        ".min_score",
+        "_parse_score",
+        "AgentPanel",
+        ".__init__",
+        ".propose",
+        ".critique"
+      ],
+      "role_in_pipeline": "The 7-agent panel \u2014 the proposer + qualitative-critic layer.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/pipeline.py",
+      "classes_or_functions": [
+        "PipelineArtifact",
+        ".to_dict",
+        "_load_working_memory",
+        "_memory_feedback",
+        "run_pipeline",
+        "_publish_via_template_gate",
+        "_run_prepublish",
+        "_emit_multi_format",
+        "_count_llm_calls",
+        "_topic_of"
+      ],
+      "role_in_pipeline": "End-to-end content pipeline \u2014 the wiring layer that makes the three",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/problem_solver.py",
+      "classes_or_functions": [
+        "ReasoningBranch",
+        "ProblemSolution",
+        ".summary",
+        "DeepProblemSolver",
+        ".__init__",
+        ".solve",
+        "._generate_hypotheses",
+        "._estimate_engagement",
+        "._ci_lower",
+        "._ci_upper",
+        "._gather_evidence_for",
+        "._gather_evidence_against",
+        "._scan_for_formulas",
+        "._verify_math",
+        "._declare_falsifier",
+        "._compute_confidence",
+        "._compute_confidence_interval"
+      ],
+      "role_in_pipeline": "Deep Problem Solver \u2014 Arbor-style reasoning + confidence intervals.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/proof_generator.py",
+      "classes_or_functions": [
+        "seal_proofpacket",
+        "run_module_proof",
+        "seal_master_proof"
+      ],
+      "role_in_pipeline": "ProofPacket Generator \u2014 seals MathProofPackets for every RIG LinkedIn Studio module.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/prospecting_engine.py",
+      "classes_or_functions": [
+        "ProspectingPlan",
+        ".summary",
+        "ProspectingEngine",
+        ".__init__",
+        ".plan_daily_prospecting",
+        "._get_prospects_by_vertical",
+        "._generate_connection_note",
+        "._plan_nurture_dms",
+        "._generate_vertical_post",
+        ".execute_plan",
+        ".close"
+      ],
+      "role_in_pipeline": "Prospecting Pipeline Engine \u2014 Workflow 3: Hire RIG.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/publishing.py",
+      "classes_or_functions": [
+        "PostizDraftCommand",
+        ".argv",
+        "build_postiz_draft_command",
+        "upload_media_to_postiz",
+        "_extract_media_url"
+      ],
+      "role_in_pipeline": "Publishing helpers that fail closed for live integrations.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/stealth_publisher.py",
+      "classes_or_functions": [
+        "_now_iso",
+        "CamoufoxUnavailable",
+        ".__init__",
+        "camoufox_status",
+        "_keychain_li_at",
+        "resolve_li_at",
+        "StealthConfig",
+        "StealthPublishResult",
+        ".to_dict",
+        "StealthPublishError",
+        "CamoufoxLinkedInSender",
+        ".__init__",
+        ".call_count",
+        ".__repr__",
+        "._sleep",
+        "._ensure_available",
+        "._build_cookie",
+        ".__call__",
+        "._click_first",
+        "._locate_first",
+        "._confirm_landed",
+        "._capture",
+        "_proof_dir",
+        "_write_proofpacket",
+        "stealth_publish"
+      ],
+      "role_in_pipeline": "REAL stealth LinkedIn auto-publisher (Camoufox).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/storage.py",
+      "classes_or_functions": [
+        "CampaignStorage",
+        ".from_env",
+        ".campaigns_dir",
+        ".data_dir",
+        ".list_campaigns",
+        ".campaign_path",
+        ".post_path",
+        ".read_post",
+        ".data_path",
+        ".write_json",
+        ".read_json"
+      ],
+      "role_in_pipeline": "Filesystem storage abstraction for campaigns and runtime data.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/template_cli.py",
+      "classes_or_functions": [
+        "_registry",
+        "list_templates",
+        "show_template",
+        "approve_template",
+        "_build_parser",
+        "main"
+      ],
+      "role_in_pipeline": "CLI / callable API for the TEMPLATE REGISTRY.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/template_seed.py",
+      "classes_or_functions": [
+        "_structure",
+        "build_seed_templates",
+        "_load_workflows",
+        "_find_action",
+        "seed_registry"
+      ],
+      "role_in_pipeline": "Seed the TEMPLATE REGISTRY from the repo's real content patterns.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/templates.py",
+      "classes_or_functions": [
+        "_now_iso",
+        "content_hash",
+        "default_registry_root",
+        "PostTemplate",
+        ".__post_init__",
+        ".live_hash",
+        ".is_tampered",
+        ".to_manifest_entry",
+        ".to_dict",
+        "AutoPublishRefused",
+        ".__init__",
+        "KillSwitchEngaged",
+        "AuthorizationDecision",
+        ".to_dict",
+        "TemplateRegistry",
+        ".__init__",
+        ".manifest_path",
+        ".index_path",
+        ".kill_path",
+        ".body_path",
+        ".kill_switch_engaged",
+        ".engage_kill_switch",
+        ".release_kill_switch",
+        "._load",
+        "._enforce_tamper_guard",
+        "._persist",
+        "._sorted",
+        ".add",
+        ".get",
+        ".list",
+        ".approved_ids",
+        ".approve_template",
+        ".revert_to_draft",
+        ".retire_template",
+        ".edit_body",
+        "._require",
+        ".authorize_post",
+        ".render_index",
+        "._write_index",
+        ".write_index",
+        ".status_counts",
+        ".seed",
+        "_post_matches_template"
+      ],
+      "role_in_pipeline": "TEMPLATE REGISTRY + TEMPLATE-APPROVAL gate.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/vertical_intelligence.py",
+      "classes_or_functions": [
+        "VerticalKnowledge",
+        "CapabilityAssessment",
+        "VerticalAnalysis",
+        ".summary",
+        "VerticalIntelligence",
+        ".__init__",
+        "._load_vertical_knowledge",
+        ".analyze",
+        "._recommend",
+        ".list_verticals"
+      ],
+      "role_in_pipeline": "Vertical Intelligence Registry \u2014 maps all 8 RIG verticals to their loaded knowledge,",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/agentic_pipeline.py",
+      "classes_or_functions": [
+        "SignalBatch",
+        ".total",
+        "GrillResult",
+        "PipelinePostResult",
+        "PipelineResult",
+        "_pick_strategy",
+        "_apply_booster",
+        "load_recall_cards",
+        "_strip_frontmatter",
+        "ingest_hn_signals",
+        "ingest_youtube_signals",
+        "ingest_influencer_signals",
+        "run_iqrsqpi_grill",
+        "_derive_audience_belief",
+        "_derive_assumption",
+        "_derive_bet",
+        "check_banned_words",
+        "check_forbidden_patterns",
+        "build_median_map",
+        "AgenticPipeline",
+        ".__init__",
+        "._load_deviation_baseline",
+        ".run",
+        "._process_post",
+        "._derive_intent",
+        "._generate_drafts",
+        "._fallback_draft",
+        "._report_to_dict",
+        "._build_summary",
+        "main"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Full-Stack Agentic Content Pipeline.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/approval_reporter.py",
+      "classes_or_functions": [
+        "build_report",
+        "save_report",
+        "load_report",
+        "get_pending_posts",
+        "approve_post",
+        "reject_post",
+        "approve_all",
+        "reject_all"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Approval Reporter.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/company_articles.py",
+      "classes_or_functions": [
+        "TargetCompany",
+        "CompanyArticleGenerator",
+        "._today",
+        "._rotation_index",
+        "._resolve_index",
+        "._company_for_index",
+        "._role_for_index",
+        "._score_post",
+        "._post_id",
+        "._title",
+        "._body",
+        ".generate",
+        ".generate_all",
+        "generate_company_hiring_post"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Company Hiring CAIO Article Generator.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/content_engine.py",
+      "classes_or_functions": [
+        "get_db",
+        "ContentEngine",
+        ".__init__",
+        "._read_corpus_post",
+        "._clean_body",
+        "._extract_headline",
+        "._score_post",
+        "._today",
+        "._rotation_index",
+        ".generate_personal",
+        ".generate_rig",
+        ".generate_jobs",
+        ".generate_all",
+        ".queue_posts",
+        ".get_pending",
+        ".approve",
+        ".reject",
+        ".mark_published"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Daily Content Engine.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/content_engine_cli.py",
+      "classes_or_functions": [
+        "main"
+      ],
+      "role_in_pipeline": "CLI for the daily content engine.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/creative_booster.py",
+      "classes_or_functions": [
+        "boost_article",
+        "boost_and_rescore",
+        "boost_file",
+        "boost_campaign"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio - Creative Booster",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/daily_execution.py",
+      "classes_or_functions": [
+        "get_db",
+        "log_action",
+        "get_today_counts",
+        "send_email_report",
+        "generate_report",
+        "scheduler_stealth_publish",
+        "track1_personal_brand",
+        "track1_golden_hour",
+        "track2_get_hired",
+        "write_company_article",
+        "track3_rig_business",
+        "main"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Daily Execution Engine",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/engine.py",
+      "classes_or_functions": [
+        "get_db",
+        "read_post",
+        "get_today_post_id",
+        "CloakBrowserEngine",
+        ".__init__",
+        "._get_browser",
+        ".close",
+        ".publish_post",
+        ".comment_on_post",
+        ".send_dm",
+        ".follow_profile",
+        ".view_profile",
+        "PersonalBrandWorkflow",
+        ".__init__",
+        ".publish_next_post",
+        ".post_first_comment",
+        ".get_daily_goals",
+        "RIGBusinessWorkflow",
+        ".__init__",
+        ".find_prospects",
+        ".send_connection_requests",
+        ".get_daily_goals",
+        "JobSearchWorkflow",
+        ".__init__",
+        ".find_jobs",
+        ".find_recruiters",
+        ".connect_with_recruiters",
+        ".get_daily_goals",
+        "KPITracker",
+        ".__init__",
+        ".log_metric",
+        ".get_today_dashboard",
+        ".print_dashboard",
+        "main"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Three Workflow Engine",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/goal_definitions.py",
+      "classes_or_functions": [
+        "KPI",
+        ".__post_init__",
+        ".is_done_gate",
+        "WorkflowGoal",
+        ".done",
+        ".kpi_keys",
+        ".kpi_by_key",
+        ".targets",
+        ".done_gate_kpis",
+        "workflow_ids",
+        "kpi",
+        "kpi_target",
+        "kpi_names",
+        "_missing_keys",
+        "is_done",
+        "done_gaps",
+        "daily_report",
+        "all_workflows_done",
+        "load_goals_yaml",
+        "assert_yaml_matches_code"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Definitive Goal Statements, KPIs, and Done-Definitions.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/hn_scraper.py",
+      "classes_or_functions": [
+        "HNStory",
+        ".to_dict",
+        "ScrapeResult",
+        ".to_dict",
+        "default_fetch_json",
+        "_compile_keyword_patterns",
+        "match_keywords",
+        "is_signal_story",
+        "filter_stories",
+        "_parse_item",
+        "hydrate_items",
+        "HNScraper",
+        "._fetch_ids",
+        ".fetch_top_ids",
+        ".fetch_new_ids",
+        ".scrape",
+        "write_json_result",
+        "write_markdown_digest",
+        "persist",
+        "run_scraper",
+        "_main"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Hacker News Signal Scraper.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/influencer_targets.py",
+      "classes_or_functions": [
+        "InfluencerTarget",
+        "get_by_name",
+        "get_by_handle",
+        "get_by_priority",
+        "get_by_topic",
+        "to_daily_scraper_format",
+        "names"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Influencer target registry (20 accounts).",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/loader.py",
+      "classes_or_functions": [
+        "GraphNode",
+        "WorkflowGraph",
+        ".steps",
+        ".illegal_steps",
+        ".ordered_nodes",
+        "load_graph",
+        "list_graphs",
+        "plan_run",
+        "main"
+      ],
+      "role_in_pipeline": "Workflow Loader \u2014 execute an AgentForge workflow graph node-by-node.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/mention_router.py",
+      "classes_or_functions": [
+        "ArticleRef",
+        ".topic_match_score",
+        "MentionComment",
+        ".to_dict",
+        "_first_name",
+        "_snippet",
+        "MentionRouter",
+        "._select_article",
+        "._template_index",
+        "._build_comment",
+        "._run_gate",
+        ".route",
+        ".route_all_priority",
+        "route_comment"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Mention / Comment Routing Module.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/publisher.py",
+      "classes_or_functions": [
+        "publish_approved"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio - Postiz Publisher.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/registry.py",
+      "classes_or_functions": [
+        "StepBinding",
+        "_b",
+        "legal_steps",
+        "is_legal",
+        "resolve",
+        "gate_steps",
+        "validate_graph_steps"
+      ],
+      "role_in_pipeline": "Step Registry \u2014 the executable contract behind AgentForge workflow graphs.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/supabase_client.py",
+      "classes_or_functions": [
+        "_load_hermes_env",
+        "SupabaseClient",
+        ".__init__",
+        "._table",
+        ".is_online",
+        ".insert",
+        ".select",
+        ".store_post",
+        ".store_scores",
+        ".store_engagement",
+        ".store_signal",
+        ".store_recall_card",
+        ".store_goal_progress",
+        "get_client"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Studio \u2014 Supabase client for the agentic content pipeline.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "rig_linkedin_studio/workflows/youtube_scraper.py",
+      "classes_or_functions": [
+        "ChannelTarget",
+        "TranscriptClient",
+        ".fetch_transcript",
+        "ChannelFeedClient",
+        ".recent_videos",
+        "NotFound",
+        "Unreachable",
+        "YouTubeTranscriptApiClient",
+        ".__init__",
+        ".fetch_transcript",
+        "RssChannelFeedClient",
+        ".__init__",
+        "._get",
+        ".recent_videos",
+        "extract_video_id",
+        "is_channel_id",
+        "parse_youtube_rss",
+        "is_relevant",
+        "transcript_text",
+        "content_sha",
+        "_norm_title",
+        "_slug",
+        "split_sentences",
+        "extract_hooks",
+        "extract_themes",
+        "extract_insights",
+        "extract_signals",
+        "write_signal",
+        "load_manifest",
+        "save_manifest",
+        "iter_sources",
+        "run",
+        "._finish_empty",
+        "generate_signals"
+      ],
+      "role_in_pipeline": "YouTube \u2192 LinkedIn content-signal scraper.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/engine/collision/build_v10.py",
+      "classes_or_functions": [
+        "image_brief",
+        "make_card",
+        "build",
+        "write_calendar"
+      ],
+      "role_in_pipeline": "Build the method-varied 10-day run: verify each article (anti-slop + its method formula + flinch),",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/engine/collision/chaos.py",
+      "classes_or_functions": [
+        "chaos_config",
+        "flinch"
+      ],
+      "role_in_pipeline": "chaos_studio_v1 + CHAOS_v\u221e fork, folded into the Collision Engine.",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/engine/collision/collision_engine.py",
+      "classes_or_functions": [
+        "_novelty",
+        "_systematicity",
+        "_inconsistency",
+        "gates",
+        "blend_value",
+        "generate",
+        "_load_articles",
+        "main"
+      ],
+      "role_in_pipeline": "The Collision Engine (V10 LinkedIn Studio) \u2014 generator-of-generators for magnetic articles.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/engine/collision/methods.py",
+      "classes_or_functions": [
+        "primitives",
+        "score",
+        "draw",
+        "main"
+      ],
+      "role_in_pipeline": "THE METHOD PORTFOLIO \u2014 30 distinct generation methods, each with its OWN mathematical objective,",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/engine/collision/writing_gates.py",
+      "classes_or_functions": [
+        "_words",
+        "gate_band_words",
+        "gate_hollow",
+        "gate_emdash",
+        "gate_mechanism",
+        "gate_no_preach",
+        "gate_hook",
+        "run"
+      ],
+      "role_in_pipeline": "RIG LinkedIn Writing System v1 \u2014 deterministic anti-slop gates (fixes \"crap writers\" at the",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/harness/collision_feed.py",
+      "classes_or_functions": [
+        "_render_s5_collision",
+        "_collision_dept",
+        "_icp_for_clean_collision",
+        "_method_id_for",
+        "_residuals_from_collision",
+        "collision_to_worker_params",
+        "image_spec_16x9",
+        "run_campaign"
+      ],
+      "role_in_pipeline": "collision_feed.py \u2014 the BRIDGE: V10 collision specs \u2192 v2-gated LinkedIn campaign output.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/harness/contract.py",
+      "classes_or_functions": [
+        "content_hash",
+        "icp_fit",
+        "icp_tier",
+        "energy_gate",
+        "emit_gate",
+        "LinkedInProofPacket",
+        "._gev_and_noautosend",
+        ".seal",
+        ".c"
+      ],
+      "role_in_pipeline": "linkedin_studio_v2 \u2014 the shared body every LinkedIn stage inherits (ONE sealed belief-shift harness).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/harness/linkedin_dept.py",
+      "classes_or_functions": [
+        "_render_s1",
+        "_render_s2",
+        "_render_s3",
+        "_render_s4",
+        "_render_s5",
+        "_render_s6",
+        "._mk_entry",
+        "_s4_candidate",
+        "golden_params",
+        "run_linkedin_department"
+      ],
+      "role_in_pipeline": "linkedin_dept.py \u2014 the LinkedIn-Studio DEPARTMENT definition wired to engine/agent_runtime.py.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s1-esc-li/contracts.py",
+      "classes_or_functions": [
+        "AudienceProfile",
+        "._non_empty_roles_and_pains",
+        "ESCProfile",
+        "._hard_blocks",
+        "content_hash"
+      ],
+      "role_in_pipeline": "S1 ESC-LI \u2014 Establish Single Idea + Audience (frozen Pydantic v2 contracts, extra=forbid).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s1-esc-li/generator.py",
+      "classes_or_functions": [
+        "ESCHardBlock",
+        "generate_esc"
+      ],
+      "role_in_pipeline": "S1 ESC-LI generator \u2014 DETERMINISTIC, OFFLINE (no LLM, no network, no keys).",
+      "gate_d_risk": "Inward candidate only; no runtime permissions inferred."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s1-esc-li/run_golden.py",
+      "classes_or_functions": [
+        "check",
+        "score_text"
+      ],
+      "role_in_pipeline": "S1 ESC-LI freeze gates \u2014 Establish Single Idea + Audience (non-vacuous).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s2-spectra-li/contracts.py",
+      "classes_or_functions": [
+        "ProofItem",
+        "._proof_must_be_sourced",
+        "GrillCycle",
+        "SpectraPacket",
+        "._hard_blocks",
+        ".forced_guesses",
+        ".claim_in_one_sentence",
+        ".proof_behind_it",
+        ".e_spectra",
+        ".draft_markdown"
+      ],
+      "role_in_pipeline": "S2 SPECTRA-LI \u2014 frozen contracts (Pydantic v2, extra=forbid). DRAFTS ONLY.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s2-spectra-li/generator.py",
+      "classes_or_functions": [
+        "sharpen_claim"
+      ],
+      "role_in_pipeline": "S2 SPECTRA-LI \u2014 generator (DETERMINISTIC, offline, no LLM/network/keys).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s2-spectra-li/run_golden.py",
+      "classes_or_functions": [
+        "check",
+        "score_text"
+      ],
+      "role_in_pipeline": "S2-SPECTRA-LI freeze gates \u2014 Sharpen the Claim (drafts only).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s3-planforge-li/contracts.py",
+      "classes_or_functions": [
+        "CommsStagePlan",
+        "._earned_requires_substance",
+        "PlanforgePlan",
+        "._hard_blocks",
+        ".e_commslaw",
+        ".draft_markdown"
+      ],
+      "role_in_pipeline": "S3 PLANFORGE-LI \u2014 frozen contracts (Pydantic v2, extra=forbid). DRAFTS ONLY.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s3-planforge-li/generator.py",
+      "classes_or_functions": [
+        "plan_commslaw"
+      ],
+      "role_in_pipeline": "S3 PLANFORGE-LI \u2014 generator (DETERMINISTIC, offline, no LLM/network/keys).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s3-planforge-li/run_golden.py",
+      "classes_or_functions": [
+        "check",
+        "score_text"
+      ],
+      "role_in_pipeline": "S3-PLANFORGE-LI freeze gates \u2014 Belief-Shift + Comms Law (drafts only).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s4-flowframe-li/contracts.py",
+      "classes_or_functions": [
+        "HookVariant",
+        ".is_weak",
+        "MentionNode",
+        "ReplyTemplate",
+        "ObjectionTemplate",
+        "DMBridge",
+        "WebsiteBridge",
+        "FirstComment",
+        "NinetyMinPlan",
+        "EngineeredConversation",
+        "._all_seven_present",
+        ".conversation_engineered",
+        ".weak_hook_count",
+        "VisualPipelineResult",
+        "._visual_pipeline_gates",
+        ".soul_id_applied",
+        "FlowFrameCandidate",
+        "._candidate_gates",
+        ".e_flow",
+        ".draft_markdown",
+        "FlowFrameBatch",
+        "._all_conversations_engineered"
+      ],
+      "role_in_pipeline": "S4 FLOWFRAME-LI \u2014 frozen contracts (Pydantic v2, extra=forbid). DRAFTS ONLY.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s4-flowframe-li/generator.py",
+      "classes_or_functions": [
+        "FlowFrameHardBlock",
+        "_build_hook",
+        "_build_mention",
+        "_build_reply",
+        "_build_objection",
+        "_build_conversation",
+        "_build_visual_pipeline",
+        "_build_candidate",
+        "generate_batch"
+      ],
+      "role_in_pipeline": "S4 FLOWFRAME-LI generator \u2014 DETERMINISTIC, OFFLINE (no LLM, no network, no keys).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s4-flowframe-li/run_golden.py",
+      "classes_or_functions": [
+        "check",
+        "score_text",
+        "_good_candidate_spec"
+      ],
+      "role_in_pipeline": "S4-FLOWFRAME-LI freeze gates \u2014 Full Conversation + Visual Pipeline (drafts only).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s5-verify-li/contracts.py",
+      "classes_or_functions": [
+        "CredibilityResidual",
+        "._consistency",
+        "ViralityResidual",
+        "._gate",
+        "AudienceFitResidual",
+        "._icp_floor",
+        "CommsLawResidual",
+        "._stage_consistency",
+        "VerifyGate",
+        "._run_gate",
+        ".to_gate_json"
+      ],
+      "role_in_pipeline": "S5 VERIFY-LI \u2014 frozen Pydantic v2 contracts (extra=forbid). DRAFTS ONLY.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s5-verify-li/generator.py",
+      "classes_or_functions": [
+        "run_verify_gate"
+      ],
+      "role_in_pipeline": "S5 VERIFY-LI \u2014 generator (DETERMINISTIC, offline, no LLM/network/keys).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s5-verify-li/run_golden.py",
+      "classes_or_functions": [
+        "check",
+        "score_text"
+      ],
+      "role_in_pipeline": "S5-VERIFY-LI freeze gates \u2014 Energy Gate (drafts only).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s6-evolve-li/contracts.py",
+      "classes_or_functions": [
+        "RealizedMetrics",
+        "ExecutionLogEntry",
+        "._realized_required_for_resolved",
+        "BaselineStore",
+        "RecalibrationPacket",
+        "._gev_and_scale_integrity",
+        "HookSkillPacket",
+        "._gev_and_no_auto_promote"
+      ],
+      "role_in_pipeline": "S6 EVOLVE-LI \u2014 frozen contracts (Pydantic v2, extra=forbid). DRAFTS ONLY.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s6-evolve-li/generator.py",
+      "classes_or_functions": [
+        "EvolveHardBlock",
+        "has_resolution",
+        "integrate_gate",
+        "nb_tail_score",
+        "brier",
+        "reliability_weight_update",
+        "_theta_recalibrate",
+        "recalibrate",
+        "crystallize_hook_skill"
+      ],
+      "role_in_pipeline": "S6 EVOLVE-LI \u2014 deterministic Evolution Engine. OFFLINE. NO LLM. NO NETWORK. DRAFTS ONLY.",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    },
+    {
+      "file": "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/workers/s6-evolve-li/run_golden.py",
+      "classes_or_functions": [
+        "check",
+        "score_text",
+        "_realized",
+        "_entry"
+      ],
+      "role_in_pipeline": "S6 EVOLVE-LI freeze gates \u2014 Evolution Engine (non-vacuous).",
+      "gate_d_risk": "May reference outward or state-changing paths; static inspection only."
+    }
+  ],
+  "workflows": [
+    ".agentforge/workflows/ab-test-analyze.json",
+    ".agentforge/workflows/adversarial-jury-run.json",
+    ".agentforge/workflows/approval-queue-process.json",
+    ".agentforge/workflows/ban-detection-monitor.json",
+    ".agentforge/workflows/brier-calibration-update.json",
+    ".agentforge/workflows/camoufox-session-start.json",
+    ".agentforge/workflows/campaign-calendar-plan.json",
+    ".agentforge/workflows/carousel-narrative-plan.json",
+    ".agentforge/workflows/coala-reflect-revise.json",
+    ".agentforge/workflows/cognition-reflect-revise.json",
+    ".agentforge/workflows/comment-seed-generate.json",
+    ".agentforge/workflows/connection-request-send.json",
+    ".agentforge/workflows/contract-tests-run.json",
+    ".agentforge/workflows/cron-install.json",
+    ".agentforge/workflows/cron-orchestrate-day.json",
+    ".agentforge/workflows/daily-dashboard-report.json",
+    ".agentforge/workflows/daily-report-send.json",
+    ".agentforge/workflows/data-hygiene-prune.json",
+    ".agentforge/workflows/db-migrate-engagement.json",
+    ".agentforge/workflows/deviation-gate-enforce.json",
+    ".agentforge/workflows/dm-personalize-ab.json",
+    ".agentforge/workflows/dm-sequence-run.json",
+    ".agentforge/workflows/doctrine-score-post.json",
+    ".agentforge/workflows/endorse-and-react.json",
+    ".agentforge/workflows/engage-comments-reply.json",
+    ".agentforge/workflows/evening-report.json",
+    ".agentforge/workflows/first-comment-drop.json",
+    ".agentforge/workflows/follow-targets-batch.json",
+    ".agentforge/workflows/forbidden-phrase-audit.json",
+    ".agentforge/workflows/frame-scrape-brief.json",
+    ".agentforge/workflows/funnel-conversion-report.json",
+    ".agentforge/workflows/glyph-overlay-compose.json",
+    ".agentforge/workflows/golden-hour-blitz.json",
+    ".agentforge/workflows/hiring-manager-connect.json",
+    ".agentforge/workflows/hook-mine-winners.json",
+    ".agentforge/workflows/humanize-action-pace.json",
+    ".agentforge/workflows/hyperframe-compose.json",
+    ".agentforge/workflows/hyperframe-variant-run.json",
+    ".agentforge/workflows/identity-mike-verify.json",
+    ".agentforge/workflows/identity-verify-mike.json",
+    ".agentforge/workflows/image-approval-queue.json",
+    ".agentforge/workflows/image-batch-regenerate.json",
+    ".agentforge/workflows/image-verify-viral.json",
+    ".agentforge/workflows/install-verify.json",
+    ".agentforge/workflows/integration-id-audit.json",
+    ".agentforge/workflows/job-application-submit.json",
+    ".agentforge/workflows/job-application-tailor.json",
+    ".agentforge/workflows/job-discover-roles.json",
+    ".agentforge/workflows/jobs-application-push.json",
+    ".agentforge/workflows/jobs-company-research-article.json",
+    ".agentforge/workflows/jobs-daily-hunt.json",
+    ".agentforge/workflows/jobs-recruiter-nurture.json",
+    ".agentforge/workflows/kpi-dashboard-build.json",
+    ".agentforge/workflows/lessons-consolidate.json",
+    ".agentforge/workflows/linkedin-cookie-refresh.json",
+    ".agentforge/workflows/manipulation-ceiling-check.json",
+    ".agentforge/workflows/maturity-scorecard-refresh.json",
+    ".agentforge/workflows/memory-ladder-promote.json",
+    ".agentforge/workflows/mike-jobs-daily.json",
+    ".agentforge/workflows/mike-jobs.json",
+    ".agentforge/workflows/morning-publish-engage.json",
+    ".agentforge/workflows/multi-platform-fanout.json",
+    ".agentforge/workflows/performance-feedback-loop.json",
+    ".agentforge/workflows/personal-brand-daily.json",
+    ".agentforge/workflows/personal-brand.json",
+    ".agentforge/workflows/post-draft-generate.json",
+    ".agentforge/workflows/post-performance-attribution.json",
+    ".agentforge/workflows/post-spice-polish.json",
+    ".agentforge/workflows/postiz-draft-create.json",
+    ".agentforge/workflows/postiz-key-rotate.json",
+    ".agentforge/workflows/postiz-media-upload.json",
+    ".agentforge/workflows/prediction-swarm-run.json",
+    ".agentforge/workflows/profile-view-batch.json",
+    ".agentforge/workflows/profile-warm-loop.json",
+    ".agentforge/workflows/prospect-discover-vertical.json",
+    ".agentforge/workflows/prospect-reply-triage.json",
+    ".agentforge/workflows/prospect-score-rank.json",
+    ".agentforge/workflows/publish-next-post.json",
+    ".agentforge/workflows/publish-retry-recover.json",
+    ".agentforge/workflows/rate-limit-guard.json",
+    ".agentforge/workflows/recruiter-connect.json",
+    ".agentforge/workflows/recruiter-discover.json",
+    ".agentforge/workflows/reference-rights-classify.json",
+    ".agentforge/workflows/rig-all-verticals-sweep.json",
+    ".agentforge/workflows/rig-business-daily.json",
+    ".agentforge/workflows/rig-business.json",
+    ".agentforge/workflows/rig-cfo-prospect-run.json",
+    ".agentforge/workflows/rig-dental-prospect-run.json",
+    ".agentforge/workflows/rig-dm-sequence-day10.json",
+    ".agentforge/workflows/rig-dm-sequence-day2.json",
+    ".agentforge/workflows/rig-dm-sequence-day5.json",
+    ".agentforge/workflows/rig-law-prospect-run.json",
+    ".agentforge/workflows/rig-manufacturing-prospect-run.json",
+    ".agentforge/workflows/rig-medspa-prospect-run.json",
+    ".agentforge/workflows/rig-pe-prospect-run.json",
+    ".agentforge/workflows/scheduled-post-reschedule.json",
+    ".agentforge/workflows/secret-scan-precommit.json",
+    ".agentforge/workflows/session-health-check.json",
+    ".agentforge/workflows/target-post-comment.json",
+    ".agentforge/workflows/thought-leadership-detector.json",
+    ".agentforge/workflows/villain-pattern-check.json",
+    ".agentforge/workflows/viral-post-pipeline.json",
+    ".agentforge/workflows/vista-image-generate.json",
+    ".agentforge/workflows/website-signal-enrich.json",
+    "rig_linkedin_studio/workflows/__init__.py",
+    "rig_linkedin_studio/workflows/agentic_pipeline.py",
+    "rig_linkedin_studio/workflows/approval_reporter.py",
+    "rig_linkedin_studio/workflows/company_articles.py",
+    "rig_linkedin_studio/workflows/content_engine.py",
+    "rig_linkedin_studio/workflows/content_engine_cli.py",
+    "rig_linkedin_studio/workflows/creative_booster.py",
+    "rig_linkedin_studio/workflows/daily_execution.py",
+    "rig_linkedin_studio/workflows/engine.py",
+    "rig_linkedin_studio/workflows/goal_definitions.py",
+    "rig_linkedin_studio/workflows/hn_scraper.py",
+    "rig_linkedin_studio/workflows/influencer_targets.py",
+    "rig_linkedin_studio/workflows/loader.py",
+    "rig_linkedin_studio/workflows/mention_router.py",
+    "rig_linkedin_studio/workflows/publisher.py",
+    "rig_linkedin_studio/workflows/registry.py",
+    "rig_linkedin_studio/workflows/supabase_client.py",
+    "rig_linkedin_studio/workflows/youtube_scraper.py",
+    "workflows/_proof.py",
+    "workflows/cockpit-v5/def.json",
+    "workflows/dwell_optimizer.py",
+    "workflows/evidence_synthesizer.py",
+    "workflows/hook_scorer_v2.py",
+    "workflows/value_stream_builder.py",
+    "workflows/viral_predictor.py",
+    "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/harness/collision_feed.py",
+    "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/harness/contract.py",
+    "/Users/rig128gb/Developer/rig-jtbd-packs/linkedin-studio-v2/harness/linkedin_dept.py"
+  ],
+  "linkedin_growth_os_skills": [
+    {
+      "name": "lg-amplify",
+      "file": "linkedin-growth-os/skills/lg-amplify/SKILL.md",
+      "description": "\"Amplify a published LinkedIn post legitimately - golden hour replies, a reference comment, borrowed attention on other people's threads, company-page presence. USE WHEN a post just went out, when asked to boost or amplify reach, to reply to comments, or to run a daily engagement sweep. This is the compliant replacement for bought or faked engagement.\""
+    },
+    {
+      "name": "lg-client-engine",
+      "file": "linkedin-growth-os/skills/lg-client-engine/SKILL.md",
+      "description": "\"Run the client-getting loop on LinkedIn end to end - draft and write posts that pull, source and qualify prospects, draft DMs and follow up until they reply or stop. One weekly operating cadence across stages 4 (draft), 8 (qualify) and 9 (convert), with the 2026-09-22 21-video growth/client corpus as its evidence layer. USE WHEN asked to run the whole client-getting motion, plan a week of content-to-clients work, decide what to post and who to message in the same breath, work a warm queue of engagers and commenters, follow up on unanswered DMs, or when the ask spans content and outreach in one go. Routes stage mechanics to lg-draft, lg-qualify and lg-convert and holds the corpus doctrine; it never duplicates their gate rules. Drafting is unattended; sending and connecting are Gate-D.\""
+    },
+    {
+      "name": "lg-convert",
+      "file": "linkedin-growth-os/skills/lg-convert/SKILL.md",
+      "description": "\"Run the LinkedIn DM conversion sequence end to end - draft, gate, route, and follow up. Covers sourcing (via lg-qualify), opener copy craft, sequence shape, voice-note and video mechanics, the ABCD close, reply handling (warm-busy, lukewarm, ghost), pre-call show-up nurture, the no-reply ladder, inbox triage, and the three-model split (fast-triage / trust-thread / chase override). USE WHEN drafting a LinkedIn DM or connection follow-up, choosing what the second and third touch say, deciding whether to send a voice note or a video, routing a reply (A/B/C/D, plus the new B2/B3/C2 sub-categories), handling low-energy or ghost-after-positive replies, deciding between models, prepping the prospect for a call, or asking why cold DMs get no replies. Stage 9 of the LinkedIn Optimizer. Drafting is unattended; sending is Gate-D.\""
+    },
+    {
+      "name": "lg-critique",
+      "file": "linkedin-growth-os/skills/lg-critique/SKILL.md",
+      "description": "\"Independently score a LinkedIn draft out of 10 before it is shown to Mike or sent to Eden. USE WHEN asked to review, score, critique or 'is this good enough' a LinkedIn post, hook set or carousel. Must run in a different session and a different model than the one that wrote the draft.\""
+    },
+    {
+      "name": "lg-distribute",
+      "file": "linkedin-growth-os/skills/lg-distribute/SKILL.md",
+      "description": "\"Stage 12 of the LinkedIn Optimizer: take one LinkedIn asset out to the surfaces a RIG buyer actually reads - LinkedIn Groups, Reddit, X, Substack, email, and trade publications. Use when asked to distribute, amplify beyond LinkedIn, cross-post, repurpose for other channels, pitch a publication or contributor route, turn a post into a newsletter issue, or run the weekly multi-channel pass. Holds procedure and gates. Account state (verified subreddit rules, Eden/Ayrshare carrier state, signed-in identities) lives in linkedin-cross-platform. Never publishes and never sends.\""
+    },
+    {
+      "name": "lg-draft",
+      "file": "linkedin-growth-os/skills/lg-draft/SKILL.md",
+      "description": "\"Draft one LinkedIn post for Mike Rodgers - classify the reader, run a hook lab, write for dwell and saves, choose a format. USE WHEN asked to write, rewrite, fix or improve a LinkedIn post, when a plan slot needs filling, or when a post flopped and needs a second wave.\""
+    },
+    {
+      "name": "lg-measure",
+      "file": "linkedin-growth-os/skills/lg-measure/SKILL.md",
+      "description": "\"Read LinkedIn analytics honestly and turn last week into next week's plan. USE WHEN asked how a post or a week performed, when reporting impressions or reach, when a target needs a basis, or before any plan is written from memory.\""
+    },
+    {
+      "name": "lg-monetize",
+      "file": "linkedin-growth-os/skills/lg-monetize/SKILL.md",
+      "description": "\"Convert attention into revenue - offer construction, quiz and assessment lead magnets, pre-call briefing, and the contract terms that are revenue instruments. USE WHEN defining or pressure-testing an offer, choosing a lead magnet, deciding what a cold click should land on, prepping a discovery or sales call, reviewing pricing or retainer terms, or asking why engagement is not turning into revenue. Stage 10 of the LinkedIn Optimizer.\""
+    },
+    {
+      "name": "lg-plan",
+      "file": "linkedin-growth-os/skills/lg-plan/SKILL.md",
+      "description": "\"Plan Mike Rodgers' LinkedIn week - slots, formats, targets and what to cut. USE WHEN asked to plan, schedule or fill a content week, when asked how to hit an impressions or follower goal, or when a week is underperforming and needs restructuring.\""
+    },
+    {
+      "name": "lg-profile",
+      "file": "linkedin-growth-os/skills/lg-profile/SKILL.md",
+      "description": "\"Audit and rebuild a LinkedIn profile as a conversion asset and a classifier input - headline, about, featured, banner, custom button, settings toggles, company page. USE WHEN auditing a profile, rewriting a headline or About, preparing a profile before any outreach, asking why profile visitors are the wrong people, or growing a company page from zero. Stage 2 of the LinkedIn Optimizer: the page every DM, comment and post is judged against.\""
+    },
+    {
+      "name": "lg-publish",
+      "file": "linkedin-growth-os/skills/lg-publish/SKILL.md",
+      "description": "\"Move an approved LinkedIn draft into Eden and hand it to Mike to publish. USE WHEN a draft has passed lg-critique, when asked to schedule or queue a LinkedIn post, or when choosing which lane and slot a post belongs in. Can create and update Eden drafts. Cannot publish, and does not schedule without an explicit ask.\""
+    },
+    {
+      "name": "lg-qualify",
+      "file": "linkedin-growth-os/skills/lg-qualify/SKILL.md",
+      "description": "\"Qualify a LinkedIn prospect before anyone messages them - ICP fit card, hot-intent signals, sourcing channels (existing 1st-degree network, content-driven inbound, Sales Navigator, cold-SalesNav + video/voice on accept), the relevance bridge (signal to connection to useful thing), and the list-quality bar. USE WHEN deciding whether to spend an outreach slot on a person or account, building or pruning a target list, asking if a lead is worth a DM, choosing where to source prospects, choosing between fast-triage / trust-thread / chase-override models, or when reply rates are low and copy is being blamed. Stage 8 of the LinkedIn Optimizer; the gate between attention and outreach.\""
+    },
+    {
+      "name": "lg-source",
+      "file": "linkedin-growth-os/skills/lg-source/SKILL.md",
+      "description": "\"Answer a LinkedIn question from RIG's scraped creator corpus with evidence classes attached. USE WHEN asked what a creator taught about X, whether a LinkedIn claim is real, which video backs a tactic, or when any other lg-* skill needs doctrine before acting.\""
+    },
+    {
+      "name": "li-growth",
+      "file": "linkedin-growth-os/skills/li-growth/SKILL.md",
+      "description": "\"Growth, algorithm, cadence, engagement and measurement doctrine for RIG's LinkedIn lanes. USE WHEN planning a posting week, running the golden-hour loop, running an engagement sweep, deciding connection/outreach volume, or reading post metrics. Corpus-derived claims are always labelled 'reported by <creator> in <videoId>' and are advice, not measured truth. Never publishes, never automates outward actions.\""
+    },
+    {
+      "name": "li-hooks",
+      "file": "linkedin-growth-os/skills/li-hooks/SKILL.md",
+      "description": "\"Select and brief LinkedIn hooks from the corpus-derived hook taxonomy. USE WHEN picking a hook family for a post, generating hook variants for Eden, deciding which hook the evidence can honestly support, or structuring a post body behind a chosen hook. Produces hook selection + briefs only \u2014 Eden generates the final copy. Never publishes.\""
+    },
+    {
+      "name": "li-visuals",
+      "file": "linkedin-growth-os/skills/li-visuals/SKILL.md",
+      "description": "\"RIG LinkedIn visual strategy: choose the format, architect the carousel/image/video, and write the exact brief eden.so executes. USE WHEN a LinkedIn post needs a visual (carousel, single image, GIF, video or short), when deciding between formats, when writing an Eden brief for any visual asset, or when QA-ing a rendered visual before it ships. Produces strategy and briefs ONLY - Eden is the assigned generator of brand imagery. Never hand-crafts brand assets, never publishes. Lane B (RIG B2B) or Lane A (personal brand) by explicit choice; Lane C is out of scope.\""
+    },
+    {
+      "name": "linkedin-growth-os",
+      "file": "linkedin-growth-os/skills/linkedin-growth-os/SKILL.md",
+      "description": "\"Run Mike Rodgers' LinkedIn growth process end to end: source doctrine from the scraped creator corpus, plan the week, draft, gate with an independent critic, stage into Eden, run the golden hour and borrowed-attention amplification, and measure. USE WHEN posting to LinkedIn, using Eden to draft or schedule a LinkedIn post, asking why a post flopped or how to make one perform, planning a LinkedIn week, writing a hook or a carousel, auditing the LinkedIn profile, running a comment sweep, chasing an impressions target, or when a request mentions impressions, reach, followers, ghost accounts, engagement pods, or buying engagement. Three tiers: this meta skill routes, child skills execute, sub-skills hold detail. Never publish from here.\""
+    },
+    {
+      "name": "linkedin-optimizer",
+      "file": "linkedin-growth-os/skills/linkedin-optimizer/SKILL.md",
+      "description": "\"The full LinkedIn funnel as one pull-in packet - a meta skill over 12 skills and 35 sub-skills, a meta agent over 12 step agents and 16 tool-calling sub-agents, and a mega harness with 36 executable gates over 81 stage/gate pairs. Covers post optimisation, profile, qualifying, engaging, DM conversion, monetization, and taking one asset outside LinkedIn (Groups, Reddit, X, Substack, owned email, trade publications). USE WHEN optimizing a LinkedIn post end to end, asking whether a lead is worth a DM, drafting or reviewing LinkedIn outreach or a DM sequence, auditing the LinkedIn profile, building an offer or lead magnet for LinkedIn traffic, prepping a sales call, deciding which publication or channel a post should be repurposed for, pitching a trade publication or contributor route, or running the whole pipeline. Routes only; holds no doctrine. Never publishes and never sends.\""
+    }
+  ],
+  "factledger_and_definition_of_good": [
+    {
+      "source": "FACTLEDGER-README.md:5-11,78-114,202-254",
+      "rules": [
+        "One room, one company and role. Every claim VERIFIED with citation or GAP to ask live. Trace every number to source. Never infer hiring, salary, time-saved or conversion outcomes.",
+        "Dated product status is not present-day validation. Two-tenant isolation and anonymous denial must fail when the policy is deliberately weakened. Never expose raw candidate material to social.",
+        "Crons draft and stage; human sends. Banned product language and gold/charcoal visual rules are FactLedger brand-specific, not all LinkedIn copy."
+      ]
+    },
+    {
+      "source": "LINKEDIN_DEFINITION_OF_GOOD_v0.md:9-30,64-145",
+      "rules": [
+        "Draft business standard only; booked ICP calls, then DM replies, substantive ICP engagement, profile views, reach. Likes not health. Signed contracts lag. Proposed numbers need four real weeks; empty/uninstrumented = telemetry only.",
+        "Recommended verify-artifact >=75 as single historical ship rubric; AntiGenericForce and V10/BlendValue inputs, no stacked hard AND. No historical score replaces current approval/gates.",
+        "Wound in first two lines; sourced or declared projection number; specific role; executable mechanism; no naming AI in Mike voice or preaching; no LLM tone; specific conversation CTA; identity-safe 16:9. Hard fail fabricated evidence, banned phrase, commodity, no mechanism, guarantee, bait, wrong ratio, duplicates.",
+        "Cadence 3/week and warm-only engagement are dormant proposals, not send rights; direct-pipeline versus air-cover and job-profile split were open. Do not apply business scoring to personal pop-culture lane."
+      ]
+    }
+  ],
+  "integration_step_skills": [
+    {
+      "name": "lv-studio-surface-map",
+      "inputs": "pinned worktree, entrypoints and MCP modules",
+      "procedure": "Compare pyproject console bindings with both static MCP tool registries; export isolated allowlist.",
+      "output_artifact": "surface.json",
+      "done_test": "5 package + 12 distinct Luca names; no outward handler in allowlist",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-graph-inspect",
+      "inputs": "graph JSON and registry.py",
+      "procedure": "Compare all node.step values with _BINDINGS; tag stale, unknown and outward edges separately.",
+      "output_artifact": "graph-audit.json",
+      "done_test": "every node maps or is flagged; no graph executed",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-claim-ledger",
+      "inputs": "business draft, source snapshots",
+      "procedure": "Classify each discrete assertion VERIFIED with pinpoint citation, GAP or labeled projection.",
+      "output_artifact": "claims.json",
+      "done_test": "each number traced; no implied employment outcomes",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-audience-signal",
+      "inputs": "verified ICP evidence + one idea",
+      "procedure": "Use JTBD s1 ESC fields: audience, pain, goal, funnel stage; distinguish source from inference.",
+      "output_artifact": "audience.md",
+      "done_test": "one core idea and named role, no invented pain",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-claim-sharpen",
+      "inputs": "audience brief + claim ledger",
+      "procedure": "Apply JTBD s2 SPECTRA claim grill; carry evidence IDs and rejected alternatives.",
+      "output_artifact": "claim-grill.md",
+      "done_test": "all factual premises traceable",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-belief-plan",
+      "inputs": "grilled claim + audience",
+      "procedure": "Apply s3 PlanForge; specify current belief, desired belief, one mechanism and CTA.",
+      "output_artifact": "belief-plan.md",
+      "done_test": "CTA maps to mechanism and business lane",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-candidate-batch",
+      "inputs": "belief plan + source ledger",
+      "procedure": "Apply s4 FlowFrame; keep each candidate and its visual brief separate.",
+      "output_artifact": "candidates.json",
+      "done_test": "candidate IDs and source IDs nonempty; no identity impersonation",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-deviation-audit",
+      "inputs": "candidate texts, baseline provenance, engine list",
+      "procedure": "Compare raw keyword proxy and robust MAD-Z; distinguish measured vs built-in baseline; require math receipt.",
+      "output_artifact": "deviation.json",
+      "done_test": "zero registry or missing measured baseline yields unavailable, not success",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-verify-draft",
+      "inputs": "candidate, proof ledger + v0 rubric",
+      "procedure": "Run private s5 review; enumerate eight criteria, vetoes and single historical score.",
+      "output_artifact": "held-verdict.json",
+      "done_test": "veto wins; no claim of clearance from threshold alone",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-prospect-brief",
+      "inputs": "authorized redacted prospect dataset",
+      "procedure": "Map vertical/readiness and warm evidence to a private target brief; do not execute plan.",
+      "output_artifact": "prospect-brief.json",
+      "done_test": "no state mutation or sent status; unknown warmth excluded",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-gtm-proposal-review",
+      "inputs": "prospect brief + sourced problem",
+      "procedure": "Inspect proposal, classification, objections, pricing and hard blocks; independently require actual nonempty proposal.",
+      "output_artifact": "proposal-review.json",
+      "done_test": "fallback classification or lost gate failure fails closed",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-adaptive-review",
+      "inputs": "actual execution history with evidence IDs",
+      "procedure": "Separate corroborated findings from canned patterns, estimated velocities and simulated memory counts.",
+      "output_artifact": "hypotheses.json",
+      "done_test": "each observation tied to real record; all else labelled hypothesis",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-proof-reconcile",
+      "inputs": "held artifact + independent proof rows",
+      "procedure": "Rehash file, count actual bytes, reconcile expected vs observed gates; reject empty/skip/fail.",
+      "output_artifact": "proof-review.json",
+      "done_test": "positive gate count, all expected PASS, independent evidence",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-funnel-measure",
+      "inputs": "ICP-tagged analytics with post-to-account attribution",
+      "procedure": "Grade furthest observed L0\u2013L4; use s6 recalibration only where a real outcome moved.",
+      "output_artifact": "weekly-scorecard.md",
+      "done_test": "booked call backed by source or telemetry only; no fabricated lift",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    },
+    {
+      "name": "lv-studio-growth-os-map",
+      "inputs": "Growth OS front matter + /linkedin-viral owner",
+      "procedure": "Map all 18 skills by job, alias existing lanes, quarantine old publish/distribute/amplify instructions.",
+      "output_artifact": "growth-map.json",
+      "done_test": "each source assigned exactly once; no alternate publisher",
+      "gate_d_rule": "Inward only. No posts, messages, scheduling, profile changes, approval queue writes or live execution. Exact-text approval and Eden remain separate."
+    }
+  ],
+  "safety_findings": [
+    "proof_generator.py:27-77 / 390+: module verdict accepts empty gates, artifact bytes zero, master ignores skips. Never trust done without recomputation.",
+    "gtm_pipeline.py:160-230: exception gate overwritten, fallback package counted as generated, threshold only 80%; not approval.",
+    "prospecting_engine.py:596-645: sent is local SQL write, no transport receipt.",
+    "adaptive_intelligence.py:319-427: velocity estimated, patterns fixed, consolidation simulated.",
+    "deviation_integrator.py:263-327: keyword proxy and baked-in baseline; math subprocess optional.",
+    "No repo imports, no publishing operations, no credential files read."
+  ],
+  "workflow_step_registry": [
+    {
+      "step": "publish_next_post",
+      "lane": "personal",
+      "target": "PersonalBrandWorkflow.publish_next_post",
+      "description": "Publish today's scheduled post",
+      "kind": "publish"
+    },
+    {
+      "step": "publish_post",
+      "lane": "personal",
+      "target": "LinkedInBrowser.publish_post",
+      "description": "Publish arbitrary post text",
+      "kind": "publish"
+    },
+    {
+      "step": "post_first_comment",
+      "lane": "personal",
+      "target": "PersonalBrandWorkflow.post_first_comment",
+      "description": "Drop the first comment within 2 min of publish",
+      "kind": "engage"
+    },
+    {
+      "step": "comment_on_post",
+      "lane": "personal",
+      "target": "LinkedInBrowser.comment_on_post",
+      "description": "Comment on a specific post URL",
+      "kind": "engage"
+    },
+    {
+      "step": "engage_comments",
+      "lane": "personal",
+      "target": "PersonalBrandWorkflow.engage_comments",
+      "description": "Reply to comments on published posts",
+      "kind": "engage"
+    },
+    {
+      "step": "view_profiles",
+      "lane": "personal",
+      "target": "PersonalBrandWorkflow.view_profiles",
+      "description": "View N target profiles",
+      "kind": "engage"
+    },
+    {
+      "step": "view_profile",
+      "lane": "personal",
+      "target": "LinkedInBrowser.view_profile",
+      "description": "View a single profile",
+      "kind": "engage"
+    },
+    {
+      "step": "follow_targets",
+      "lane": "personal",
+      "target": "PersonalBrandWorkflow.follow_targets",
+      "description": "Follow N new targets",
+      "kind": "engage"
+    },
+    {
+      "step": "follow_profile",
+      "lane": "personal",
+      "target": "LinkedInBrowser.follow_profile",
+      "description": "Follow a single profile",
+      "kind": "engage"
+    },
+    {
+      "step": "find_prospects",
+      "lane": "rig",
+      "target": "RIGBusinessWorkflow.find_prospects",
+      "description": "Find prospects in a vertical",
+      "kind": "prospect"
+    },
+    {
+      "step": "send_connections",
+      "lane": "rig",
+      "target": "RIGBusinessWorkflow.send_connection_requests",
+      "description": "Send connection requests with note",
+      "kind": "prospect"
+    },
+    {
+      "step": "send_connection_requests",
+      "lane": "rig",
+      "target": "RIGBusinessWorkflow.send_connection_requests",
+      "description": "Send connection requests (canonical)",
+      "kind": "prospect"
+    },
+    {
+      "step": "send_dms",
+      "lane": "rig",
+      "target": "RIGBusinessWorkflow.send_dms",
+      "description": "Send sequenced value DMs",
+      "kind": "prospect"
+    },
+    {
+      "step": "send_dm",
+      "lane": "rig",
+      "target": "LinkedInBrowser.send_dm",
+      "description": "Send a single DM",
+      "kind": "prospect"
+    },
+    {
+      "step": "comment_on_target_posts",
+      "lane": "rig",
+      "target": "RIGBusinessWorkflow.comment_on_target_posts",
+      "description": "Comment on target prospect posts",
+      "kind": "engage"
+    },
+    {
+      "step": "find_jobs",
+      "lane": "jobs",
+      "target": "JobSearchWorkflow.find_jobs",
+      "description": "Find roles matching a query",
+      "kind": "prospect"
+    },
+    {
+      "step": "find_recruiters",
+      "lane": "jobs",
+      "target": "JobSearchWorkflow.find_recruiters",
+      "description": "Find recruiters by title",
+      "kind": "prospect"
+    },
+    {
+      "step": "connect_recruiters",
+      "lane": "jobs",
+      "target": "JobSearchWorkflow.connect_with_recruiters",
+      "description": "Connect with recruiters",
+      "kind": "prospect"
+    },
+    {
+      "step": "connect_with_recruiters",
+      "lane": "jobs",
+      "target": "JobSearchWorkflow.connect_with_recruiters",
+      "description": "Connect with recruiters (canonical)",
+      "kind": "prospect"
+    },
+    {
+      "step": "connect_hiring_managers",
+      "lane": "jobs",
+      "target": "JobSearchWorkflow.connect_hiring_managers",
+      "description": "Connect with hiring managers",
+      "kind": "prospect"
+    },
+    {
+      "step": "golden_hour",
+      "lane": "personal",
+      "target": "track1_golden_hour",
+      "description": "Concentrated post-publish engagement window",
+      "kind": "engage"
+    },
+    {
+      "step": "company_research",
+      "lane": "jobs",
+      "target": "track2_get_hired.company_research",
+      "description": "Research target companies",
+      "kind": "research"
+    },
+    {
+      "step": "write_company_article",
+      "lane": "jobs",
+      "target": "write_company_article",
+      "description": "Write a why-Mike article per company",
+      "kind": "content"
+    },
+    {
+      "step": "apply",
+      "lane": "jobs",
+      "target": "track2_get_hired.apply",
+      "description": "Submit a job application",
+      "kind": "prospect"
+    },
+    {
+      "step": "log_metric",
+      "lane": "reporting",
+      "target": "KPITracker.log_metric",
+      "description": "Record a workflow metric vs target",
+      "kind": "report"
+    },
+    {
+      "step": "get_daily_goals",
+      "lane": "reporting",
+      "target": "get_daily_goals",
+      "description": "Read a workflow's daily goal progress",
+      "kind": "report"
+    },
+    {
+      "step": "get_today_dashboard",
+      "lane": "reporting",
+      "target": "KPITracker.get_today_dashboard",
+      "description": "Aggregate KPIs across workflows",
+      "kind": "report"
+    },
+    {
+      "step": "generate_report",
+      "lane": "reporting",
+      "target": "generate_report",
+      "description": "Build + send the morning/evening report",
+      "kind": "report"
+    },
+    {
+      "step": "frame_scene",
+      "lane": "viral",
+      "target": "FrameScraper.scrape",
+      "description": "Scrape + rank cultural reference still",
+      "kind": "content"
+    },
+    {
+      "step": "vista_generate",
+      "lane": "viral",
+      "target": "Vista.generate",
+      "description": "Generate brand-faithful Soul ID image",
+      "kind": "content"
+    },
+    {
+      "step": "glyph_overlay",
+      "lane": "viral",
+      "target": "Glyph.compose",
+      "description": "Overlay hook text on the image",
+      "kind": "content"
+    },
+    {
+      "step": "hyperframe_compose",
+      "lane": "viral",
+      "target": "HyperFrameComposer.compose",
+      "description": "Compose split/before-after/carousel variants",
+      "kind": "content"
+    },
+    {
+      "step": "verify_image",
+      "lane": "viral",
+      "target": "Verifier.score",
+      "description": "3-check viral scoring of the image",
+      "kind": "score"
+    },
+    {
+      "step": "mike_approve",
+      "lane": "viral",
+      "target": "ApprovalQueue.enqueue",
+      "description": "Queue artifact for Mike's approval",
+      "kind": "gate"
+    },
+    {
+      "step": "echo_publish",
+      "lane": "viral",
+      "target": "publishing.publish",
+      "description": "Upload media + publish via Postiz",
+      "kind": "publish"
+    },
+    {
+      "step": "doctrine_score",
+      "lane": "doctrine",
+      "target": "DoctrineEngine.score",
+      "description": "Score text through 8 composites",
+      "kind": "score"
+    },
+    {
+      "step": "doctrine_gate_check",
+      "lane": "doctrine",
+      "target": "DoctrineGates.check",
+      "description": "Apply the 6 doctrine block gates",
+      "kind": "gate"
+    }
+  ],
+  "workflow_graph_checks": [
+    {
+      "file": "ab-test-analyze.json",
+      "steps": [
+        "Load arm assignments",
+        "Join outcomes",
+        "Compute per-arm rates",
+        "Test significance",
+        "Pick winner",
+        "Emit result"
+      ],
+      "unregistered": [
+        "Load arm assignments",
+        "Join outcomes",
+        "Compute per-arm rates",
+        "Test significance",
+        "Pick winner",
+        "Emit result"
+      ]
+    },
+    {
+      "file": "adversarial-jury-run.json",
+      "steps": [
+        "Load post",
+        "Spawn juror critiques",
+        "Collect objections",
+        "Score severity",
+        "Require rewrite or pass",
+        "Emit jury verdict"
+      ],
+      "unregistered": [
+        "Load post",
+        "Spawn juror critiques",
+        "Collect objections",
+        "Score severity",
+        "Require rewrite or pass",
+        "Emit jury verdict"
+      ]
+    },
+    {
+      "file": "approval-queue-process.json",
+      "steps": [
+        "Read pending ApprovalRequests",
+        "Present batch to Mike (human-gate)",
+        "Capture verdicts",
+        "Mark approved/rejected",
+        "Release approved to publish",
+        "Log"
+      ],
+      "unregistered": [
+        "Read pending ApprovalRequests",
+        "Present batch to Mike (human-gate)",
+        "Capture verdicts",
+        "Mark approved/rejected",
+        "Release approved to publish",
+        "Log"
+      ]
+    },
+    {
+      "file": "ban-detection-monitor.json",
+      "steps": [
+        "Observe response signals",
+        "Detect checkpoint/captcha/ban",
+        "Classify severity",
+        "Pause workflows",
+        "Alert Mike (human-gate)",
+        "Write incident"
+      ],
+      "unregistered": [
+        "Observe response signals",
+        "Detect checkpoint/captcha/ban",
+        "Classify severity",
+        "Pause workflows",
+        "Alert Mike (human-gate)",
+        "Write incident"
+      ]
+    },
+    {
+      "file": "brier-calibration-update.json",
+      "steps": [
+        "Load predictions",
+        "Join realized engagement",
+        "Compute Brier score",
+        "Adjust calibration weights",
+        "Persist",
+        "Report drift"
+      ],
+      "unregistered": [
+        "Load predictions",
+        "Join realized engagement",
+        "Compute Brier score",
+        "Adjust calibration weights",
+        "Persist",
+        "Report drift"
+      ]
+    },
+    {
+      "file": "camoufox-session-start.json",
+      "steps": [
+        "Load stealth config",
+        "Start Camoufox",
+        "Load LinkedIn cookie",
+        "Verify logged-in state",
+        "Set humanize delays",
+        "Return session"
+      ],
+      "unregistered": [
+        "Load stealth config",
+        "Start Camoufox",
+        "Load LinkedIn cookie",
+        "Verify logged-in state",
+        "Set humanize delays",
+        "Return session"
+      ]
+    },
+    {
+      "file": "campaign-calendar-plan.json",
+      "steps": [
+        "Load campaign config",
+        "Assign references to days",
+        "Resolve scheduling slots",
+        "Check reference-rights class",
+        "Emit calendar.json",
+        "Register cron slots"
+      ],
+      "unregistered": [
+        "Load campaign config",
+        "Assign references to days",
+        "Resolve scheduling slots",
+        "Check reference-rights class",
+        "Emit calendar.json",
+        "Register cron slots"
+      ]
+    },
+    {
+      "file": "carousel-narrative-plan.json",
+      "steps": [
+        "Load hook",
+        "Decompose into beats",
+        "Assign beat per slide",
+        "Draft slide copy",
+        "Order for retention curve",
+        "Emit carousel spec"
+      ],
+      "unregistered": [
+        "Load hook",
+        "Decompose into beats",
+        "Assign beat per slide",
+        "Draft slide copy",
+        "Order for retention curve",
+        "Emit carousel spec"
+      ]
+    },
+    {
+      "file": "coala-reflect-revise.json",
+      "steps": [
+        "Load task trace",
+        "Reflect on outcome vs goal",
+        "Identify revision",
+        "Revise approach",
+        "Re-attempt",
+        "Record delta"
+      ],
+      "unregistered": [
+        "Load task trace",
+        "Reflect on outcome vs goal",
+        "Identify revision",
+        "Revise approach",
+        "Re-attempt",
+        "Record delta"
+      ]
+    },
+    {
+      "file": "cognition-reflect-revise.json",
+      "steps": [
+        "doctrine_score",
+        "doctrine_gate_check",
+        "glyph_overlay",
+        "verify_image",
+        "mike_approve"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "comment-seed-generate.json",
+      "steps": [
+        "Load published post",
+        "Derive discussion angles",
+        "Draft comment seeds",
+        "Grade for non-spamminess",
+        "Emit comment pack"
+      ],
+      "unregistered": [
+        "Load published post",
+        "Derive discussion angles",
+        "Draft comment seeds",
+        "Grade for non-spamminess",
+        "Emit comment pack"
+      ]
+    },
+    {
+      "file": "connection-request-send.json",
+      "steps": [
+        "Load top prospects",
+        "Render note template with pain_point",
+        "Dedupe vs prior",
+        "Throttle to cap (14)",
+        "Human-gate batch",
+        "Send"
+      ],
+      "unregistered": [
+        "Load top prospects",
+        "Render note template with pain_point",
+        "Dedupe vs prior",
+        "Throttle to cap (14)",
+        "Human-gate batch",
+        "Send"
+      ]
+    },
+    {
+      "file": "contract-tests-run.json",
+      "steps": [
+        "Run test_audit_a1",
+        "Run test_audit_a3",
+        "Run test_audit_a4",
+        "Collect results",
+        "Block on failure",
+        "Emit report"
+      ],
+      "unregistered": [
+        "Run test_audit_a1",
+        "Run test_audit_a3",
+        "Run test_audit_a4",
+        "Collect results",
+        "Block on failure",
+        "Emit report"
+      ]
+    },
+    {
+      "file": "cron-install.json",
+      "steps": [
+        "Load schedule",
+        "Render crontab entries",
+        "Back up existing crontab",
+        "Human-gate crontab modification",
+        "Install via setup_cron.sh",
+        "Verify entries and log"
+      ],
+      "unregistered": [
+        "Load schedule",
+        "Render crontab entries",
+        "Back up existing crontab",
+        "Human-gate crontab modification",
+        "Install via setup_cron.sh",
+        "Verify entries and log"
+      ]
+    },
+    {
+      "file": "cron-orchestrate-day.json",
+      "steps": [
+        "Load workflows.yaml schedule",
+        "Resolve due actions",
+        "Dispatch each action runner",
+        "Collect results",
+        "Write daily run log",
+        "Emit dashboard"
+      ],
+      "unregistered": [
+        "Load workflows.yaml schedule",
+        "Resolve due actions",
+        "Dispatch each action runner",
+        "Collect results",
+        "Write daily run log",
+        "Emit dashboard"
+      ]
+    },
+    {
+      "file": "daily-dashboard-report.json",
+      "steps": [
+        "get_today_dashboard",
+        "log_metric",
+        "generate_report"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "daily-report-send.json",
+      "steps": [
+        "Build dashboard",
+        "Diff vs yesterday",
+        "Draft report",
+        "Human-gate optional",
+        "Deliver (notification)",
+        "Log"
+      ],
+      "unregistered": [
+        "Build dashboard",
+        "Diff vs yesterday",
+        "Draft report",
+        "Human-gate optional",
+        "Deliver (notification)",
+        "Log"
+      ]
+    },
+    {
+      "file": "data-hygiene-prune.json",
+      "steps": [
+        "Scan data dirs",
+        "Identify stale/oversized artifacts",
+        "Confirm retention rules",
+        "Human-gate deletes",
+        "Archive/delete",
+        "Log freed space"
+      ],
+      "unregistered": [
+        "Scan data dirs",
+        "Identify stale/oversized artifacts",
+        "Confirm retention rules",
+        "Human-gate deletes",
+        "Archive/delete",
+        "Log freed space"
+      ]
+    },
+    {
+      "file": "db-migrate-engagement.json",
+      "steps": [
+        "Connect db",
+        "Check schema version",
+        "Apply pending migrations",
+        "Verify tables",
+        "Backup",
+        "Emit status"
+      ],
+      "unregistered": [
+        "Connect db",
+        "Check schema version",
+        "Apply pending migrations",
+        "Verify tables",
+        "Backup",
+        "Emit status"
+      ]
+    },
+    {
+      "file": "deviation-gate-enforce.json",
+      "steps": [
+        "doctrine_score",
+        "doctrine_gate_check",
+        "echo_publish"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "dm-personalize-ab.json",
+      "steps": [
+        "Load contact and role",
+        "Select variant arm",
+        "Render personalized copy",
+        "Grade voice",
+        "Tag arm",
+        "Emit DM"
+      ],
+      "unregistered": [
+        "Load contact and role",
+        "Select variant arm",
+        "Render personalized copy",
+        "Grade voice",
+        "Tag arm",
+        "Emit DM"
+      ]
+    },
+    {
+      "file": "dm-sequence-run.json",
+      "steps": [
+        "Load connected prospects",
+        "Determine sequence stage",
+        "Render stage message",
+        "Personalize",
+        "Human-gate",
+        "Send DM",
+        "Advance stage"
+      ],
+      "unregistered": [
+        "Load connected prospects",
+        "Determine sequence stage",
+        "Render stage message",
+        "Personalize",
+        "Human-gate",
+        "Send DM",
+        "Advance stage"
+      ]
+    },
+    {
+      "file": "doctrine-score-post.json",
+      "steps": [
+        "Load post text",
+        "Compute LinkedInV2Raw/HookRupture/Depth/BetFrame",
+        "Evaluate 6 gates",
+        "Compute RobustMADZ deviation",
+        "Emit ScoreReport with block reasons"
+      ],
+      "unregistered": [
+        "Load post text",
+        "Compute LinkedInV2Raw/HookRupture/Depth/BetFrame",
+        "Evaluate 6 gates",
+        "Compute RobustMADZ deviation",
+        "Emit ScoreReport with block reasons"
+      ]
+    },
+    {
+      "file": "endorse-and-react.json",
+      "steps": [
+        "Load relationship targets",
+        "Choose endorse/react action",
+        "Throttle check",
+        "Execute",
+        "Record signal",
+        "Log"
+      ],
+      "unregistered": [
+        "Load relationship targets",
+        "Choose endorse/react action",
+        "Throttle check",
+        "Execute",
+        "Record signal",
+        "Log"
+      ]
+    },
+    {
+      "file": "engage-comments-reply.json",
+      "steps": [
+        "Fetch comment threads",
+        "Filter for genuine engagement",
+        "Draft replies",
+        "Grade for voice",
+        "Human-gate batch",
+        "Post replies"
+      ],
+      "unregistered": [
+        "Fetch comment threads",
+        "Filter for genuine engagement",
+        "Draft replies",
+        "Grade for voice",
+        "Human-gate batch",
+        "Post replies"
+      ]
+    },
+    {
+      "file": "evening-report.json",
+      "steps": [
+        "get_today_dashboard",
+        "generate_report"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "first-comment-drop.json",
+      "steps": [
+        "Scan feed for targets",
+        "Rank by relevance",
+        "Draft first-comment",
+        "Grade non-spam",
+        "Throttle check",
+        "Post comment"
+      ],
+      "unregistered": [
+        "Scan feed for targets",
+        "Rank by relevance",
+        "Draft first-comment",
+        "Grade non-spam",
+        "Throttle check",
+        "Post comment"
+      ]
+    },
+    {
+      "file": "follow-targets-batch.json",
+      "steps": [
+        "Load follow candidates",
+        "Dedupe vs prior follows",
+        "Throttle to cap",
+        "Execute follow",
+        "Record",
+        "Emit follow report"
+      ],
+      "unregistered": [
+        "Load follow candidates",
+        "Dedupe vs prior follows",
+        "Throttle to cap",
+        "Execute follow",
+        "Record",
+        "Emit follow report"
+      ]
+    },
+    {
+      "file": "forbidden-phrase-audit.json",
+      "steps": [
+        "Load forbidden.yaml",
+        "Tokenize copy",
+        "Match banned phrases",
+        "Flag hits with offsets",
+        "Block on hit",
+        "Emit audit"
+      ],
+      "unregistered": [
+        "Load forbidden.yaml",
+        "Tokenize copy",
+        "Match banned phrases",
+        "Flag hits with offsets",
+        "Block on hit",
+        "Emit audit"
+      ]
+    },
+    {
+      "file": "frame-scrape-brief.json",
+      "steps": [
+        "Query providers (Firecrawl/Tavily)",
+        "Download candidates",
+        "Vision-rank candidates",
+        "Classify rights",
+        "Write alt text",
+        "Human-gate external scraping approval",
+        "Emit frame-brief.json"
+      ],
+      "unregistered": [
+        "Query providers (Firecrawl/Tavily)",
+        "Download candidates",
+        "Vision-rank candidates",
+        "Classify rights",
+        "Write alt text",
+        "Human-gate external scraping approval",
+        "Emit frame-brief.json"
+      ]
+    },
+    {
+      "file": "funnel-conversion-report.json",
+      "steps": [
+        "Pull funnel events",
+        "Compute stage conversion",
+        "Identify drop-offs",
+        "Benchmark vs target",
+        "Emit funnel report"
+      ],
+      "unregistered": [
+        "Pull funnel events",
+        "Compute stage conversion",
+        "Identify drop-offs",
+        "Benchmark vs target",
+        "Emit funnel report"
+      ]
+    },
+    {
+      "file": "glyph-overlay-compose.json",
+      "steps": [
+        "Load vista image",
+        "Select layout (banner/meme)",
+        "Render GT Sectra text",
+        "Place MR monogram",
+        "OCR roundtrip verify at least 90 percent",
+        "Emit final.png"
+      ],
+      "unregistered": [
+        "Load vista image",
+        "Select layout (banner/meme)",
+        "Render GT Sectra text",
+        "Place MR monogram",
+        "OCR roundtrip verify at least 90 percent",
+        "Emit final.png"
+      ]
+    },
+    {
+      "file": "golden-hour-blitz.json",
+      "steps": [
+        "post_first_comment",
+        "engage_comments",
+        "comment_on_target_posts",
+        "view_profiles"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "hiring-manager-connect.json",
+      "steps": [
+        "Map roles to companies",
+        "Find hiring managers",
+        "Render HM message",
+        "Throttle",
+        "Human-gate",
+        "Send"
+      ],
+      "unregistered": [
+        "Map roles to companies",
+        "Find hiring managers",
+        "Render HM message",
+        "Throttle",
+        "Human-gate",
+        "Send"
+      ]
+    },
+    {
+      "file": "hook-mine-winners.json",
+      "steps": [
+        "Ingest sample set",
+        "Strip throat-clearing",
+        "Score magnitude and trigger words",
+        "Cluster winners vs losers",
+        "Synthesize hook rubric",
+        "Persist rubric"
+      ],
+      "unregistered": [
+        "Ingest sample set",
+        "Strip throat-clearing",
+        "Score magnitude and trigger words",
+        "Cluster winners vs losers",
+        "Synthesize hook rubric",
+        "Persist rubric"
+      ]
+    },
+    {
+      "file": "humanize-action-pace.json",
+      "steps": [
+        "Load delay ranges",
+        "Sample page/action delay",
+        "Apply jitter",
+        "Randomize ordering",
+        "Execute",
+        "Record timing"
+      ],
+      "unregistered": [
+        "Load delay ranges",
+        "Sample page/action delay",
+        "Apply jitter",
+        "Randomize ordering",
+        "Execute",
+        "Record timing"
+      ]
+    },
+    {
+      "file": "hyperframe-compose.json",
+      "steps": [
+        "Collect source frames",
+        "Choose layout",
+        "Composite on canvas",
+        "Apply gaps and borders",
+        "Verify dimensions",
+        "Emit hyperframe.png"
+      ],
+      "unregistered": [
+        "Collect source frames",
+        "Choose layout",
+        "Composite on canvas",
+        "Apply gaps and borders",
+        "Verify dimensions",
+        "Emit hyperframe.png"
+      ]
+    },
+    {
+      "file": "hyperframe-variant-run.json",
+      "steps": [
+        "frame_scene",
+        "vista_generate",
+        "hyperframe_compose",
+        "glyph_overlay",
+        "verify_image",
+        "mike_approve"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "identity-mike-verify.json",
+      "steps": [
+        "Load artifact",
+        "Run verify-mike-identity",
+        "Compare against canonical identity",
+        "Score",
+        "Pass/flag",
+        "Log"
+      ],
+      "unregistered": [
+        "Load artifact",
+        "Run verify-mike-identity",
+        "Compare against canonical identity",
+        "Score",
+        "Pass/flag",
+        "Log"
+      ]
+    },
+    {
+      "file": "identity-verify-mike.json",
+      "steps": [
+        "Load image",
+        "Run face/identity check vs Soul ID",
+        "Compare against scene ref",
+        "Compare against hook",
+        "Score match",
+        "Pass/fail gate"
+      ],
+      "unregistered": [
+        "Load image",
+        "Run face/identity check vs Soul ID",
+        "Compare against scene ref",
+        "Compare against hook",
+        "Score match",
+        "Pass/fail gate"
+      ]
+    },
+    {
+      "file": "image-approval-queue.json",
+      "steps": [
+        "Collect passing verdicts",
+        "Build ApprovalRequest",
+        "Append to Atlas JSONL",
+        "Mark pending",
+        "Human-gate: await Mike verdict",
+        "Record decision"
+      ],
+      "unregistered": [
+        "Collect passing verdicts",
+        "Build ApprovalRequest",
+        "Append to Atlas JSONL",
+        "Mark pending",
+        "Human-gate: await Mike verdict",
+        "Record decision"
+      ]
+    },
+    {
+      "file": "image-batch-regenerate.json",
+      "steps": [
+        "Enumerate campaign posts",
+        "Run frame to vista to glyph for each",
+        "Verify viral score",
+        "Queue passes for approval",
+        "Emit batch report"
+      ],
+      "unregistered": [
+        "Enumerate campaign posts",
+        "Run frame to vista to glyph for each",
+        "Verify viral score",
+        "Queue passes for approval",
+        "Emit batch report"
+      ]
+    },
+    {
+      "file": "image-verify-viral.json",
+      "steps": [
+        "Load final image",
+        "Score scene fidelity",
+        "Score text legibility",
+        "Score brand fidelity",
+        "Compute composite viral_ship_score",
+        "Emit verdict"
+      ],
+      "unregistered": [
+        "Load final image",
+        "Score scene fidelity",
+        "Score text legibility",
+        "Score brand fidelity",
+        "Compute composite viral_ship_score",
+        "Emit verdict"
+      ]
+    },
+    {
+      "file": "install-verify.json",
+      "steps": [
+        "Run pip install -e",
+        "Check console scripts present",
+        "Run rig-viral status",
+        "Confirm bin/ reachable",
+        "Emit go/no-go"
+      ],
+      "unregistered": [
+        "Run pip install -e",
+        "Check console scripts present",
+        "Run rig-viral status",
+        "Confirm bin/ reachable",
+        "Emit go/no-go"
+      ]
+    },
+    {
+      "file": "integration-id-audit.json",
+      "steps": [
+        "Scan config/code for hardcoded IDs",
+        "Confirm env references",
+        "Flag literals",
+        "Block",
+        "Report"
+      ],
+      "unregistered": [
+        "Scan config/code for hardcoded IDs",
+        "Confirm env references",
+        "Flag literals",
+        "Block",
+        "Report"
+      ]
+    },
+    {
+      "file": "job-application-submit.json",
+      "steps": [
+        "Load package",
+        "Confirm role still open",
+        "Human-gate review",
+        "Submit via portal/Easy-Apply",
+        "Capture confirmation",
+        "Track"
+      ],
+      "unregistered": [
+        "Load package",
+        "Confirm role still open",
+        "Human-gate review",
+        "Submit via portal/Easy-Apply",
+        "Capture confirmation",
+        "Track"
+      ]
+    },
+    {
+      "file": "job-application-tailor.json",
+      "steps": [
+        "Load role JD",
+        "Load Mike profile",
+        "Tailor bullet emphasis",
+        "Draft cover note",
+        "Grade fit",
+        "Emit application package"
+      ],
+      "unregistered": [
+        "Load role JD",
+        "Load Mike profile",
+        "Tailor bullet emphasis",
+        "Draft cover note",
+        "Grade fit",
+        "Emit application package"
+      ]
+    },
+    {
+      "file": "job-discover-roles.json",
+      "steps": [
+        "Load role queries",
+        "Search job sources",
+        "Extract role, company, and JD",
+        "Dedupe",
+        "Cap to limit",
+        "Emit job list"
+      ],
+      "unregistered": [
+        "Load role queries",
+        "Search job sources",
+        "Extract role, company, and JD",
+        "Dedupe",
+        "Cap to limit",
+        "Emit job list"
+      ]
+    },
+    {
+      "file": "jobs-application-push.json",
+      "steps": [
+        "find_jobs",
+        "apply",
+        "connect_hiring_managers",
+        "log_metric"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "jobs-company-research-article.json",
+      "steps": [
+        "company_research",
+        "write_company_article",
+        "mike_approve",
+        "connect_hiring_managers"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "jobs-daily-hunt.json",
+      "steps": [
+        "find_jobs",
+        "find_recruiters",
+        "connect_recruiters",
+        "connect_hiring_managers"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "jobs-recruiter-nurture.json",
+      "steps": [
+        "find_recruiters",
+        "connect_recruiters",
+        "send_dms",
+        "log_metric"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "kpi-dashboard-build.json",
+      "steps": [
+        "Read engagement.db",
+        "Aggregate per workflow goals",
+        "Compute actual-vs-goal",
+        "Render dashboard",
+        "Emit summary"
+      ],
+      "unregistered": [
+        "Read engagement.db",
+        "Aggregate per workflow goals",
+        "Compute actual-vs-goal",
+        "Render dashboard",
+        "Emit summary"
+      ]
+    },
+    {
+      "file": "lessons-consolidate.json",
+      "steps": [
+        "Gather session notes",
+        "Dedupe vs KNOWLEDGE",
+        "Score durability",
+        "Write knowledge entries",
+        "Update index",
+        "Emit changelog"
+      ],
+      "unregistered": [
+        "Gather session notes",
+        "Dedupe vs KNOWLEDGE",
+        "Score durability",
+        "Write knowledge entries",
+        "Update index",
+        "Emit changelog"
+      ]
+    },
+    {
+      "file": "linkedin-cookie-refresh.json",
+      "steps": [
+        "Detect cookie staleness",
+        "Run extract_linkedin_cookie",
+        "Validate cookie",
+        "Store securely",
+        "Human-gate credential touch",
+        "Confirm session and log"
+      ],
+      "unregistered": [
+        "Detect cookie staleness",
+        "Run extract_linkedin_cookie",
+        "Validate cookie",
+        "Store securely",
+        "Human-gate credential touch",
+        "Confirm session and log"
+      ]
+    },
+    {
+      "file": "manipulation-ceiling-check.json",
+      "steps": [
+        "Load post",
+        "Score manipulation signals",
+        "Aggregate risk",
+        "Compare to ceiling (0.25)",
+        "Block if exceeded",
+        "Log"
+      ],
+      "unregistered": [
+        "Load post",
+        "Score manipulation signals",
+        "Aggregate risk",
+        "Compare to ceiling (0.25)",
+        "Block if exceeded",
+        "Log"
+      ]
+    },
+    {
+      "file": "maturity-scorecard-refresh.json",
+      "steps": [
+        "Scan repo",
+        "Score domains (cognition/deviation/memory)",
+        "Identify worst gaps",
+        "Regenerate plan.md",
+        "Update scorecard.json",
+        "Emit"
+      ],
+      "unregistered": [
+        "Scan repo",
+        "Score domains (cognition/deviation/memory)",
+        "Identify worst gaps",
+        "Regenerate plan.md",
+        "Update scorecard.json",
+        "Emit"
+      ]
+    },
+    {
+      "file": "memory-ladder-promote.json",
+      "steps": [
+        "get_today_dashboard",
+        "log_metric",
+        "generate_report"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "mike-jobs-daily.json",
+      "steps": [
+        "Find jobs",
+        "Find recruiters",
+        "Connect recruiters",
+        "Connect hiring managers",
+        "Tailor and submit applications",
+        "Human-gate live outreach batch",
+        "Daily report"
+      ],
+      "unregistered": [
+        "Find jobs",
+        "Find recruiters",
+        "Connect recruiters",
+        "Connect hiring managers",
+        "Tailor and submit applications",
+        "Human-gate live outreach batch",
+        "Daily report"
+      ]
+    },
+    {
+      "file": "mike-jobs.json",
+      "steps": [
+        "find_jobs",
+        "find_recruiters",
+        "connect_recruiters",
+        "connect_hiring_managers"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "morning-publish-engage.json",
+      "steps": [
+        "publish_next_post",
+        "post_first_comment",
+        "engage_comments",
+        "view_profiles",
+        "follow_targets"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "multi-platform-fanout.json",
+      "steps": [
+        "Load canonical post",
+        "Map per-platform integration IDs",
+        "Reformat per platform",
+        "Create drafts each",
+        "Human-gate",
+        "Publish set"
+      ],
+      "unregistered": [
+        "Load canonical post",
+        "Map per-platform integration IDs",
+        "Reformat per platform",
+        "Create drafts each",
+        "Human-gate",
+        "Publish set"
+      ]
+    },
+    {
+      "file": "performance-feedback-loop.json",
+      "steps": [
+        "Pull realized metrics",
+        "Attribute to hook/scorer features",
+        "Compute weight deltas",
+        "Update rubric",
+        "Version change",
+        "Report"
+      ],
+      "unregistered": [
+        "Pull realized metrics",
+        "Attribute to hook/scorer features",
+        "Compute weight deltas",
+        "Update rubric",
+        "Version change",
+        "Report"
+      ]
+    },
+    {
+      "file": "personal-brand-daily.json",
+      "steps": [
+        "Publish next post",
+        "Engage comments",
+        "Post first comment",
+        "View profiles",
+        "Follow targets",
+        "Human-gate live action batch",
+        "Write daily KPI"
+      ],
+      "unregistered": [
+        "Publish next post",
+        "Engage comments",
+        "Post first comment",
+        "View profiles",
+        "Follow targets",
+        "Human-gate live action batch",
+        "Write daily KPI"
+      ]
+    },
+    {
+      "file": "personal-brand.json",
+      "steps": [
+        "publish_next_post",
+        "engage_comments",
+        "post_first_comment",
+        "view_profiles",
+        "follow_targets"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "post-draft-generate.json",
+      "steps": [
+        "Load hook rubric",
+        "Load reference brief",
+        "Generate draft variants",
+        "Grade drafts against rubric",
+        "Select best",
+        "Emit draft.md"
+      ],
+      "unregistered": [
+        "Load hook rubric",
+        "Load reference brief",
+        "Generate draft variants",
+        "Grade drafts against rubric",
+        "Select best",
+        "Emit draft.md"
+      ]
+    },
+    {
+      "file": "post-performance-attribution.json",
+      "steps": [
+        "Join posts to metrics",
+        "Segment by reference/hook",
+        "Compute lift per feature",
+        "Rank winners",
+        "Emit attribution report"
+      ],
+      "unregistered": [
+        "Join posts to metrics",
+        "Segment by reference/hook",
+        "Compute lift per feature",
+        "Rank winners",
+        "Emit attribution report"
+      ]
+    },
+    {
+      "file": "post-spice-polish.json",
+      "steps": [
+        "Load draft",
+        "Load brand-voice rules",
+        "Rewrite for cadence and voice",
+        "Re-grade hook",
+        "Diff vs original",
+        "Emit spiced post"
+      ],
+      "unregistered": [
+        "Load draft",
+        "Load brand-voice rules",
+        "Rewrite for cadence and voice",
+        "Re-grade hook",
+        "Diff vs original",
+        "Emit spiced post"
+      ]
+    },
+    {
+      "file": "postiz-draft-create.json",
+      "steps": [
+        "Load caption and media URL",
+        "Build PostizDraftCommand",
+        "Resolve integration ID",
+        "Create draft (status=draft)",
+        "Confirm draft id",
+        "Log"
+      ],
+      "unregistered": [
+        "Load caption and media URL",
+        "Build PostizDraftCommand",
+        "Resolve integration ID",
+        "Create draft (status=draft)",
+        "Confirm draft id",
+        "Log"
+      ]
+    },
+    {
+      "file": "postiz-key-rotate.json",
+      "steps": [
+        "Detect rotation need",
+        "Generate new key",
+        "Update secret store",
+        "Invalidate old key",
+        "Human-gate credential change",
+        "Verify publish auth and log"
+      ],
+      "unregistered": [
+        "Detect rotation need",
+        "Generate new key",
+        "Update secret store",
+        "Invalidate old key",
+        "Human-gate credential change",
+        "Verify publish auth and log"
+      ]
+    },
+    {
+      "file": "postiz-media-upload.json",
+      "steps": [
+        "Load final image",
+        "Authenticate Postiz",
+        "POST media",
+        "Capture hosted URL",
+        "Verify URL reachable",
+        "Human-gate external write approval",
+        "Return media handle"
+      ],
+      "unregistered": [
+        "Load final image",
+        "Authenticate Postiz",
+        "POST media",
+        "Capture hosted URL",
+        "Verify URL reachable",
+        "Human-gate external write approval",
+        "Return media handle"
+      ]
+    },
+    {
+      "file": "prediction-swarm-run.json",
+      "steps": [
+        "Load post",
+        "Spawn predictor swarm",
+        "Collect engagement predictions",
+        "Aggregate distribution",
+        "Emit PredictedSuccess",
+        "Store for Brier"
+      ],
+      "unregistered": [
+        "Load post",
+        "Spawn predictor swarm",
+        "Collect engagement predictions",
+        "Aggregate distribution",
+        "Emit PredictedSuccess",
+        "Store for Brier"
+      ]
+    },
+    {
+      "file": "profile-view-batch.json",
+      "steps": [
+        "Load target list",
+        "Humanize ordering",
+        "Open profile via Camoufox",
+        "Dwell and record view",
+        "Respect daily cap",
+        "Log views"
+      ],
+      "unregistered": [
+        "Load target list",
+        "Humanize ordering",
+        "Open profile via Camoufox",
+        "Dwell and record view",
+        "Respect daily cap",
+        "Log views"
+      ]
+    },
+    {
+      "file": "profile-warm-loop.json",
+      "steps": [
+        "view_profiles",
+        "follow_targets",
+        "engage_comments"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "prospect-discover-vertical.json",
+      "steps": [
+        "Load vertical query",
+        "Scrape/search candidates",
+        "Extract firmographics",
+        "Dedupe vs CRM",
+        "Cap to limit",
+        "Emit prospect list"
+      ],
+      "unregistered": [
+        "Load vertical query",
+        "Scrape/search candidates",
+        "Extract firmographics",
+        "Dedupe vs CRM",
+        "Cap to limit",
+        "Emit prospect list"
+      ]
+    },
+    {
+      "file": "prospect-reply-triage.json",
+      "steps": [
+        "Pull new replies",
+        "Classify intent (interested/decline/ooo)",
+        "Score heat",
+        "Route hot to Mike",
+        "Draft suggested reply",
+        "Queue"
+      ],
+      "unregistered": [
+        "Pull new replies",
+        "Classify intent (interested/decline/ooo)",
+        "Score heat",
+        "Route hot to Mike",
+        "Draft suggested reply",
+        "Queue"
+      ]
+    },
+    {
+      "file": "prospect-score-rank.json",
+      "steps": [
+        "Load prospects",
+        "Load scoring rubric (bdf/idp/craft)",
+        "Compute fit score",
+        "Rank",
+        "Bucket A/B/C",
+        "Emit scored list"
+      ],
+      "unregistered": [
+        "Load prospects",
+        "Load scoring rubric (bdf/idp/craft)",
+        "Compute fit score",
+        "Rank",
+        "Bucket A/B/C",
+        "Emit scored list"
+      ]
+    },
+    {
+      "file": "publish-next-post.json",
+      "steps": [
+        "Select next campaign post",
+        "Ensure image approved",
+        "Upload media",
+        "Create draft",
+        "Human-gate confirm",
+        "Publish",
+        "Record published state"
+      ],
+      "unregistered": [
+        "Select next campaign post",
+        "Ensure image approved",
+        "Upload media",
+        "Create draft",
+        "Human-gate confirm",
+        "Publish",
+        "Record published state"
+      ]
+    },
+    {
+      "file": "publish-retry-recover.json",
+      "steps": [
+        "Detect failed publish",
+        "Check idempotency key",
+        "Diagnose cause",
+        "Re-upload media if needed",
+        "Retry publish once",
+        "Escalate on second failure"
+      ],
+      "unregistered": [
+        "Detect failed publish",
+        "Check idempotency key",
+        "Diagnose cause",
+        "Re-upload media if needed",
+        "Retry publish once",
+        "Escalate on second failure"
+      ]
+    },
+    {
+      "file": "rate-limit-guard.json",
+      "steps": [
+        "Load caps (profiles/conns)",
+        "Read today's counters",
+        "Check requested action vs cap",
+        "Allow/deny",
+        "Increment on allow",
+        "Log"
+      ],
+      "unregistered": [
+        "Load caps (profiles/conns)",
+        "Read today's counters",
+        "Check requested action vs cap",
+        "Allow/deny",
+        "Increment on allow",
+        "Log"
+      ]
+    },
+    {
+      "file": "recruiter-connect.json",
+      "steps": [
+        "Load recruiters",
+        "Render recruiter message",
+        "Throttle to cap (5)",
+        "Human-gate",
+        "Send connection",
+        "Record"
+      ],
+      "unregistered": [
+        "Load recruiters",
+        "Render recruiter message",
+        "Throttle to cap (5)",
+        "Human-gate",
+        "Send connection",
+        "Record"
+      ]
+    },
+    {
+      "file": "recruiter-discover.json",
+      "steps": [
+        "Load recruiter titles",
+        "Search profiles",
+        "Extract recruiter and firm",
+        "Dedupe",
+        "Cap",
+        "Emit recruiter list"
+      ],
+      "unregistered": [
+        "Load recruiter titles",
+        "Search profiles",
+        "Extract recruiter and firm",
+        "Dedupe",
+        "Cap",
+        "Emit recruiter list"
+      ]
+    },
+    {
+      "file": "reference-rights-classify.json",
+      "steps": [
+        "Identify reference",
+        "Search source and provenance",
+        "Classify rights tier",
+        "Record attribution requirement",
+        "Flag risky references",
+        "Persist rights record"
+      ],
+      "unregistered": [
+        "Identify reference",
+        "Search source and provenance",
+        "Classify rights tier",
+        "Record attribution requirement",
+        "Flag risky references",
+        "Persist rights record"
+      ]
+    },
+    {
+      "file": "rig-all-verticals-sweep.json",
+      "steps": [
+        "find_prospects",
+        "send_connections",
+        "comment_on_target_posts",
+        "log_metric"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-business-daily.json",
+      "steps": [
+        "Find prospects",
+        "Score and rank",
+        "Send connections",
+        "Send DMs",
+        "Comment on target posts",
+        "Human-gate live outreach batch",
+        "Triage replies and daily report"
+      ],
+      "unregistered": [
+        "Find prospects",
+        "Score and rank",
+        "Send connections",
+        "Send DMs",
+        "Comment on target posts",
+        "Human-gate live outreach batch",
+        "Triage replies and daily report"
+      ]
+    },
+    {
+      "file": "rig-business.json",
+      "steps": [
+        "find_prospects",
+        "send_connections",
+        "send_dms",
+        "comment_on_target_posts"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-cfo-prospect-run.json",
+      "steps": [
+        "find_prospects",
+        "send_connections",
+        "send_dms",
+        "comment_on_target_posts"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-dental-prospect-run.json",
+      "steps": [
+        "find_prospects",
+        "send_connections",
+        "send_dms",
+        "comment_on_target_posts"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-dm-sequence-day10.json",
+      "steps": [
+        "send_dms",
+        "log_metric"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-dm-sequence-day2.json",
+      "steps": [
+        "send_dms",
+        "log_metric"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-dm-sequence-day5.json",
+      "steps": [
+        "send_dms",
+        "log_metric"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-law-prospect-run.json",
+      "steps": [
+        "find_prospects",
+        "send_connections",
+        "send_dms",
+        "comment_on_target_posts"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-manufacturing-prospect-run.json",
+      "steps": [
+        "find_prospects",
+        "send_connections",
+        "send_dms",
+        "comment_on_target_posts"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-medspa-prospect-run.json",
+      "steps": [
+        "find_prospects",
+        "send_connections",
+        "send_dms",
+        "comment_on_target_posts"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "rig-pe-prospect-run.json",
+      "steps": [
+        "find_prospects",
+        "send_connections",
+        "send_dms",
+        "comment_on_target_posts"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "scheduled-post-reschedule.json",
+      "steps": [
+        "Locate draft by id",
+        "Validate new slot",
+        "Update Postiz schedule",
+        "Confirm change",
+        "Log",
+        "Notify"
+      ],
+      "unregistered": [
+        "Locate draft by id",
+        "Validate new slot",
+        "Update Postiz schedule",
+        "Confirm change",
+        "Log",
+        "Notify"
+      ]
+    },
+    {
+      "file": "secret-scan-precommit.json",
+      "steps": [
+        "Enumerate tracked files",
+        "Run check_secrets patterns",
+        "Flag matches",
+        "Block on hit",
+        "Emit report"
+      ],
+      "unregistered": [
+        "Enumerate tracked files",
+        "Run check_secrets patterns",
+        "Flag matches",
+        "Block on hit",
+        "Emit report"
+      ]
+    },
+    {
+      "file": "session-health-check.json",
+      "steps": [
+        "Open session",
+        "Check profile reachable",
+        "Check no checkpoint",
+        "Check caps remaining",
+        "Emit go/no-go",
+        "Log"
+      ],
+      "unregistered": [
+        "Open session",
+        "Check profile reachable",
+        "Check no checkpoint",
+        "Check caps remaining",
+        "Emit go/no-go",
+        "Log"
+      ]
+    },
+    {
+      "file": "target-post-comment.json",
+      "steps": [
+        "Fetch target post feed",
+        "Select postable items",
+        "Draft on-topic comment",
+        "Grade",
+        "Throttle",
+        "Post"
+      ],
+      "unregistered": [
+        "Fetch target post feed",
+        "Select postable items",
+        "Draft on-topic comment",
+        "Grade",
+        "Throttle",
+        "Post"
+      ]
+    },
+    {
+      "file": "thought-leadership-detector.json",
+      "steps": [
+        "Load post",
+        "Extract claim style",
+        "Detect TL markers",
+        "Score diagnostic-vs-TL",
+        "Pass/block",
+        "Emit reason"
+      ],
+      "unregistered": [
+        "Load post",
+        "Extract claim style",
+        "Detect TL markers",
+        "Score diagnostic-vs-TL",
+        "Pass/block",
+        "Emit reason"
+      ]
+    },
+    {
+      "file": "villain-pattern-check.json",
+      "steps": [
+        "Load villains.yaml",
+        "Classify copy against each villain",
+        "Score risk",
+        "Flag worst class",
+        "Recommend rewrite",
+        "Emit verdict"
+      ],
+      "unregistered": [
+        "Load villains.yaml",
+        "Classify copy against each villain",
+        "Score risk",
+        "Flag worst class",
+        "Recommend rewrite",
+        "Emit verdict"
+      ]
+    },
+    {
+      "file": "viral-post-pipeline.json",
+      "steps": [
+        "frame_scene",
+        "vista_generate",
+        "glyph_overlay",
+        "verify_image",
+        "doctrine_gate_check",
+        "mike_approve",
+        "echo_publish"
+      ],
+      "unregistered": []
+    },
+    {
+      "file": "vista-image-generate.json",
+      "steps": [
+        "Load frame brief",
+        "Assemble 7-slot prompt",
+        "Call Higgsfield Soul ID",
+        "Receive base render",
+        "Sanity-check resolution",
+        "Emit vista-output.png"
+      ],
+      "unregistered": [
+        "Load frame brief",
+        "Assemble 7-slot prompt",
+        "Call Higgsfield Soul ID",
+        "Receive base render",
+        "Sanity-check resolution",
+        "Emit vista-output.png"
+      ]
+    },
+    {
+      "file": "website-signal-enrich.json",
+      "steps": [
+        "Load prospect domains",
+        "Fetch sites",
+        "Extract funnel/pain signals",
+        "Match to vertical pain",
+        "Attach signals",
+        "Persist"
+      ],
+      "unregistered": [
+        "Load prospect domains",
+        "Fetch sites",
+        "Extract funnel/pain signals",
+        "Match to vertical pain",
+        "Attach signals",
+        "Persist"
+      ]
+    }
+  ]
+}

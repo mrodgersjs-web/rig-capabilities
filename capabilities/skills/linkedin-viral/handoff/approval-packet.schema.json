@@ -1,0 +1,73 @@
+{
+ "type": "object",
+ "required": [
+  "packet_id",
+  "text",
+  "sha12",
+  "lane",
+  "channel",
+  "sender",
+  "gate_records",
+  "image_ref",
+  "status"
+ ],
+ "properties": {
+  "packet_id": {
+   "type": "string"
+  },
+  "text": {
+   "type": "string"
+  },
+  "sha12": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{12}$"
+  },
+  "lane": {
+   "enum": [
+    "personal",
+    "rig_page"
+   ]
+  },
+  "channel": {
+   "enum": [
+    "post",
+    "comment",
+    "reply",
+    "connection_note",
+    "dm",
+    "profile_edit"
+   ]
+  },
+  "sender": {
+   "type": "string",
+   "description": "account the text would go out from, e.g. mike-rodgers-ai"
+  },
+  "gate_records": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "failed_or_deferred": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "image_ref": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "stance_options": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "status": {
+   "const": "awaiting_approval"
+  }
+ }
+}

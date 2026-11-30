@@ -1,0 +1,74 @@
+{
+  "version": "v28",
+  "title": "Cryptographic Governance, Hard-Floor Guardrails & Zero-Trust Verification",
+  "layer_count": 10,
+  "stdlib_only": true,
+  "mutates_live_services": false,
+  "entrypoints": {
+    "run_layer": "engine:run_layer",
+    "run_all_layers": "engine:run_all_layers",
+    "self_test": "engine:self_test"
+  },
+  "layers": [
+    {
+      "id": "v28.L01",
+      "layer_num": 1,
+      "name": "gate_d_outward_interceptor",
+      "summary": "Evaluates proposed actions against outward and irreversible classes, blocking unless an exact-text SHA-256 approval receipt matches."
+    },
+    {
+      "id": "v28.L02",
+      "layer_num": 2,
+      "name": "standing_hard_floor_enforcer",
+      "summary": "Deterministically enforces No-Oracle/Matt Colmia with *.oraclecloud.com ATS carve-out, minors floor (Jacob/Alex), James Loehr autonomy floor, and >$300 spend ceiling."
+    },
+    {
+      "id": "v28.L03",
+      "layer_num": 3,
+      "name": "secret_exfiltration_scanner",
+      "summary": "Regex and Shannon-entropy scanner catching raw tokens (wfx_, sk-, ghp_, xoxb-, AIza, PEM private keys, bearer JWTs) while permitting safe keychain and path references."
+    },
+    {
+      "id": "v28.L04",
+      "layer_num": 4,
+      "name": "copy_hygiene_anti_slop",
+      "summary": "Deterministic linter rejecting banned words, em dashes, and emojis unless explicitly allowed."
+    },
+    {
+      "id": "v28.L05",
+      "layer_num": 5,
+      "name": "claim_evidence_binder",
+      "summary": "Audits factual and done claims and requires every claim to bind to an inspected file path, command output, or SHA-256 receipt."
+    },
+    {
+      "id": "v28.L06",
+      "layer_num": 6,
+      "name": "silent_zero_population_guard",
+      "summary": "Rejects any 0-findings or 0-errors clean verdict when population_inspected == 0 or scanned_items < expected_min."
+    },
+    {
+      "id": "v28.L07",
+      "layer_num": 7,
+      "name": "goldfish_dual_path_verifier",
+      "summary": "Enforces writer_model != verifier_model, verifier_tool_path != builder_tool_path, and read_only_verifier == True before verification sign-off."
+    },
+    {
+      "id": "v28.L08",
+      "layer_num": 8,
+      "name": "hosted_jev_fail_closed_guard",
+      "summary": "Validates hosted Jev receipts (decision_id, non-empty <artifact>:<sha12> subject, provider == typesafe) and maps HTTP 402/5xx/unreachable strictly to DEFERRED."
+    },
+    {
+      "id": "v28.L09",
+      "layer_num": 9,
+      "name": "proofpacket_manifest_sealer",
+      "summary": "Hashes every referenced disk artifact or inline payload, builds a canonical ProofPacket JSON manifest, and seals it with a SHA-256 root digest."
+    },
+    {
+      "id": "v28.L10",
+      "layer_num": 10,
+      "name": "compliance_attestation_auditor",
+      "summary": "Aggregates L01-L09 checks into one deterministic attestation verdict (SEALED, DEFERRED, or BLOCKED) with an auditable rule trace."
+    }
+  ]
+}

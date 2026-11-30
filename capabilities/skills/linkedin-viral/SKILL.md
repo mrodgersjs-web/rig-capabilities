@@ -1,123 +1,68 @@
 ---
 name: linkedin-viral
-description: >-
-  LinkedIn Viral: the single front door for every LinkedIn job Mike Rodgers runs. It fixes the lane (RIG B2B, personal brand, Ideawake client, job search), enforces the hard gates, and routes to exactly one of 12 stage skills (strategy, plan, hooks, draft, visuals, gate, launch, engage, outreach, profile, measure, distribute) that merge 257 audited LinkedIn assets, with the Tommy Clark doctrine (79 videos, 2024-2026) as the playbook. JEV-FIRST MANDATE, findable at task start: every typed judgment here (hook ranking, post gate, comment gate, lane call, flop cause, boost screen) goes to rig-s1gate (Jev) BEFORE any frontier LLM call, and DEFERRED is the only answer when the classifier is down. Use for /linkedin-viral, "make this go viral", "write or fix a LinkedIn post", "why did my post flop".
-owner: rig-intelligence
-domain: Communications
-status: Stable
-acl: internal
-tags: [linkedin, viral, growth, meta-skill, router, eden, doctrine]
-outcome: "content-publishing: every LinkedIn job enters one router that fixes the lane, loads exactly one right child skill, and applies the current doctrine and gates"
-done_when:
-  - cmd:python3 capabilities/skills/linkedin-viral/scripts/check_routes.py
-  - cmd:python3 capabilities/skills/linkedin-viral/scripts/check_routes.py capabilities/skills/linkedin-viral/SKILL.md --min 20
-  - cmd:python3 capabilities/skills/linkedin-viral/scripts/check_ledger.py --all
-  - cmd:python3 capabilities/skills/linkedin-viral/scripts/check_creator_doctrine.py --all
-  - cmd:python3 capabilities/skills/linkedin-viral/scripts/check_creator_doctrine.py --scan capabilities/skills/lv-hooks
-  - cmd:python3 capabilities/skills/linkedin-viral/scripts/check_routes.py --self-test
-  - grep:capabilities/skills/linkedin-viral/SKILL.md:tommy-clark-doctrine
-quality_floor: 0.6
-metadata:
-  purpose: meta-skill
-  parent: when-growing-social-accounts
-  stages: "12"
-  audited-assets: "257"
+description: LinkedIn GTM and viral content OS (draft-only): 18 stage metaskills, 112 step skills, RIG LinkedIn Studio, 36 GitHub repos, and 21,021-comment SocialFetch corpus.
 ---
 
-# LinkedIn Viral (meta-skill)
+# /linkedin-viral (v2.0 — 18 Stage Metaskills, 112 Step Skills)
 
-## JEV-first mandate (read before anything else)
+Contract in five lines:
 
-Where this rule lives: Mike's always-loaded AGENTS.md states it directly in its Meta-skill first routing section ("LinkedIn work: enter through /linkedin-viral ... JEV-first mandate ... DEFERRED when the classifier is down"), so every session carries this rule from start without loading any skill; the skill description repeats it for Claude Code, Codex, Hermes, OMP, Prime Agent and Aside.
+1. **Draft only:** every outward step (post, auto-first-comment, LinkedIn Group repost, comment, reply, connection note, DM, profile edit) ends at an approval packet (`awaiting_approval` or `held`) with `sha12`. FeedHive publishes only after Mike approves the exact text (workspace queue, approvals ON; Eden retired as publisher 2026-11-26).
+2. **Register discipline:** `personal` (`@mike-rodgers-ai`) is pop culture only (4-6x reach); `rig_page` (`Rodgers Intelligence Group`, org `113349631`) owns enterprise offers, AI ops, and website funnels (`www.rodgersintelligence.com/jobsearch`).
+3. **Refuse:** job-search hiring outreach goes to `traject-os`, client accounts to `ideawake-linkedin-weekly`, minors to their own lane.
+4. **3-Layer Hierarchy:** Layer 1 `/linkedin-viral` -> Layer 2 **18 Stage Metaskills** (`lv-stage-*`) -> Layer 3 **112 Step Skills** (`lv-*`, 76 core + 36 v2 GTM/Studio/SocialFetch/Groups/Funnel skills). Load one stage metaskill and one step skill at a time.
+5. **Start & Resume:** every run starts at `lv-guard-preflight` (`runs/<date>/preflight.json`); resume from the last line of `runs/<date>/coverage.jsonl`.
 
-Every typed judgment this skill forces goes to Jev (TypeSafe's System One) through `rig-s1gate` BEFORE any frontier LLM call. The typed judgments here: which hook wins, does a post pass, does a comment pass, which lane an ambiguous request belongs to, the most likely cause of a flop, and whether a post qualifies as a boost candidate.
+## Grounded Intelligence Assets (v2.0, 2026-11-19)
 
-- Command: `rig-s1gate check <rubric> --file <artifact> --subject "<kind> <artifact-id> sha256:<hash>" --json` with rubric `post.linkedin` (Lane B), `post.viral`, `post.eden` or `comment.linkedin`.
-- A pass needs every required noul and confidence above 0.9; exactly 0.90 does not pass.
-- **Fail closed:** if the classifier is down, errors, or the rubric is missing, the verdict is DEFERRED. DEFERRED is never a pass. Do not guess a verdict locally and do not substitute a frontier model's opinion; report DEFERRED and keep the item a draft.
-- An advisory PASS is not permission to publish, send, boost or spend. Gate-D still applies.
-- Any claim that "Jev judged X" cites the decision id from `~/.rig/s1gate/decisions.db`.
+- **SocialFetch 21,021-Comment Corpus:** `~/.rig/live/social-intel/2026-11-19/linkedin-20k-comments/` (synthesis in `references/socialfetch-20k-synthesis.json` & `references/socialfetch-20k-REPORT.md`; X 11,728, LinkedIn 4,956, Reddit 3,580, YouTube 757; N=173,248; 95% SRS-approx MoE +/-0.634% with FPC). Key verdicts: practitioner voice + verifiable receipts win; AI slop/auto-comment spam triggers mute/block (732 hits); zero-click posts + separately approved first-comment UTM/Featured links beat bare link drops; raw group reshares fail while rule-audited native group adaptations work.
+- **RIG LinkedIn Studio (`rig-linkedin-studio-luca`, HEAD `177298f7`):** `references/rig-linkedin-studio-audit.json` (86 core modules, 17 MCP tools, 18 growth skills, 6 JTBD workers). **Safety walls enforced by `lv-stage-studio`:** never treat `prospecting_engine.py` `sent` rows as delivery receipts, never treat `proof_generator.py` empty-gate `done` as proof, never treat `adaptive_intelligence.py` / `deviation_integrator.py` synthetic defaults as live evidence, and keep the 12 mutating Luca MCP tools out of callable routes.
+- **36 Verified GitHub Repos:** `references/github-repos-36.json` & `references/github-repos-36.md` (36 HTTP-200 verified repos across Claude Code skills, LinkedIn MCP/analytics/carousel tools, and B2B GTM playbooks).
+- **2026 LinkedIn GTM Playbook (Rahul Jindal `KoXVl8bA22k` + `claude.rjmediahub.com`):** `references/youtube-playbook-KoXVl8bA22k.md` (9 chapters, 54 timestamped laws, 29 Claude OS guides; creator claims explicitly flagged `UNVERIFIED_CREATOR_CLAIM`).
 
-One call for all LinkedIn work. This file fixes the lane, enforces the gates and routes; the doctrine lives in the children. Hierarchy: `when-growing-social-accounts` (all social) → **linkedin-viral** (all LinkedIn) → one child skill → at most one of its sub-skills.
+## Common asks
 
-## Step 0: Lane guard (always first)
+| Ask | Stage Metaskill / Entry |
+|---|---|
+| run today | `lv-stage-learn` -> `lv-run-daily` |
+| write a post + first comment | `lv-stage-plan` -> `lv-stage-hooks` -> `lv-stage-draft` -> `lv-stage-gtm-funnel` (`lv-gtm-funnel-first-comment-value-drop`) |
+| repost to optimal LinkedIn Groups | `lv-stage-groups-repost` (`lv-groups-repost-discover` -> `rules-audit` -> `audience-fit` -> `adaptation-draft` -> `stagger-plan`) |
+| drive traffic to website offer (`/jobsearch`) | `lv-stage-gtm-funnel` (`lv-gtm-funnel-icp-offer-lock` -> `landing-alignment` -> `first-comment-value-drop` -> `lv-launch-utm-link-check`) |
+| run RIG LinkedIn Studio engines | `lv-stage-studio` (`lv-studio-factledger` -> `definition-of-good` -> `proof-generator` -> `mcp-bridge`) |
+| mine audience demand & wish-they-saw gaps | `lv-stage-social-intel` (`lv-social-intel-audience-demand` -> `wish-gap` -> `slop-calibration`) |
+| gate and assemble approval packet | `lv-stage-gate` -> `lv-gate-approval-packet` |
+| verify approval & sequence post + comment + repost | `lv-stage-handoff` (`lv-launch-approval-verify` -> `lv-launch` -> `lv-launch-first-comment-sequence` -> `lv-launch-repost-handoff`) |
 
-| Lane | What it is | Rules that travel with it | Primary route |
-|---|---|---|---|
-| **B: RIG B2B** | Rodgers Intelligence Group: fractional CAIO, governed AI build studio | evidence-led, named receipts, no mascots; Mike's proprietary cast (Birch, Unit 7, The Coach, "Be more Birch") never appears | `~/.aside/u/0/skills/user/rig-daily-linkedin-post/SKILL.md` |
-| **A: personal brand** | Mike's themed daily stream, generated in Eden | warm Ted Lasso register, pop-culture opening allowed, Birch Tuesday-only, The Coach only from behind or in silhouette | `~/.aside/u/0/skills/user/linkedin-weekly-rhythm/SKILL.md` |
-| **Client: Ideawake** | Coby Skonord's account | the browser may be signed in as Coby: assert the handle before acting, never borrow Mike's voice, nothing fires without Mike's explicit client approval | `~/.aside/u/0/skills/user/ideawake-linkedin-weekly/SKILL.md` |
-| **Job search** | Mike's profile and activity for recruiters | profile edits shown as exact before/after values, applied only after Mike approves | `~/.aside/u/0/skills/user/lucy-skills/SKILL.md` |
-| **Minor (Jacob)** | anything about a 15-year-old | STOP. Not a LinkedIn growth lane; never auto-scheduled; per-post approval | `~/.aside/u/0/skills/user/jacob-x-growth/SKILL.md` |
+## 18 Stage Metaskills (112 Step Skills)
 
-If the lane is unclear, ask which lane. Never carry one lane's voice into another.
+| # | Stage Metaskill (Layer 2) | Stage | Entry Step (Layer 3) | Steps |
+|---|---|---|---|---|
+| 1 | `lv-stage-guard` | `guard` | `lv-guard-preflight` | 5 |
+| 2 | `lv-stage-strategy` | `strategy` | `lv-strategy` | 4 |
+| 3 | `lv-stage-studio` | `studio` | `lv-studio-factledger` | 10 |
+| 4 | `lv-stage-research` | `research` | `lv-research-own-history` | 7 |
+| 5 | `lv-stage-social-intel` | `social-intel` | `lv-social-intel-audience-demand` | 6 |
+| 6 | `lv-stage-gtm-funnel` | `gtm-funnel` | `lv-gtm-funnel-icp-offer-lock` | 7 |
+| 7 | `lv-stage-plan` | `plan` | `lv-plan` | 5 |
+| 8 | `lv-stage-hooks` | `hooks` | `lv-hooks` | 4 |
+| 9 | `lv-stage-draft` | `draft` | `lv-draft` | 8 |
+| 10 | `lv-stage-visuals` | `visuals` | `lv-visuals` | 5 |
+| 11 | `lv-stage-gate` | `gate` | `lv-gate` | 9 |
+| 12 | `lv-stage-handoff` | `handoff` | `lv-launch` | 11 |
+| 13 | `lv-stage-groups-repost` | `groups-repost` | `lv-groups-repost-discover` | 7 |
+| 14 | `lv-stage-engage` | `engage` | `lv-engage` | 5 |
+| 15 | `lv-stage-network` | `network` | `lv-network` | 4 |
+| 16 | `lv-stage-profile` | `profile` | `lv-profile` | 3 |
+| 17 | `lv-stage-measure` | `measure` | `lv-measure` | 5 |
+| 18 | `lv-stage-learn` | `learn` | `lv-distribute` | 7 |
 
-## Step 1: Hard gates (every lane, every job)
+## Gates & Hard Floors
 
-1. **Eden is the publisher of record** (`~/.aside/u/0/skills/user/eden-mcp/SKILL.md`). Postiz is retired; never route to the seven retired entries listed in `references/routing.md`.
-2. **Gate-D:** publishing or scheduling a live post, sending DMs or connection requests in volume, paid boosts, and profile edits each need Mike's explicit yes for that item. Drafts, briefs and analysis are free.
-3. **Generation belongs to Eden.** Agents source facts, rank hooks, write the brief, gate, and measure; Eden drafts copy and images. Feed Eden a real story, interview transcript or receipt, never a bare topic (Clark: no blank-to-draft AI).
-4. **Jev first** for every typed judgment, per the mandate at the top of this file. DEFERRED when the classifier is down, never a guessed verdict. See `~/.aside/u/0/skills/user/s1gate/SKILL.md`.
-5. **Comments on other people's posts are positive:** validate, add one real insight, optionally point to Mike's related post. Never AI-written comments.
-6. **Account safety:** follow `~/.aside/u/0/skills/user/linkedin-site-mechanics/SKILL.md` throttles, assert the signed-in handle before any outward action, and prefer a reasoned refusal over a volume ask that trips limits.
-7. **Every number is a sourced receipt.** No invented metrics, clients or quotes.
+- Outward gate chain (mandatory, ordered): `SlopMonster / lv-gate-slop` -> `li_post_gate.py` -> `lv-gate-claim-lint` -> `rig-s1gate` (hosted Jev >= 0.90 / PASS with non-empty `subject`). Any FAIL blocks; DEFERRED = held.
+- Every outward action (main post, auto-first-comment, each LinkedIn Group repost, DM, reply, profile edit) carries its own `sha12` hash and stays `awaiting_approval` until Mike approves the exact text.
+- Doctrine digest: `guard/DOCTRINE-DIGEST.md`. Lanes: `guard/lanes.json`. Run root: `~/.rig/runs/linkedin-viral/<date>/`.
 
-## Step 2: Route the job to ONE stage
-
-Every LinkedIn job belongs to exactly one of 12 stage skills. Each stage merged the best of every legacy skill for its job (125 sources, conflicts resolved and logged in its `references/ledger.md`) and lists the tools, agents and runners it calls. Load the stage, follow its procedure, and load at most one of its sub-skills.
-
-| Job | Stage | Path |
-|---|---|---|
-| Positioning, golden question, content-market fit, pillars, lanes, voice, the 2026 doctrine | lv-strategy | `~/Developer/rig-capabilities/capabilities/skills/lv-strategy/SKILL.md` |
-| Sourcing ideas and facts, idea engines, weekly and monthly calendar, cadence, lane rhythms | lv-plan | `~/Developer/rig-capabilities/capabilities/skills/lv-plan/SKILL.md` |
-| Openings: levers, three variants, cold-reader rule, Jev ranking, A/B pairs | lv-hooks | `~/Developer/rig-capabilities/capabilities/skills/lv-hooks/SKILL.md` |
-| Body, post architecture, format catalog, CTA, threads, the Eden brief | lv-draft | `~/Developer/rig-capabilities/capabilities/skills/lv-draft/SKILL.md` |
-| Media: real photo first, Eden image briefs, carousels, video, Lane A cast rules | lv-visuals | `~/Developer/rig-capabilities/capabilities/skills/lv-visuals/SKILL.md` |
-| Pre-publish gate: Jev rubrics, post gate, scorecard and critic, voice law, anti-slop, claim hygiene | lv-gate | `~/Developer/rig-capabilities/capabilities/skills/lv-gate/SKILL.md` |
-| Eden scheduling, posting slot, golden hour, algorithm model, save assets, boosts, planned peaks | lv-launch | `~/Developer/rig-capabilities/capabilities/skills/lv-launch/SKILL.md` |
-| Comments on other people's posts, replies on Mike's posts, pinned first comment, target lists | lv-engage | `~/Developer/rig-capabilities/capabilities/skills/lv-engage/SKILL.md` |
-| Connections, lead sourcing and qualification, warm signals, DMs, follow-up, campaigns, offers | lv-outreach | `~/Developer/rig-capabilities/capabilities/skills/lv-outreach/SKILL.md` |
-| Profile as landing page, headline, About and Featured, company page, job-search profile | lv-profile | `~/Developer/rig-capabilities/capabilities/skills/lv-profile/SKILL.md` |
-| Daily and weekly tracker, KPI loop, attribution, outlier review, scraping for evidence | lv-measure | `~/Developer/rig-capabilities/capabilities/skills/lv-measure/SKILL.md` |
-| Beyond the feed: LinkedIn Groups, Reddit, Substack, X, trade press, newsletter | lv-distribute | `~/Developer/rig-capabilities/capabilities/skills/lv-distribute/SKILL.md` |
-
-A whole post end to end runs: lv-plan → lv-hooks → lv-draft → lv-visuals → lv-gate → lv-launch → lv-engage → lv-measure (lv-strategy first only when positioning is unsettled). Each stage hands the next a named artifact.
-
-## Runners: lanes and schedules that call the stages
-
-| Runner | Lane or schedule | Path |
-|---|---|---|
-| rig-daily-linkedin-post | Lane B daily post | `~/.aside/u/0/skills/user/rig-daily-linkedin-post/SKILL.md` |
-| linkedin-weekly-rhythm | Lane A themed days (Eden) | `~/.aside/u/0/skills/user/linkedin-weekly-rhythm/SKILL.md` |
-| ideawake-linkedin-weekly | client lane (Coby's account) | `~/.aside/u/0/skills/user/ideawake-linkedin-weekly/SKILL.md` |
-| lucy-skills | job-search lane | `~/.aside/u/0/skills/user/lucy-skills/SKILL.md` |
-| linkedin-event-engagement | conference surges | `~/.aside/u/0/skills/user/linkedin-event-engagement/SKILL.md` |
-| rig-linkedin-virality | daily unattended run (Hermes: P1 content, P2 distribution, P3 measurement) | `~/.hermes/skills/rig-linkedin-virality/SKILL.md` |
-
-Runners keep working as they are. Each stage's Tools and runners table says which runners should call it; re-pointing a runner is a separate, approved change.
-
-## Doctrine: 11 creator sources
-
-The doctrine index is in `references/routing.md` (section "Doctrine index") with every child skill, its path and its focus. One skill per studied creator: `tommy-clark-doctrine` (the original, 79 videos) plus `lv-creator-*` for the ten channels added 2026-09-28 (Lara Acosta, Diandra Escobar, Will McTighe, Harry Long, Kasey Brown, Mark Firth, Pierre Herubel, Raise Your Visibility Online, Shanee Moret, Michelle J Raymond). Each carries a dated rule ledger and cites video IDs; where creators disagree, believe the dated one and Mike's own analytics over any of them.
-
-Stage-level rollups: each stage's `references/creator-playbook.md` merges what all 11 teach for that stage (consensus, conflicts, dates), so an agent rarely needs to open more than one doctrine skill.
-
-## What happened to the old skills
-
-- **125 legacy skills:** content merged into a stage; superseded for routing; still on disk because agents and crons load some of them by name.
-- **67 tools and 35 runners:** still called, now listed inside their stage.
-- **16 old routers** (linkedin-growth-os, linkedin-optimizer, linkedin-influencer-os and others): superseded by this file.
-- **7 Postiz-era skills:** retired. **6 broken or phantom entries:** reported, never routed.
-- **Nothing was deleted.** The proposed deletions wait for Mike's approval in `~/.rig/prune/linkedin-viral-2026-09-28/condemnation.md`.
-- Full map: `references/routing.md` (every asset with its stage and role) and `references/stage-map.json`.
-
-## Calling it
-
-- Claude Code, Codex, Hermes, OMP, Desktop Commander: `/linkedin-viral <task>`, or the installed skill loads on LinkedIn tasks.
-- Aside: installed account skill `linkedin-viral`.
-- Eden: `/linkedin-viral` in Eden chat (imported skill; the single-file Eden edition lives at `eden/linkedin-viral-eden.md`).
-- Install paths and the update procedure: `references/harness-usage.md`.
-
-## Done-test
-
-`python3 scripts/check_routes.py` is GREEN only when every path in `references/routing.md` resolves and the table carries at least 40 routes. Run it again against this SKILL.md with `--min 20`. `python3 scripts/check_ledger.py --all` is GREEN only when all 12 stages account for every asset assigned to them. `python3 scripts/check_creator_doctrine.py --all` is GREEN only when all 10 creator doctrine skills pass their gates (frontmatter, topic sub-skills, source-index rows, zero copied transcript runs, resolved paths), and `--self-test` proves each gate still goes RED on a planted copy. `--scan` over a stage proves its creator playbook shares no 12-word run with any of the 11 local transcript corpora. `--self-test` plants a dangling route and a truncated table in temp copies and passes only if both go RED while the real table stays GREEN.
+<!-- skill-surface:BEGIN -->
+## Layer map (Aside skill surface)
+This is visible meta-skill #16 of Mike's 83 layer-1 metas. Its 57 skills and 112 sub-skills include explicitly pinned picker commands and live in `/Users/rig128gb/.aside/u/0/skill-library/<name>/SKILL.md`; the full map with paths is `LAYERS.md` next to this file. Most-used children: `rig-daily-linkedin-post`, `linkedin-cross-platform`, `linkedin-growth-engine`, `analytics-dashboard`, `comment-ambassador`, `content-matrix`. Call any child directly as `/<name>`. Route a task: `/Users/rig128gb/.rig/bin/skill-surface route "<task>"`.
+<!-- skill-surface:END -->

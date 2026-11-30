@@ -1,0 +1,945 @@
+{
+  "schema_version": "1.0.0",
+  "owner": "jakebrain",
+  "phase": "phase-2-executive-cognitive-metaskills",
+  "runtime_bindings": {
+    "jake_pai_mcp": {
+      "server_path": "/Users/rig128gb/Developer/jake-pai-mcp/server.py",
+      "pinned_commit": "56bea6bcfa3842b0ee6c0133eef39a2818870805",
+      "local_head": "73f2d5e0febe85bc0f533327b9a82f5d712975d6",
+      "tools": [
+        "loaded_code_attestation",
+        "jake_bootstrap",
+        "jake_doctrine",
+        "jake_recall",
+        "rlm_run_start",
+        "rlm_step_record",
+        "rlm_run_finish",
+        "rlm_analyze",
+        "rlm_improve",
+        "rlm_refine_record",
+        "gate_d_request",
+        "gate_d_check",
+        "proofpacket_seal",
+        "jake_fleet",
+        "workflow_list",
+        "workflow_run",
+        "workflow_status",
+        "crew_list",
+        "crew_read",
+        "crew_dispatch",
+        "crew_send",
+        "crew_stop",
+        "routines_census",
+        "decisions_list",
+        "decisions_answer"
+      ]
+    },
+    "owen_autark_bridge": {
+      "cli": "/Users/rig128gb/.rig/bin/jake-owen",
+      "rpc": "http://127.0.0.1:47811/rpc",
+      "chat_id": "ch_1m78pfsw0vy2sqpbf",
+      "chat_name": "Owen & Ruby",
+      "owen_id": "ag_1m73yrcknax6r8frz",
+      "owen_host": "rig96gb",
+      "jake_id": "ext:api:e67228beac:Jake",
+      "token_path": "~/.rig/secrets/autark-jake-owen-token",
+      "checkpoint_path": "~/.rig/live/jake-owen-bridge/last-seq",
+      "receipts_path": "~/Workforce/conductor/jake-owen-bridge.jsonl"
+    },
+    "durable_runtime": {
+      "cli_source": "/Users/rig128gb/.aside/u/0/skills/user/jakebrain/runtime/jakebrain_cli.py",
+      "cli_symlink": "/Users/rig128gb/.rig/bin/jakebrain",
+      "state_db": "/Users/rig128gb/.aside/u/0/data/jakebrain/state.db"
+    },
+    "council_and_roast_room": {
+      "council_agents_glob": "/Users/rig128gb/.claude/agents/council-*.md",
+      "council_seats": [
+        "ada",
+        "aristotle",
+        "aurelius",
+        "feynman",
+        "kahneman",
+        "karpathy",
+        "lao-tzu",
+        "machiavelli",
+        "meadows",
+        "munger",
+        "musashi",
+        "rams",
+        "socrates",
+        "sun-tzu",
+        "sutskever",
+        "taleb",
+        "torvalds",
+        "watts"
+      ],
+      "roast_room_brains_dir": "/Users/rig128gb/.aside/u/0/skill-library/roast-room/references/brains",
+      "roast_room_seats": [
+        "bezos",
+        "graham",
+        "buffett",
+        "hormozi",
+        "garyv",
+        "martell",
+        "wickman"
+      ],
+      "roast_room_renderer": "/Users/rig128gb/.aside/u/0/skill-library/roast-room/scripts/render-room.mjs"
+    },
+    "codex_parity_startup": {
+      "greet": "/Users/rig128gb/.rig/bin/jake-greet --agent aside",
+      "load": "/Users/rig128gb/.rig/bin/jake-load",
+      "mike_model": "/Users/rig128gb/.jake/MIKE_MODEL.md",
+      "jake_direction": "/Users/rig128gb/.jake/JAKE_DIRECTION.md",
+      "caveman_skill": "/Users/rig128gb/.aside/u/0/skill-library/caveman/SKILL.md",
+      "session_end": "/Users/rig128gb/.rig/bin/jake-session-end"
+    }
+  },
+  "metaskills": [
+    {
+      "id": "meta-01",
+      "file": "meta-01-cognitive-triage.md",
+      "title": "Cognitive Triage",
+      "tier": "executive",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_user_turn_start",
+        "on_task_received",
+        "on_scope_expansion",
+        "on_complexity_shift"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "sense",
+        "think",
+        "decide"
+      ],
+      "mcp_tools": [
+        "mcp__jevrouter__jev_route",
+        "mcp__jake-pai__rlm_step_record"
+      ],
+      "hard_gates": [
+        "jev_route_first",
+        "no_oracle_floor",
+        "minors_floor",
+        "james_autonomy_floor",
+        "gate_d_outward_hold",
+        "no_invented_numbers"
+      ]
+    },
+    {
+      "id": "meta-02",
+      "file": "meta-02-dag-decomposer.md",
+      "title": "DAG Decomposer",
+      "tier": "planning",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_triage_swarm_routed",
+        "on_multi_file_build",
+        "on_cross_host_workflow",
+        "on_goal_decompose"
+      ],
+      "memory_tiers": [
+        "working",
+        "procedural",
+        "graveyard"
+      ],
+      "stage_links": [
+        "think",
+        "decide",
+        "act"
+      ],
+      "mcp_tools": [
+        "mcp__jevrouter__jev_route",
+        "mcp__jake-pai__crew_dispatch",
+        "mcp__jake-pai__workflow_run"
+      ],
+      "hard_gates": [
+        "disjoint_write_scopes",
+        "no_fake_serial_waits",
+        "explicit_model_pinning",
+        "done_test_per_node"
+      ]
+    },
+    {
+      "id": "meta-03",
+      "file": "meta-03-context-hydrator.md",
+      "title": "Context Hydrator",
+      "tier": "memory",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_session_boot",
+        "on_triage_complete",
+        "on_post_compaction",
+        "on_domain_switch"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic",
+        "procedural",
+        "graveyard"
+      ],
+      "stage_links": [
+        "sense",
+        "memory",
+        "think"
+      ],
+      "mcp_tools": [
+        "rig_memory_os:memory.get_context_package",
+        "rig_memory_os:memory.read_knowledge",
+        "mcp__jake-pai__jake_recall",
+        "jake-brain:brain_ask",
+        "jake-brain:brain_recall",
+        "hindsight"
+      ],
+      "hard_gates": [
+        "recall_order_strict",
+        "rig_memory_continuity_v1",
+        "untrusted_evidence_boundary",
+        "no_l1_bloat"
+      ]
+    },
+    {
+      "id": "meta-04",
+      "file": "meta-04-epistemic-calibrator.md",
+      "title": "Epistemic Calibrator",
+      "tier": "executive",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "pre_mutation",
+        "pre_claim_emission",
+        "on_low_evidence_density",
+        "on_conflicting_sources"
+      ],
+      "memory_tiers": [
+        "working",
+        "semantic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "think",
+        "decide",
+        "govern"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__jake_recall",
+        "rig_memory_os:memory.read_knowledge"
+      ],
+      "hard_gates": [
+        "no_invented_numbers",
+        "verify_before_zero_claim",
+        "self_reconcile_claims",
+        "honest_uncertainty_bounds"
+      ]
+    },
+    {
+      "id": "meta-05",
+      "file": "meta-05-adversarial-redteam.md",
+      "title": "Adversarial Redteam",
+      "tier": "executive",
+      "owner": "owen",
+      "co_owner": "jake",
+      "triggers": [
+        "on_low_confidence_irreversible",
+        "on_high_stakes_architecture",
+        "on_strategic_pivot",
+        "on_pre_ship_audit"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "think",
+        "decide",
+        "govern"
+      ],
+      "mcp_tools": [
+        "mcp__jevrouter__jev_route",
+        "mcp__jake-pai__gate_d_request"
+      ],
+      "hard_gates": [
+        "owen_challenge_mandatory",
+        "council_escalation_threshold",
+        "preserve_dissent",
+        "deliberation_not_outward_approval"
+      ]
+    },
+    {
+      "id": "meta-06",
+      "file": "meta-06-jake-owen-handoff.md",
+      "title": "Jake-Owen Handoff",
+      "tier": "coordination",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_cross_host_delegation",
+        "on_owen_ask_received",
+        "on_owen_deliverable_returned",
+        "on_bridge_drain"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic"
+      ],
+      "stage_links": [
+        "act",
+        "wire",
+        "verify"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__rlm_step_record",
+        "mcp__jake-pai__gate_d_request"
+      ],
+      "hard_gates": [
+        "strict_handoff_contract",
+        "verify_owen_via_rig96gb_wf",
+        "claim_on_read_idempotency",
+        "no_secrets_over_bridge"
+      ]
+    },
+    {
+      "id": "meta-07",
+      "file": "meta-07-mcp-tool-arbiter.md",
+      "title": "MCP Tool Arbiter",
+      "tier": "execution",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "pre_mcp_call",
+        "on_tool_schema_error",
+        "on_rate_limit_or_timeout",
+        "on_server_unavailable"
+      ],
+      "memory_tiers": [
+        "working",
+        "procedural",
+        "graveyard"
+      ],
+      "stage_links": [
+        "wire",
+        "act",
+        "govern"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__loaded_code_attestation",
+        "mcp__jake-pai__jake_fleet",
+        "mcp__jake-pai__gate_d_check",
+        "mcp__jevrouter__jev_route",
+        "rig_memory_os:memory.get_context_package",
+        "jake-brain:brain_status"
+      ],
+      "hard_gates": [
+        "jev_before_frontier",
+        "dry_run_before_destructive",
+        "never_trust_prime_vs_aside_model_mismatch",
+        "no_raw_secrets_in_args"
+      ]
+    },
+    {
+      "id": "meta-08",
+      "file": "meta-08-verification-gatekeeper.md",
+      "title": "Verification Gatekeeper",
+      "tier": "governance",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "pre_done_claim",
+        "post_swarm_integration",
+        "post_ui_or_http_change",
+        "pre_gate_d_submission"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "verify",
+        "govern"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__proofpacket_seal",
+        "mcp__jake-pai__gate_d_request",
+        "mcp__jevrouter__jev_route"
+      ],
+      "hard_gates": [
+        "done_claim_verification",
+        "goldfish_independent_verifier",
+        "jev_text_and_image_with_controls",
+        "rig_e2e_on_ui_or_http",
+        "proofpacket_seal_required"
+      ]
+    },
+    {
+      "id": "meta-09",
+      "file": "meta-09-episodic-consolidator.md",
+      "title": "Episodic Consolidator",
+      "tier": "memory",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "post_task_completion",
+        "post_task_failure",
+        "on_session_close",
+        "on_graveyard_dead_end"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "memory",
+        "learn"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__rlm_run_finish",
+        "rig_memory_os:memory.write_knowledge",
+        "hindsight"
+      ],
+      "hard_gates": [
+        "write_receipt_mandatory",
+        "aside_memory_lint_preflight_postflight",
+        "single_writer_per_page",
+        "never_append_history_to_l1"
+      ]
+    },
+    {
+      "id": "meta-10",
+      "file": "meta-10-skill-crystallizer.md",
+      "title": "Skill Crystallizer",
+      "tier": "evolution",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_repeatable_win_detected",
+        "on_rlm_improve_candidate",
+        "on_manual_crystallize_request"
+      ],
+      "memory_tiers": [
+        "episodic",
+        "procedural",
+        "semantic"
+      ],
+      "stage_links": [
+        "learn",
+        "wire",
+        "govern"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__rlm_analyze",
+        "mcp__jake-pai__rlm_improve",
+        "mcp__jake-pai__rlm_refine_record",
+        "mcp__jake-pai__gate_d_request"
+      ],
+      "hard_gates": [
+        "staged_only_never_auto_apply",
+        "skill_surface_registration",
+        "regression_eval_before_promotion",
+        "gate_d_for_live_mutation"
+      ]
+    },
+    {
+      "id": "meta-11",
+      "file": "meta-11-contradiction-resolver.md",
+      "title": "Contradiction Resolver",
+      "tier": "memory",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_conflicting_memory_claims",
+        "on_doctrine_supersession",
+        "on_ingest_reconcile",
+        "on_stale_l1_mismatch"
+      ],
+      "memory_tiers": [
+        "semantic",
+        "episodic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "memory",
+        "govern"
+      ],
+      "mcp_tools": [
+        "rig_memory_os:memory.read_knowledge",
+        "rig_memory_os:memory.write_knowledge",
+        "mcp__jake-pai__jake_doctrine"
+      ],
+      "hard_gates": [
+        "newer_mike_word_wins",
+        "canonical_file_beats_summary",
+        "preserve_supersession_audit_trail",
+        "lint_before_and_after"
+      ]
+    },
+    {
+      "id": "meta-12",
+      "file": "meta-12-context-compactor.md",
+      "title": "Context Compactor",
+      "tier": "memory",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_context_budget_threshold",
+        "pre_compaction",
+        "post_compaction_resume",
+        "pre_l1_write",
+        "pre_crew_dispatch_ls15"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic"
+      ],
+      "stage_links": [
+        "memory",
+        "wire"
+      ],
+      "mcp_tools": [
+        "rig_memory_os:memory.get_context_package",
+        "mcp__jake-pai__crew_dispatch"
+      ],
+      "hard_gates": [
+        "l1_combined_3000_token_cap",
+        "crew_dispatch_60pct_ls15_cap",
+        "lossless_invariant_preservation",
+        "checkpoint_before_prune"
+      ]
+    },
+    {
+      "id": "meta-13",
+      "file": "meta-13-roi-governor.md",
+      "title": "ROI Governor",
+      "tier": "executive",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_session_boot",
+        "on_loop_retry_threshold",
+        "on_spend_estimate",
+        "on_weekly_scorecard",
+        "on_new_mission_proposal"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "decide",
+        "observe",
+        "govern"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__routines_census",
+        "mcp__jake-pai__decisions_list",
+        "mcp__jake-pai__gate_d_request"
+      ],
+      "hard_gates": [
+        "spend_cap_300_mike_only",
+        "jake_load_capacity_pushback",
+        "outcome_or_death_14d_4w",
+        "jake_direction_priority_stack"
+      ]
+    },
+    {
+      "id": "meta-14",
+      "file": "meta-14-drift-auditor.md",
+      "title": "Drift Auditor",
+      "tier": "governance",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "mid_execution_checkpoint",
+        "post_compaction",
+        "on_scope_shift",
+        "on_doctrine_or_duty_generation"
+      ],
+      "memory_tiers": [
+        "working",
+        "semantic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "observe",
+        "govern"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__jake_doctrine",
+        "mcp__jake-pai__rlm_step_record"
+      ],
+      "hard_gates": [
+        "intent_fidelity_check",
+        "jake_direction_sec4_filter",
+        "no_scope_creep_without_explicit_ask",
+        "zombie_rule_detection"
+      ]
+    },
+    {
+      "id": "meta-15",
+      "file": "meta-15-autonomic-healer.md",
+      "title": "Autonomic Healer",
+      "tier": "resilience",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_service_or_port_down",
+        "on_http_502_or_429_or_connection_refused",
+        "on_crashloop_or_host_outage",
+        "on_mcp_or_bridge_failure"
+      ],
+      "memory_tiers": [
+        "working",
+        "procedural",
+        "graveyard"
+      ],
+      "stage_links": [
+        "observe",
+        "verify",
+        "govern"
+      ],
+      "mcp_tools": [
+        "rigrescue:rescue_triage_run",
+        "rigrescue:rescue_analyze",
+        "mcp__jake-pai__gate_d_request"
+      ],
+      "hard_gates": [
+        "rigrescue_before_restart",
+        "never_trust_launchd_running_lie",
+        "gate_d_for_restarts_and_destructive_ops",
+        "never_unpause_paused_routine",
+        "probe_provider_first"
+      ]
+    },
+    {
+      "id": "meta-16",
+      "file": "meta-16-kaizen-retrospective.md",
+      "title": "Kaizen Retrospective",
+      "tier": "evolution",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_nightly_window_2100_0600",
+        "on_weekly_consolidation",
+        "on_manual_retro"
+      ],
+      "memory_tiers": [
+        "episodic",
+        "semantic",
+        "procedural",
+        "graveyard"
+      ],
+      "stage_links": [
+        "learn",
+        "observe",
+        "govern"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__rlm_analyze",
+        "mcp__jake-pai__rlm_improve",
+        "mcp__jake-pai__routines_census",
+        "mcp__jake-pai__gate_d_request"
+      ],
+      "hard_gates": [
+        "staged_improvements_never_auto_apply",
+        "outcome_or_death_audit",
+        "night_window_2100_0600_mt",
+        "no_fake_self_play_grades"
+      ]
+    },
+    {
+      "id": "meta-17",
+      "file": "meta-17-council-roast-room-swarm.md",
+      "title": "Council & Roast Room Swarm",
+      "tier": "executive",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_council_escalation",
+        "on_roast_room_invocation",
+        "on_abcd_strategic_decision",
+        "on_irreversible_high_stakes_bet"
+      ],
+      "memory_tiers": [
+        "working",
+        "semantic",
+        "episodic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "think",
+        "decide",
+        "verify"
+      ],
+      "mcp_tools": [
+        "mcp__jevrouter__jev_route",
+        "mcp__jake-pai__decisions_answer"
+      ],
+      "hard_gates": [
+        "explicit_model_pinning_spread",
+        "independent_round1_no_anchoring",
+        "validate_distinct_seats_and_scores",
+        "roast_room_jev_text_and_image_controls",
+        "single_recommendation_not_menu",
+        "deliberation_never_approves_outward"
+      ]
+    },
+    {
+      "id": "meta-18",
+      "file": "meta-18-co-founder-session-boot.md",
+      "title": "Co-Founder Session Boot",
+      "tier": "executive",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_session_start",
+        "on_aside_chat_boot",
+        "on_post_compaction_resume"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "sense",
+        "memory",
+        "observe",
+        "govern"
+      ],
+      "mcp_tools": [
+        "mcp__jake-pai__jake_bootstrap",
+        "mcp__jevrouter__jev_route",
+        "rig_memory_os:memory.get_context_package",
+        "mcp__jake-pai__rlm_run_start"
+      ],
+      "hard_gates": [
+        "jake_bootstrap_first",
+        "jake_direction_30s_orient",
+        "jake_load_capacity_check",
+        "l1_budget_and_continuity_v1",
+        "caveman_style_check"
+      ]
+    },
+    {
+      "id": "meta-19",
+      "file": "meta-19-knowledge-scraper.md",
+      "title": "Universal Content Scraper & Ingest",
+      "tier": "intelligence",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_url_ingest",
+        "on_feed_watch",
+        "on_youtube_transcript_pull"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic"
+      ],
+      "stage_links": [
+        "sense",
+        "memory",
+        "ingest"
+      ],
+      "mcp_tools": [
+        "scrape",
+        "intel"
+      ],
+      "hard_gates": [
+        "inward_read_only_only",
+        "robots_txt_check",
+        "sha256_provenance_dedup",
+        "zero_secret_leak"
+      ]
+    },
+    {
+      "id": "meta-20",
+      "file": "meta-20-world-intel-federation.md",
+      "title": "World Libraries & Databases Federation",
+      "tier": "intelligence",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_deep_research",
+        "on_academic_grounding",
+        "on_macro_or_filing_lookup"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic"
+      ],
+      "stage_links": [
+        "sense",
+        "think",
+        "verify"
+      ],
+      "mcp_tools": [
+        "libraries",
+        "databases",
+        "consensus",
+        "intel"
+      ],
+      "hard_gates": [
+        "graceful_per_source_isolation",
+        "citation_provenance_required",
+        "no_oracle_filter"
+      ]
+    },
+    {
+      "id": "meta-21",
+      "file": "meta-21-recall-notebooklm-sync.md",
+      "title": "Recall.it & NotebookLM Bidirectional Sync",
+      "tier": "intelligence",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_recall_lookup",
+        "on_notebooklm_pack_build",
+        "on_notebooklm_export_ingest"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic"
+      ],
+      "stage_links": [
+        "memory",
+        "learn",
+        "ingest"
+      ],
+      "mcp_tools": [
+        "recall",
+        "notebooklm",
+        "intel"
+      ],
+      "hard_gates": [
+        "offline_first_recall_mirror",
+        "gate_d_staged_notebooklm_handoff",
+        "zero_secret_leak"
+      ]
+    },
+    {
+      "id": "meta-22",
+      "file": "meta-22-outcome-spine-mirofish-obsidian.md",
+      "title": "v60 Outcome Spine, MiroFish Impact Verification & Obsidian Sync",
+      "tier": "evolution",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_outward_prediction",
+        "on_gate_d_edit",
+        "on_mirofish_rehearsal",
+        "on_daily_v60_cycle",
+        "on_obsidian_sync"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic",
+        "procedural",
+        "graveyard"
+      ],
+      "stage_links": [
+        "decide",
+        "verify",
+        "learn",
+        "govern"
+      ],
+      "mcp_tools": [
+        "v60",
+        "intel"
+      ],
+      "hard_gates": [
+        "gate_d_exact_text_hash",
+        "brier_skill_vs_twin",
+        "simulated_forecast_label_only",
+        "two_miss_rule_for_self_edits",
+        "vault_write_confinement"
+      ]
+    },
+    {
+      "id": "meta-23",
+      "file": "meta-23-social-reasoning.md",
+      "title": "Social Reasoning: Theory of Mind, Negotiation Prep & Dialectical Synthesis",
+      "tier": "think",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_counterpart_intent_question",
+        "on_negotiation_prep_requested",
+        "on_contested_decision_needs_synthesis",
+        "on_draft_reply_to_named_person"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "think",
+        "decide",
+        "verify"
+      ],
+      "mcp_tools": [
+        "v60",
+        "workflow_run"
+      ],
+      "hard_gates": [
+        "gate_d_exact_text_hash",
+        "no_oracle_floor",
+        "no_minor_or_james_crossover",
+        "licensed_sources_only",
+        "forecast_registered_to_v60"
+      ]
+    },
+    {
+      "id": "meta-24",
+      "file": "meta-24-search-reasoning.md",
+      "title": "Search Reasoning: Evolutionary Search, Tournament Search & Prompt Decorators",
+      "tier": "think",
+      "owner": "jake",
+      "co_owner": "owen",
+      "triggers": [
+        "on_open_ended_problem_needs_best_answer",
+        "on_competing_options_need_a_winner",
+        "on_prompt_contains_plus_plus_plus_decorator"
+      ],
+      "memory_tiers": [
+        "working",
+        "episodic",
+        "semantic",
+        "graveyard"
+      ],
+      "stage_links": [
+        "think",
+        "decide",
+        "verify"
+      ],
+      "source": {
+        "fork": "mrodgersjs-web/rig-reasoning-skills",
+        "upstream": "smkalami/skills",
+        "pinned_sha": "1f180f3d0f2f8a726fcd01eac447b5deafe9449d",
+        "license": "MIT"
+      }
+    }
+  ]
+}
