@@ -28,4 +28,4 @@ Bare call: read `runs/` newest artifact and `kpis/kpis.json`; suggest next stage
 Every draft gets a fresh-context subagent review (never fork_self) against `corpus/shards/posts_*.json` top-quartile patterns. Merge findings by union.
 
 ## Gates
-Draft only. Outward = approval packet + sha12; FeedHive publishes after Mike approves exact text (lane workspace, approvals ON - see below). Jev gate before done. Overlaps `/linkedin-viral`: prefer its lv-* skills for RIG lane specifics.
+Draft only. Outward = approval packet + sha12; FeedHive holds every load as status=draft until Mike approves the exact text in the workspace; the public API will not move a draft into the published state. Jev gate before done. Overlaps `/linkedin-viral`: prefer its lv-* skills for RIG lane specifics.

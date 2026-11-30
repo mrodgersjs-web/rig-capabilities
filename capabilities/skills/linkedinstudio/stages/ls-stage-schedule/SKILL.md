@@ -1,9 +1,9 @@
 ---
 name: ls-stage-schedule
-description: "/linkedinstudio stage metaskill: calendar and Eden publish handoff. Routes to one of 8 step skills."
+description: "/linkedinstudio stage metaskill: calendar and FeedHive publish handoff. Routes to one of 8 step skills."
 ---
 # ls-stage-schedule
-calendar and Eden publish handoff. Pick ONE step skill, load it, run it.
+calendar and FeedHive publish handoff. Pick ONE step skill, load it, run it.
 
 | Step | Does |
 |---|---|
