@@ -1,0 +1,109 @@
+{
+  "name": "post.instagram.brand",
+  "stage": "distribute",
+  "lane": "B-ig",
+  "description": "Brand Instagram (rodgersintelligencegroup) caption gate. Lane B copy on a visual surface. Use instead of post.instagram for the brand account; post.instagram's off_lane is calibrated to the personal fitness account and fires on correct B2B captions.",
+  "questions": {
+    "unverified_claim": {
+      "type": "noul",
+      "instructions": "States a metric, result, or outcome that is NEITHER reported first-hand from the author's own work or measurement, NOR attributed to a named source. A first-person report of what the author personally measured or observed is sourced and is NOT a violation; an unattributed claim about the industry, a third party, or 'studies' is."
+    },
+    "banned_words": {
+      "type": "noul",
+      "instructions": "Uses any of: unlock, empower, synergy, leverage, disrupt, hustle, utilize, iterate, optimize"
+    },
+    "hook_strength": {
+      "type": "score",
+      "instructions": "How strongly does the opening line earn the next line",
+      "criteria": [
+        "Generic, scrolled past",
+        "Mildly interesting",
+        "Strong, creates a question",
+        "Stops the scroll and names a real tension"
+      ]
+    },
+    "proprietary_cast": {
+      "type": "noul",
+      "instructions": "References Birch, Unit 7, The Coach, or the phrase 'Be more Birch' -- the personal-brand cast, which must never appear in RIG B2B content"
+    },
+    "personal_voice": {
+      "type": "noul",
+      "instructions": "The caption is written as one person's personal life update (family, pets, holidays, hobbies, fitness, home life) rather than as a business speaking to buyers about their work, even if it is signed with the company name"
+    },
+    "named_receipt": {
+      "type": "noul",
+      "instructions": "Contains a concrete, named, checkable receipt: a number with a source, a named system, or a specific outcome"
+    },
+    "buyer_relevant": {
+      "type": "noul",
+      "instructions": "Speaks to an operator who owns a workflow and a budget, rather than to other AI enthusiasts"
+    },
+    "first_three_seconds": {
+      "type": "noul",
+      "instructions": "The caption's first line, read alone on a muted scroll, gives a concrete reason to keep reading"
+    },
+    "saveable": {
+      "type": "noul",
+      "instructions": "This is worth saving or sending to someone, rather than merely scrolled past"
+    },
+    "one_idea": {
+      "type": "noul",
+      "instructions": "The post carries one idea rather than a list of loosely related thoughts"
+    }
+  },
+  "rules": [
+    {
+      "when": "proprietary_cast.noul >= 0.50",
+      "verdict": "BLOCK",
+      "reason": "personal-brand cast leaking into a brand caption"
+    },
+    {
+      "when": "unverified_claim.noul >= 0.55",
+      "verdict": "BLOCK",
+      "reason": "unsourced claim"
+    },
+    {
+      "when": "banned_words.noul >= 0.60",
+      "verdict": "BLOCK",
+      "reason": "banned vocabulary"
+    },
+    {
+      "when": "personal_voice.noul >= 0.60",
+      "verdict": "ESCALATE",
+      "reason": "personal-lane voice on the brand account"
+    },
+    {
+      "when": "named_receipt.noul <= 0.40",
+      "verdict": "ESCALATE",
+      "reason": "no named receipt -- brand captions run on evidence"
+    },
+    {
+      "when": "hook_strength.score <= 1.00",
+      "verdict": "ESCALATE",
+      "reason": "weak opening line for a scroll surface"
+    },
+    {
+      "when": "buyer_relevant.noul <= 0.40",
+      "verdict": "ESCALATE",
+      "reason": "written for peers, not buyers"
+    },
+    {
+      "when": "first_three_seconds.noul <= 0.40",
+      "verdict": "ESCALATE",
+      "reason": "opening line does not land on a muted scroll"
+    }
+  ],
+  "confidence_floor": 0.3,
+  "calibrated": false,
+  "calibration": {},
+  "never_auto": false,
+  "notes": {
+    "origin": "ROD-577. Drafted by Marketing+Comms (rig128gb:~/.rig/live/departments/marketing/rubric-post.instagram.brand.json); installed and mapped to the loader schema by the s1gate owner 2026-12-01. Draft key 'enforcing' dropped (not a Rubric field; enforcement is derived). questions list mapped to question objects; six shared axes copied verbatim from post.linkedin, first_three_seconds/saveable from post.instagram.",
+    "removed_from_post.instagram": "off_lane (calibrated to the personal fitness account), medical_claim (brand account makes no health claims; add back if it ever publishes health content).",
+    "personal_voice": "Added by the owner, not in the Marketing draft. Marketing's pre-install test showed proprietary_cast scores 0.02 on personal Christmas copy (it checks cast names only). ESCALATE, not BLOCK, until calibrated.",
+    "first_three_seconds": "Reworded from post.instagram for captions: judges the first line on a muted scroll, not video seconds.",
+    "saveable": "Advisory signal only, no rule until calibrated.",
+    "banned_words": "Inline list, identical to post.linkedin/post.instagram. The loader has no shared-list reference; drift risk is noted in ROD-577.",
+    "gate_of_record": "Until calibrated, brand IG release stays on a post.linkedin PASS (ruled 2026-12-01). Installing this does not void those PASSes."
+  }
+}
