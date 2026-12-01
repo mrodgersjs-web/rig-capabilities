@@ -25,7 +25,7 @@ class FakeRecall:
 
 class FakeConsensus:
     def health(self): return {"ok": True}
-    def search(self, q, limit=3): return {"results": [{"title": "Paper: agent memory systems", "url": "https://doi.org/10.1/x", "abstract": "agent memory evidence api_key=sk-ABCDEFGHIJKLMNOP1234", "score": 0.8}]}
+    def search(self, q, limit=3): return {"results": [{"title": "Paper: agent memory systems", "url": "https://doi.org/10.1/x", "abstract": "agent memory evidence api_key=<redacted>", "score": 0.8}]}
 
 
 class FakeLibs:
@@ -103,7 +103,7 @@ class TestKnowledgeBus(unittest.TestCase):
             self.assertEqual(len(e["sha256"]), 64)
         blob = " ".join(e["title"] + e["summary"] for e in ev)
         self.assertNotIn("Colmia", blob)
-        self.assertNotIn("sk-ABCDEFGHIJKLMNOP1234", blob)
+        self.assertNotIn("<redacted>", blob)
         self.assertEqual({e["lane"] for e in ev}, {"recall", "consensus", "libraries", "databases"})
 
     def test_lane_failure_isolated(self):

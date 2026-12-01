@@ -1,6 +1,6 @@
 ---
 name: ls-digitalocean
-description: "/linkedinstudio step (draft): Use when deploying or operating a workload on DigitalOcean — Droplet vs App Platform vs Functions, doctl, app spec YAML, Managed Postgres/MySQL/Valkey on the VPC, S3-compatible Spaces + CDN. NOT host-agnostic CI/CD or rollback strategy (tha"
+description: "/linkedinstudio step (draft): Use when deploying or operating a workload on DigitalOcean — Droplet vs App Platform vs Functions, doctl, app spec YAML, Managed Postgres/MySQL/Valkey on the VPC, <redacted> Spaces + CDN. NOT host-agnostic CI/CD or rollback strategy (tha"
 ---
 # ls-digitalocean
 Stage: `ls-stage-draft` | Upstream: `vendor/linkedinstudio/ericrisco-rsc-harness/skills/digitalocean/SKILL.md` (forked into mrodgersjs-web, pinned submodule).

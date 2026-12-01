@@ -70,7 +70,7 @@ Key local behaviors implemented:
   "deduplicated": 0,
   "contradictions_resolved": [
     {
-      "fact_key": "8e7d6c5b4a3f2e1d",
+      "fact_key": "<redacted>",
       "subject": "AutarkBridge",
       "predicate": "interval_minutes",
       "old_value": "20",
