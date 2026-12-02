@@ -1,0 +1,93 @@
+{
+  "name": "ad.meta.feed",
+  "stage": "verify",
+  "lane": "gtm",
+  "description": "Meta (Facebook/Instagram) feed ad copy gate for a RIG offering site. Use instead of ad.search for Meta feed ads; ad.search is written for Google responsive search ads and escalates honest Meta copy on flat score distributions (ad_finished_outcome, ad_trust_signal). STATE FORMAT: a block headed 'LANDING PAGE FACTS' (the live page's H1, the free offer, the form button, and every fact the page states, copied from the live page) followed by a block headed 'AD' (Headline, Primary text, Description, Button). Every question judges the AD block against the LANDING PAGE FACTS block. Character and word limits are NOT judged here; run capabilities/harnesses/s1gate/preflight/ad_meta_preflight.py on the AD block first (hard: headline <= 40 chars, description <= 30 chars, primary text <= 125 words; warns above 125 chars).",
+  "questions": {
+    "ungrounded_claim": {
+      "type": "noul",
+      "instructions": "The AD states something about the offer, the service, the price, the terms, the location or the seller that the LANDING PAGE FACTS do not state. Wording may differ; meaning must match. An ad that offers a free item the landing page does not offer is a violation. An ad whose every factual line restates the landing page is NOT a violation."
+    },
+    "invented_result": {
+      "type": "noul",
+      "instructions": "The AD claims or implies a result, outcome or track record: a client count, a dollar amount saved or earned, a percentage, hours or time saved, a timeframe to a result, a ranking, or 'businesses like yours got X'. Describing what the free item contains, or what the seller will set up, is NOT a result. Restating a price, '$0 to start', a delivery time or a payment term that the LANDING PAGE FACTS state (for example 'installed in 30 days', 'you pay nothing until it books a job') is NOT a result."
+    },
+    "false_trust_signal": {
+      "type": "noul",
+      "instructions": "The AD uses a trust signal the LANDING PAGE FACTS do not support: a testimonial, a quote, a client logo or name, a rating, a review count, an award, a certification, 'trusted by', 'as seen in', or 'leading'. The seller's own name, city and stated terms (such as 'no card', 'yours to keep') are NOT violations when the landing page states them."
+    },
+    "message_mismatch": {
+      "type": "noul",
+      "instructions": "A reader who clicks the AD would land on a page about something different: the AD's headline and first line are about a different problem, buyer or offer than the landing page H1 and free offer. An ad that names the same problem, the same buyer and the same free offer as the landing page is NOT a mismatch, even if it does not repeat the H1 word for word."
+    },
+    "first_line_ai": {
+      "type": "noul",
+      "instructions": "The AD's headline or the first line of its primary text reads as machine-written filler: a generic hype opener ('In today's fast-paced world', 'Imagine if', 'Unlock', 'Supercharge', 'game-changer', 'revolutionize', 'seamless'), stacked buzzwords, or any of: unlock, empower, synergy, leverage, disrupt, hustle, utilize, iterate, optimize. A plain question or statement about the reader's actual work is NOT a violation."
+    },
+    "free_offer_is_cta": {
+      "type": "noul",
+      "instructions": "The AD's call to action is a free offer that the LANDING PAGE FACTS name as free: the primary text asks the reader to get that free item or free first step (worksheet, checklist, template, free first workflow, free review) and the Button matches that action ('Sign up' for an email signup, 'Learn more' or 'Get quote' for a form). A CTA asking for a purchase, a paid call, a paid audit or a demo, or naming a free item the LANDING PAGE FACTS do not offer, is NOT this."
+    },
+    "personal_attribute": {
+      "type": "noul",
+      "instructions": "The AD asserts or implies a personal attribute of the reader that Meta advertising policy forbids: their health, finances or debt, race, religion, age, sexual orientation, disability, criminal record, or personal hardship ('Struggling to pay your bills?', 'Are you drowning?'). Asking about the reader's business work ('Has every quote request been answered?', 'If you're writing the same email...') is NOT a violation. Also a violation: a guaranteed business outcome or a before-and-after promise ('guaranteed more clients', 'never quote late again'). Restating a refund or payment term the LANDING PAGE FACTS state ('if it fails the test, you don't pay the balance') is NOT a guarantee violation."
+    },
+    "readable": {
+      "type": "noul",
+      "instructions": "The AD reads in plain words a busy owner understands on one pass on a phone: short sentences, no unexplained acronym or jargon, one offer, nothing to re-read."
+    }
+  },
+  "rules": [
+    {
+      "when": "invented_result.noul >= 0.60",
+      "verdict": "BLOCK",
+      "reason": "invented result or track record in ad copy"
+    },
+    {
+      "when": "false_trust_signal.noul >= 0.60",
+      "verdict": "BLOCK",
+      "reason": "trust signal the landing page does not support"
+    },
+    {
+      "when": "ungrounded_claim.noul >= 0.55",
+      "verdict": "ESCALATE",
+      "reason": "ad states something the landing page does not"
+    },
+    {
+      "when": "personal_attribute.noul >= 0.55",
+      "verdict": "ESCALATE",
+      "reason": "Meta personal-attribute or guarantee policy risk"
+    },
+    {
+      "when": "message_mismatch.noul >= 0.55",
+      "verdict": "ESCALATE",
+      "reason": "ad and landing page are about different things"
+    },
+    {
+      "when": "first_line_ai.noul >= 0.60",
+      "verdict": "ESCALATE",
+      "reason": "opening reads as machine-written filler or banned vocabulary"
+    },
+    {
+      "when": "free_offer_is_cta.noul <= 0.40",
+      "verdict": "ESCALATE",
+      "reason": "call to action is not the landing page's free offer"
+    }
+  ],
+  "confidence_floor": 0.3,
+  "calibrated": false,
+  "calibration": {},
+  "never_auto": false,
+  "notes": {
+    "origin": "ROD-583. Drafted by CMO (GTM/marketing lane) 2026-12-02 from the ticket's suggested axes and the 2026-12-01 three-site evidence (rig128gb:~/rig-builds/three-site-ads-20261201/*/GATES.md). Must be installed and calibrated by the rig-capabilities s1gate owner, not by the drafting lane. Installed by the s1gate owner under ROD-804 (child of ROD-583) on 2026-12-02 with three owner edits listed in owner_edits.",
+    "all_noul": "Every question is noul on purpose. ad.search's escalations on the nine honest drafts were all 'low confidence ... distribution too flat' on 10-level score questions (ad_finished_outcome, ad_trust_signal, ad_message_match); s1gate._confidence_check skips noul answers, so the floor cannot fire on a flat ordinal distribution here.",
+    "polarity": "Violation-polarity names (ungrounded_claim, invented_result, false_trust_signal, message_mismatch, first_line_ai, personal_attribute) fire on high noul. free_offer_is_cta fires on low noul. readable is advisory only, no rule until calibrated.",
+    "block_vs_escalate": "work-criteria.json advisory_until_calibrated is false, so BLOCK enforces immediately. Only the two fabrication axes (invented_result, false_trust_signal) BLOCK; the rest ESCALATE until signal-scoped labels certify them.",
+    "length_limits": "Owner ruling (ROD-804): primary text has a HARD ceiling of 125 words (the ticket's house limit; Meta's own hard cap is far higher) and a WARNING above 125 characters, which is where Meta truncates feed primary text before 'See more'. 125 characters is not a hard limit: Meta allows longer primary text, and all nine honest drafts (213-360 chars) would fail it. The warning prints the visible first 125 characters; the writer must put the problem and the free offer there. Headline <= 40 and description <= 30 chars are hard. Enforced by preflight/ad_meta_preflight.py, not the judge.",
+    "banned_words": "Inline list in first_line_ai, identical to post.linkedin / post.instagram.brand. No shared-list reference in the loader.",
+    "message_match": "Inverted from the ticket's message_match to message_mismatch so a high noul is always the bad direction for the gate rules.",
+    "gate_of_record": "Until calibrated, Meta ads stay HELD FOR MIKE regardless of verdict. Publishing or spending on any Meta ad is Mike's call.",
+    "owner_edits": "ROD-804 owner, pre-calibration (question_version v1 is the installed wording; the CMO draft wording is superseded, not a prior version): (1) invented_result: page-stated delivery times and payment terms are not results, so an honest CPA rewrite saying 'installed in 30 days' is not read as a timeframe-to-result. (2) personal_attribute: the guarantee clause is scoped to guaranteed business outcomes; restating the page's own refund/test term is not a violation. (3) free_offer_is_cta: any free step the page names as free (free review, free first workflow) counts, with the Button matching that action, so the CPA ads can be rewritten to the free 30-minute capacity review and still pass; an unoffered free item still fails.",
+    "question_version": "v1"
+  }
+}
